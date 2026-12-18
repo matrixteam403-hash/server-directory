@@ -1,0 +1,308 @@
+{
+  "1": {
+    "name": "Runta",
+    "description": "Linux virtual private server (VPS) built for running AI agents and programming projects 24/7. Includes $50 in free starting credit with no credit card, manual resource selection up to 64 GB RAM and 32 CPU cores, a dedicated IPv4 address, and SSH access with an Ed25519 key.",
+    "limits": "- Choosing high resource allocations (such as 64 GB RAM and 32 CPU cores) uses up the $50 credit quickly.\n- Password login is not available; you must create an Ed25519 SSH key.\n- Performance as a VPN or proxy has not been tested.",
+    "solutions": "- To make the $50 credit last longer, choose the smallest resources your project needs when creating the server.\n- Enable auto-shutdown in the site settings so the server turns off when idle.\n- To create an SSH key in Termux or Linux, install openssh (pkg update && pkg install openssh), run ssh-keygen -t ed25519, and paste the output of cat ~/.ssh/id_ed25519.pub into the Keys section of the site."
+  },
+  "2": {
+    "name": "Nodaroo",
+    "description": "Free, permanent server and hosting panel with no time limit, suitable for Telegram bots and testing code. Includes 6 GB RAM and 200% CPU. Sign-up is through a Discord account. (No direct SSH.)",
+    "limits": "- Unlocking more countries, extra RAM, and higher resources requires referrals and collecting credits.\n- Registration depends on having a Discord account.\n- Not tested for building VPNs or proxies.",
+    "solutions": "- If the base 6 GB RAM and 200% CPU are enough for your bot or code, you can use the initial free plan without referrals.\n- If you need more locations or resources, use the in-panel credit and referral system."
+  },
+  "3": {
+    "name": "Prized",
+    "description": "Linux virtual private server (VPS) for AI agents and Telegram bots. Includes $30 in free starting credit, 4 GB RAM, 2 CPU cores, a free IPv4 address, and an SSH key. Sign up with GitHub or Google. Active usage costs about $0.03 (3 cents) per hour.",
+    "limits": "- The server stays on for up to 12 hours continuously, then goes to Sleep.\n- Important cost note: in Sleep mode, the credit is charged $0.14 (14 cents) per hour instead of 3 cents, which is much more expensive than active mode.\n- The assigned IPv4 address does not answer ping (ICMP), and there is no option to enable it (suitability for VPN use is unclear).",
+    "solutions": "- Before reaching the 12-hour limit, check the server in the dashboard and shut it down or delete it if you no longer need it, so the high Sleep charge is not deducted.\n- In active mode ($0.03/hour), $30 is about 1,000 hours of runtime; check the Billing section often."
+  },
+  "4": {
+    "name": "Run.cloud",
+    "description": "Small virtual server (sandbox) with a graphical environment (GUI), suitable for testing code and running AI agents. Includes $5 in free starting credit (up to about 10 days if kept on 24/7). Files and data are kept after shutdown.",
+    "limits": "- No SSH access; it works only as a web-based sandbox.\n- After 4 minutes of inactivity (Idle), the server shuts down automatically.\n- It does not provide a static IP and is not suitable for a VPN or proxy because it turns off after 4 minutes.\n- Exact RAM and CPU specs are not published for the free plan, and the $5 credit lasts at most 10 days at 24/7 usage.",
+    "solutions": "- Because data is not deleted when the server shuts down after 4 minutes, keep it on only while you are working so the $5 credit lasts longer than 10 days."
+  },
+  "5": {
+    "name": "Cloady",
+    "description": "Container hosting / VPS suitable for Telegram bots and Xray proxy panels (tested with the 3x-ui image on Samantel and Rightel networks). Includes 1 month of free service with several locations, including India, Australia, and Japan (exact RAM/CPU specs are not specified).",
+    "limits": "- The free period is only 1 month, and service terms may change.\n- Connection speed and quality vary by country and mobile operator, and may not work on every operator.\n- Using the domain's default port may cause an Xray error.\n- No standard direct SSH.",
+    "solutions": "- If Xray reports an error, change the config port from the domain's default port to another port.\n- If a location does not connect on your operator, try other locations (India, Australia, Japan).\n- For better security, use a secondary GitHub account when signing up and back up your data before the month ends.\n- To change the 3x-ui panel username and password, you can use the command /app/x-ui setting -username admin -password <PASSWORD> (if the image name causes an error, use the official mhsanaei/3x-ui repository)."
+  },
+  "6": {
+    "name": "Zode",
+    "description": "Linux virtual private server (VPS) for AI agents and programming projects. Includes $10 in free starting credit, 4 GB RAM, and 2 CPU cores. Runs for about 23 days if kept on 24/7.",
+    "limits": "- The $10 starting credit lasts at most about 23 days at 24/7 usage.\n- Tested for VPN or proxy use and did not work.\n- Full SSH access is not mentioned.",
+    "solutions": "- Stop the server when you are not working on it so the $10 credit lasts longer.\n- Use it only for programming projects, scripts, and AI agents."
+  },
+  "7": {
+    "name": "CreateOS Sandbox",
+    "description": "Virtual server / sandbox running Ubuntu 26, suitable for AI agents and Telegram bots (24/7). Includes $500 in free starting credit (billed hourly), 2 GB RAM, and 2 CPU cores.",
+    "limits": "- Usage is deducted hourly from the $500 credit.\n- Not suitable for VPN or proxy use.\n- No direct SSH (sandbox environment).",
+    "solutions": "- Enable the Pause option in settings so the server shuts down automatically when idle and the credit lasts longer."
+  },
+  "8": {
+    "name": "Simular Box",
+    "description": "Linux VPS environment for AI agents and programming, usable on the web and in a dedicated Windows app. Includes 4 GB RAM, 2 CPU cores, fast internet (up to 10 Gbps), and 1,000 free daily credits (renewed every 24 hours).",
+    "limits": "- No SSH connection.\n- Its IPv4 address does not work properly and it is not suitable for VPN or proxy use.\n- After 10 minutes of inactivity (Idle), the server is disabled automatically.",
+    "solutions": "- Use the service's dedicated Windows app instead of SSH.\n- To prevent shutdown after 10 idle minutes, use a script or keep-alive method while working, and back up important data."
+  },
+  "9": {
+    "name": "InstaBox",
+    "description": "Powerful Linux VPS / sandbox suitable for testing code and running AI agents. Includes 8 GB RAM, 4 CPU cores, and 20 GB storage. Sign up with a primary email or a GitHub account.",
+    "limits": "- On the free plan, each session stays active for only 30 minutes and then shuts down.\n- No direct SSH connection, and VPN use has not been tested.",
+    "solutions": "- To avoid the 30-minute shutdown, you can use a ping or keep-alive script on a free 24/7 Python host (such as wispbyte.com).\n- Keep in mind that keep-alive scripts may violate the provider's terms, so always back up important files."
+  },
+  "10": {
+    "name": "InjectCloud",
+    "description": "Free 24/7 hosting (no time limit) for Telegram bots and programming projects. Supports Python, Node.js, Rust, and Go, with direct import from GitHub or manual file upload. (Exact RAM/CPU specs are not listed.)",
+    "limits": "- On the free plan, only Bot Hosting is free; other sections are paid.\n- The site may not open without a VPN or proxy.\n- No SSH access and no VPN or proxy hosting.",
+    "solutions": "- Open the site through a suitable VPN and import your project from GitHub or upload it manually through the Bot Hosting section."
+  },
+  "11": {
+    "name": "Wasmer",
+    "description": "Free 24/7 platform and hosting for Telegram bots and Python or PHP apps. Exact free plan resources: 1 GB storage, 150 GB bandwidth, 100,000 requests, 5 GB/h memory, and a 100 MB internal database.",
+    "limits": "- Fixed resource limits (1 GB disk, 100 MB database, 150 GB bandwidth, and 100,000 requests).\n- Deploying a project requires connecting and granting access to a GitHub account.\n- Not suitable for VPN or proxy use, or as a VPS with SSH.",
+    "solutions": "- For better security, connect the site with a secondary GitHub account instead of your main account.\n- If you need more than 100 MB of database space, use a free external cloud database (such as SurrealDB with 10 GB) alongside it."
+  },
+  "12": {
+    "name": "MoLab (marimo Cloud)",
+    "description": "Free cloud Python/Marimo notebook environment with GPU support and a root Debian Linux terminal accessible through an SSH or web tunnel such as Pinggy. By default it provides 32 GB RAM and 4 CPU cores (with optional GPU attachment in the notebook), and sessions run for up to 12 hours.",
+    "limits": "- Long sessions close after at most 12 hours or after 90 minutes of inactivity (Idle).\n- When setting up a Pinggy tunnel with Python scripts, a syntax error in the command can prevent the tunnel link from being created.\n- Not suitable for VPN or proxy use, or permanent 24/7 hosting.",
+    "solutions": "- To inspect the allocated resources in the Debian terminal, install and run fastfetch (apt update && apt install -y fastfetch && fastfetch).\n- If Pinggy reports a syntax error, check the script log and use the standard Pinggy SSH/HTTP tunnel arguments (or marimo pair to connect agents)."
+  },
+  "13": {
+    "name": "H2.nexus CLI",
+    "description": "Very fast instant test server supporting both Windows and Linux. (Exact RAM and CPU specs are not announced.)",
+    "limits": "- Very short duration: active for only 15 minutes.\n- Not suitable at all for permanent bots, heavy projects, long SSH sessions, or VPN or proxy use.",
+    "solutions": "- There is no way to extend the 15-minute limit; use it only for quick tests, short commands, and fast file checks."
+  },
+  "14": {
+    "name": "LabEx",
+    "description": "Linux lab environment available as both a graphical desktop and a terminal (through the Your First Linux lab section). Includes 15 GB RAM and 4 Intel Xeon CPU cores. Free quota: three 1-hour servers per day (3 hours total daily).",
+    "limits": "- Each session lasts only 1 hour (up to 3 times per day).\n- No SSH access and not suitable for VPN or proxy use.\n- Data is not preserved between short sessions.",
+    "solutions": "- With 15 GB RAM and a Xeon CPU, it is very useful for testing code before final deployment, learning Linux, and short heavy experiments.\n- Avoid activities such as mining, and save your output to cloud storage or GitHub at the end of each 1-hour session."
+  },
+  "15": {
+    "name": "JetBrains Datalore",
+    "description": "Cloud notebook and Linux terminal environment with a permanent free plan (with a monthly service quota), suitable for Python programming, data science, and light AI agent workloads.",
+    "limits": "- No direct SSH access; work is done in the web environment.\n- Not suitable for VPN or proxy use, or VPN panels.\n- The free plan has a monthly usage quota and limits on continuous runtime.",
+    "solutions": "- Use the built-in web terminal for programming projects and short scripts, and stop the machine when done to preserve the monthly quota."
+  },
+  "16": {
+    "name": "GitHub Codespaces",
+    "description": "Very stable, fast Ubuntu 24.04 Linux virtual server with SSH access (usable on Android and Windows) and full file persistence without data deletion. Includes 120 hours of free monthly quota (renewed each month); usually 2 CPU cores and 4 to 8 GB RAM.",
+    "limits": "- Free limit is 120 hours per month (running 24/7 uses it up in a few days).\n- Each session goes to Sleep when idle (recommended continuous work: up to 4 hours).\n- Not suitable for VPN or proxy use, or VPN panels.\n- When connecting from Termux on Android, Persian text is not right-aligned correctly.",
+    "solutions": "- Use the server for at most 4 hours per day and Stop it when done so the 120-hour quota covers the whole month.\n- In your GitHub Codespaces settings, set the Idle Timeout to what you need (for example, up to 4 hours or 240 minutes) so it does not go to Sleep mid-task."
+  },
+  "17": {
+    "name": "Google Colab (VPS & GPU)",
+    "description": "Cloud environment usable as an Ubuntu 24 Linux server with Root access, well suited to open-source image and music models and AI agents. Includes about 12 GB system RAM and 15 GB GPU VRAM (usually a T4 card). GPU quota is about 12 hours per day.",
+    "limits": "- All files inside Colab are deleted when each session ends.\n- After the daily GPU quota (about 12 hours), a 3 to 24 hour cooldown applies.\n- Not powerful enough for very large LLMs and not suitable for VPN or proxy use.\n- Ban warning: running a miner gets your Google or Colab account closed.",
+    "solutions": "- Mount Google Drive in Colab and use an automatic backup and restore script on the drive so no files are lost when a session ends.\n- For tasks that do not need a GPU, set Runtime to CPU so you do not use up the GPU quota."
+  },
+  "18": {
+    "name": "SmarterASP.NET",
+    "description": "Free Windows hosting (suitable for websites and PHP or ASP.NET Telegram bots) with no credit card required. Includes 800 MB RAM, a free SSL certificate, and a 60-day period (2 months free). (Exact disk space varies or is not listed.)",
+    "limits": "- Free period is limited to a 60-day trial.\n- Low RAM (800 MB); it is web hosting, not a full Linux VPS.\n- No SSH access and not suitable for VPN use.",
+    "solutions": "- Use it only for lightweight websites and PHP bots with free SSL, and back up all files and databases a few days before the 60-day period ends."
+  },
+  "19": {
+    "name": "SuperServe",
+    "description": "Trial Linux virtual server suitable for coding and AI agents. Includes $5 in free starting credit and 24/7 operation without hourly interruptions for 13 days. Hardware specs vary by the service you choose.",
+    "limits": "- No SSH access; it works only through the site's built-in web terminal.\n- Ping (ICMP) is blocked, and it is not suitable for VPN or proxy use.\n- Free period is only 13 days (or until the $5 runs out).",
+    "solutions": "- Use the built-in web terminal for code and tests, and move your files and output before the 13th day ends."
+  },
+  "20": {
+    "name": "Railway",
+    "description": "24/7 container cloud platform (sign up with GitHub), suitable for Telegram bots, web services, and Telegram MTProto proxies on port 443 (with sponsored channel support). Includes a 30-day free trial and a free random domain (with optional custom domain).",
+    "limits": "- Many random IPs are blocked on some operators (especially Irancell).\n- Manually choosing an IP from a specific range does not work for proxies.\n- Trial credit lasts 30 days, and there is no traditional SSH.",
+    "solutions": "- For MTProto proxies, always set port 443.\n- For Irancell, US West (162.220.232.0/24 and 162.220.233.0/24) or US East (162.220.234.0/24 and 162.220.235.0/24) have performed better.\n- If the assigned IP is blocked, press Redeploy to get a new one; a 10-second airplane-mode toggle on your phone and connecting a custom domain can also help."
+  },
+  "21": {
+    "name": "DeepNote",
+    "description": "Cloud notebook and Debian Linux terminal environment that preserves project files, suitable for AI agents, bots, and coding. Includes a 14-day Premium trial (up to an advertised 60 GB RAM and 16 CPU cores on high-tier machines) and a permanent free plan that does not delete projects.",
+    "limits": "- SSH access is fully closed.\n- The IP address changes constantly and ICMP or ping is blocked, so it is not suitable at all for VPNs or MTProto proxies.\n- High resources (60 GB RAM / 16 cores) usually belong to premium or trial machines; normal free plans have fewer resources.",
+    "solutions": "- Use the fast built-in web terminal for commands and projects, and shut the machine down when done."
+  },
+  "22": {
+    "name": "GitHub Actions Ubuntu VPS",
+    "description": "Build an Ubuntu Linux server through a GitHub Actions workflow with SSH (tunnel) access. Includes 8 GB RAM, 2 CPU cores, and 10 Gbps internet. Free quota for a regular account: about 2,000 minutes (~33 hours) per month.",
+    "limits": "- Each run stays live for at most 6 hours, then stops and all environment files are deleted.\n- Monthly free limit is about 33 hours.\n- Not suitable for VPN or proxy use; using GitHub Actions against its rules can risk restrictions or GitHub account closure.",
+    "solutions": "- Split runs into six 5-hour blocks and add a workflow step that automatically backs up files (Artifact, repository, or cloud storage) before 5 hours and restores them in the next session.\n- To reduce risk, do not run it on your main account with important projects."
+  },
+  "23": {
+    "name": "Cloudflare Workers",
+    "description": "Very stable, free, permanent 24/7 Serverless infrastructure (JS/TS), suitable for lightweight Telegram bots, webhooks, and Worker-based panels. Includes 100,000 free requests per day (renewed every 24 hours), plus a free Cloudflare KV quota.",
+    "limits": "- Processing power and memory are limited (suitable for personal use or small user counts).\n- Limit of 100,000 requests per day.\n- 30-second timeout on API calls; if an AI model takes more than 30 seconds to respond, the request is cut off.\n- Not a Linux VPS and has no SSH.",
+    "solutions": "- For bots that call slow AI models and wait more than 30 seconds, port the code to Python and run it on a 24/7 Python host (such as Nodaroo, Altare, Wasmer, or InjectCloud).\n- For more advanced data storage, you can use Upstash Redis or SurrealDB alongside it."
+  },
+  "24": {
+    "name": "Daytona",
+    "description": "Ubuntu Linux development sandbox and cloud environment with Root access by default and optional SSH. Has low-to-medium resources suitable for testing code, scripts, and lightweight Telegram bots.",
+    "limits": "- Not suitable for VPN panels or very heavy processing.\n- Security warning: unknown scripts are circulating online (notably dxdgame/DAYTONA-VPS1/main/install.sh) claiming to give root or install a VPS on Daytona; they are trojans or backdoors using sshx and give an attacker Root access.",
+    "solutions": "- Daytona already has Root access by default, so never run unknown or unofficial scripts to get root or emulate QEMU on it."
+  },
+  "25": {
+    "name": "Windows 11 RDP (GitHub Workflow)",
+    "description": "Windows 11 virtual server (RDP) in the US with 10 Gbps internet and no credit card needed, running on a GitHub Actions Windows runner. Each run stays live for up to 48 hours, and the related API license lasts about 90 days (3 months).",
+    "limits": "- Live connection stops after 48 hours and data is deleted.\n- Its API license expires after 90 days.\n- Not suitable for VPN or proxy use; because the method is older, the RDP provider or GitHub may impose restrictions.",
+    "solutions": "- After 48 hours, re-run the workflow on GitHub to create a new server.\n- Do not run it on your main GitHub account, and save important files to cloud storage before time runs out."
+  },
+  "26": {
+    "name": "Altare",
+    "description": "Free permanent 24/7 hosting for Python and Node.js (sign up with a Discord account). Includes 4 GB RAM, 125% CPU, 40 GB storage, and a free Sweden location (plus Netherlands when capacity is available).",
+    "limits": "- Blocked features: the site has blocked root or SSH terminal installs (via sshx.io and freeroot) and running the 3x-ui panel. High-resource Netherlands nodes (64 cores / 200 GB RAM) are no longer available; only the standard 4 GB RAM is offered.\n- In the Language section, only Python and Node.js can be enabled.\n- Free server capacity sometimes fills up, and a Discord account is required.",
+    "solutions": "- It is still fully usable for 24/7 Telegram bots and Python or Node.js projects with 4 GB RAM and 40 GB storage.\n- If you see a capacity-full message when creating a server, check again in other hours or days (capacity is replenished periodically)."
+  },
+  "27": {
+    "name": "Sandbox0",
+    "description": "Dedicated VPS / sandbox environment for running AI agents. Includes $5 in free starting credit (exact RAM and CPU specs are not listed).",
+    "limits": "- Sign-up asks for bank card details and an address (no charge is made).\n- Not suitable for VPN or proxy use and has no direct SSH.",
+    "solutions": "- Use a valid international bank card to activate it.\n- If you do not have an international card, use no-card options such as Runta, Prized, or CreateOS."
+  },
+  "28": {
+    "name": "Boxd.sh",
+    "description": "Ubuntu Linux virtual private server (VPS) with SSH access and $30 in free starting credit (trial or temporary service).",
+    "limits": "- Free capacity fills up very quickly.\n- The Billing section (https://app.boxd.sh/org?tab=billing) requires a bank card for verification.\n- Exact hardware specs and VPN or proxy suitability have not been tested.",
+    "solutions": "- Check the site at different hours and days to create a server if free capacity is replenished.\n- Use a valid bank card for the Billing section."
+  },
+  "29": {
+    "name": "Wispbyte",
+    "description": "Free, unlimited, lightweight 24/7 Python hosting, very suitable for Telegram bots and keep-alive scripts (including keeping InstaBox awake).",
+    "limits": "- Free server stock runs out at certain hours.\n- Exact RAM and CPU specs are not announced, there is no SSH, and it is not suitable for VPN use.",
+    "solutions": "- If no free server is available, try again a few hours later when capacity frees up.\n- For persistent Telegram bot data, connect it to a free cloud database such as Upstash or SurrealDB."
+  },
+  "30": {
+    "name": "Prepare.sh (Hetzner)",
+    "description": "Ubuntu virtual server with a root terminal and SSH tunnel from Hetzner's German data center, with a clean IP and very fast internet (exact RAM/CPU specs are not listed).",
+    "limits": "- Without identity verification and card registration at https://prepare.sh/verify-account, outbound internet and curl are blocked.\n- Every 2 days all data and servers are completely wiped.\n- It shuts down by default after 1 hour.\n- Unstable for VPN panels (did not work in the initial test).",
+    "solutions": "- To enable outbound internet, complete verification at prepare.sh/verify-account with a valid card (no charge).\n- Key tip: after account approval, delete the old server once and create a new one so outbound internet, curl, and SSH work.\n- Because of the 2-day wipe, always keep external backups of your files (GitHub or Google Drive)."
+  },
+  "31": {
+    "name": "KataBump (OVH France)",
+    "description": "Free permanent 24/7 hosting (no time limit and no invite code) on OVH's French data center, suitable for bots and Node.js, five-protocol V2Ray panels, and personal email hosting.",
+    "limits": "- Does not provide port 443 (random ports only), so it does not work for Telegram MTProto proxies.\n- No dedicated internal database.\n- Daily free server capacity fills up quickly.\n- Registration in Google Chrome may hit a captcha error or problem.",
+    "solutions": "- For registration errors, use the Brave browser instead of Chrome and change your VPN location.\n- If free capacity is full, come back the next day; stock is replenished every 24 hours.\n- If the V2Ray config does not connect, toggle airplane mode on your phone for 5 seconds a few times so the carrier IP changes."
+  },
+  "32": {
+    "name": "Freestyle.sh",
+    "description": "Linux virtual private server listed with 8 GB RAM, 4 CPU cores, and 35 GB storage.",
+    "limits": "- Sign-up asks some users for a bank card.\n- Some users have had trouble uploading code and projects closing automatically.\n- Ping (ICMP) is blocked and it is not suitable for VPN or proxy use.\n- It is one of the older services in this list, and its free plan policy may change.",
+    "solutions": "- Choose the Free plan at sign-up and press Skip; if it asks for a card, try again with an older GitHub account (1 month to 1 year old)."
+  },
+  "33": {
+    "name": "BotKeep (3-Month Halloween Plan)",
+    "description": "A seasonal Halloween campaign that offered 3 months of free service plus 3 free VPS servers for Telegram bots and VPN panels (Node.js).",
+    "limits": "- Crossed out and finished: this campaign has ended completely and its free link is disabled.",
+    "solutions": "- There is no way to activate this offer anymore; check the main page https://botkeep.cloud/ for possible future campaigns, or use active alternatives such as Nodaroo, Altare, Wasmer, or InjectCloud."
+  },
+  "34": {
+    "name": "BotKeep (Founder Free Plan)",
+    "description": "Multilingual free hosting supporting Python, Java, PHP, Node.js, and C++ (tested for running Telegram bots and Node.js-based VPN panels).",
+    "limits": "- The official free sign-up deadline was October 15, 2026 at 5 PM and has passed.\n- Free panel capacity ran out in the first days.",
+    "solutions": "- You can check the site at different hours to see if the free plan has reopened; otherwise use the active hosts in section 1."
+  },
+  "35": {
+    "name": "AWS Free Tier (Amazon)",
+    "description": "Amazon's official cloud service (EC2) for Linux and Windows VPS with full SSH and a 6-month free quota (active in the official form, but the no-card method no longer works).",
+    "limits": "- The card-free method has been cancelled: Amazon bans accounts created this way even with a real Gmail address.\n- Extremely sensitive to IP (any login from an Iranian IP or a flagged IP causes immediate account closure).\n- The official method requires identity verification and a valid international bank card (outside sanctions).",
+    "solutions": "- Only proceed if you have a valid, non-sanctioned card and identity; never log in from an Iranian IP, and use a real email (Gmail or ProtonMail) with a stable, clean IP (such as cloud browsers with Residential IPs). (For SSH on Android, the JuiceSSH app works.)\n- Without a valid card, use no-card alternatives such as Runta or Prized."
+  },
+  "36": {
+    "name": "SurrealDB Cloud (Studio)",
+    "description": "Online cloud database hosted on Cloudflare infrastructure. Includes 10 GB free storage and 3 million monthly requests (renewable).",
+    "limits": "- It is only a cloud database and cannot run code directly or act as a VPS.",
+    "solutions": "- Best as a companion for storing Telegram bot user data and backing up agent data so your information survives a free VPS shutting down or being wiped."
+  },
+  "37": {
+    "name": "Upstash (Redis)",
+    "description": "Serverless cloud Redis database with a free plan, suitable for connecting to Telegram bots and lightweight projects.",
+    "limits": "- The free plan has limits on requests and memory size.",
+    "solutions": "- Combining it with Cloudflare Workers or Wispbyte is very efficient for quickly storing Telegram bot user state and settings."
+  },
+  "38": {
+    "name": "pCloud (500 GB Offer)",
+    "description": "Cloud file and photo storage service; offers 500 GB of cloud storage through the promo page with code 3MONTHS500GB.",
+    "limits": "- Important duration difference: although some places describe this offer as lifetime, the code name (3MONTHS500GB) shows the promotion is usually for 3 months, and the code may expire.",
+    "solutions": "- First sign up at https://www.pcloud.com/ and enter the code on promo.html; before uploading critical files, check the actual plan expiry date in your account panel."
+  },
+  "39": {
+    "name": "Upload.am (100 GB + OpenVPN Offer)",
+    "description": "Cloud storage service that offered up to 100 GB free storage plus an API Key for bots and an OpenVPN config using voucher code WINNINGPC (in the Billing section).",
+    "limits": "- Crossed out and finished: this promotional offer has expired and is no longer active.",
+    "solutions": "- There is no way to activate the old voucher; use alternative cloud storage or database services."
+  },
+  "40": {
+    "name": "Browser-Use Cloud",
+    "description": "Cloud browser with a clean Residential IP and the ability to choose your country. Includes $1 free starting credit and works on Android phones.",
+    "limits": "- Starting credit is limited to $1 (good for short tasks and sign-ups).",
+    "solutions": "- Unlike Browsa.io, it has no touch or keyboard issues on Android; always close the session when done to save credit."
+  },
+  "41": {
+    "name": "Browsa.io",
+    "description": "Cloud browser with 100 free credits, options to change the OS and screen size, TLS profiles, and WebRTC leak protection.",
+    "limits": "- Touch input does not work on Android phones.",
+    "solutions": "- For trouble-free use, open it in a Windows or desktop browser."
+  },
+  "42": {
+    "name": "Browser.lol",
+    "description": "Cloud Chrome and Firefox browser with a clean US IP, usable on Android and with file uploads from your phone.",
+    "limits": "- The free plan provides only 1 active session.",
+    "solutions": "- Good for quickly testing IP-sensitive sites and opening suspicious links in an isolated, safe environment."
+  },
+  "43": {
+    "name": "Notte.cc",
+    "description": "Cloud browser with $10 in free starting credit and Residential IP selection from different countries.",
+    "limits": "- Limited to the $10 starting credit.",
+    "solutions": "- Close the browser session as soon as you finish so credits are not wasted."
+  },
+  "44": {
+    "name": "OnKernel",
+    "description": "Cloud browser with $5 in free monthly credit (renewable), a US IP, an automatic CAPTCHA solver, and an API Key for connecting AI agents.",
+    "limits": "- Limited to $5 of credit per month.",
+    "solutions": "- You can connect it directly to your AI agents with the API Key and run it only when needed."
+  },
+  "45": {
+    "name": "Yunamo (loc.cc)",
+    "description": "Free 1-year subdomain (with discount code FORFREEDOM), suitable for Cloudflare and server connections.",
+    "limits": "- Not all of the site's extensions register on Cloudflare without errors, and the free period is 1 year.",
+    "solutions": "- Be sure to choose the loc.cc extension; it registers behind Cloudflare without errors."
+  },
+  "46": {
+    "name": "IPv64",
+    "description": "Offers 3 free unlimited subdomains on the ipv64.net, ipv64.de, and home64.de extensions.",
+    "limits": "- Not all domains and extensions are accepted by Cloudflare.",
+    "solutions": "- If you get an error adding it to Cloudflare, try another extension or domain from the site's options."
+  },
+  "47": {
+    "name": "Stackryze",
+    "description": "Free 1-year subdomain with Cloudflare NameServer support, on the indevs.in, sryze.cc, ryzedns.org, nx.kg, and ryzn.pro extensions.",
+    "limits": "- Free period is 1 year, and a GitHub account is required.",
+    "solutions": "- Use a secondary GitHub account to sign up and set the NameServer records in Cloudflare."
+  },
+  "48": {
+    "name": "DNSHE",
+    "description": "Offers three free 1-year subdomains, suitable for Cloudflare, panels, and setting up a personal mailbox (alongside hosts such as KataBump).",
+    "limits": "- Limited to 3 one-year subdomains per account.",
+    "solutions": "- Before the first year ends, renew if possible or migrate to a new subdomain."
+  },
+  "49": {
+    "name": "Indo.domains",
+    "description": "Offers three free 1-year subdomains on the my.id, web.id, and biz.id extensions.",
+    "limits": "- Crossed out and finished: this offer has expired and is no longer free.",
+    "solutions": "- Use active services instead, such as Yunamo (loc.cc), IPv64, Stackryze, or DNSHE."
+  },
+  "50": {
+    "name": "Fugui (Ready-Made V2Ray Subscription)",
+    "description": "Service offering a ready-made V2Ray subscription with a Hong Kong IP and 500 GB free data (first plan under /#/plan with discount code laicai, and the subscription link copied from /#/dashboard). (Not a VPS.)",
+    "limits": "- It is only a ready-made V2Ray subscription and does not allow running code or server access.\n- Discount codes for these services can expire at any time or fail on some operators.",
+    "solutions": "- Import the subscription link into clients like v2rayNG, and if it does not connect, check the discount code and node status in the dashboard."
+  },
+  "51": {
+    "name": "TrueProxies (Free Trial Proxy)",
+    "description": "Offers clean Socks5 and HTTPS proxies (including Japan IPs) as a free 1-hour trial (Free Trial section), suitable for signing up on IP-sensitive sites. (Not a VPS.)",
+    "limits": "- Free trial lasts only 1 hour, and activation may require confirmation through the site's bot.",
+    "solutions": "- Use it only for short sign-ups and checks that need a clean IP, and prepare all steps before starting the 1-hour timer."
+  }
+}
