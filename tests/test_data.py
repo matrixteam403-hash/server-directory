@@ -1,12 +1,128 @@
-import unittest,json,re
+import json
+import re
+import unittest
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
-R=Path(__file__).resolve().parent.parent
+
+R = Path(__file__).resolve().parent.parent
+PERSIAN_RE = re.compile(r"[\u0600-\u06FF]")
+MARKDOWN_RE = re.compile(r"\*\*|`|~~")
+
+
+class PageParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = set()
+        self.hrefs = []
+        self.refs = []
+        self.i18n_keys = set()
+        self.lang_buttons = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if attrs.get("id"):
+            self.ids.add(attrs["id"])
+        if attrs.get("href"):
+            self.hrefs.append((tag, attrs["href"]))
+        if tag in ("link", "img", "script", "source") and attrs.get("href"):
+            self.refs.append(attrs["href"])
+        if tag in ("img", "script", "source") and attrs.get("src"):
+            self.refs.append(attrs["src"])
+        for attr in ("data-i18n", "data-i18n-placeholder", "data-i18n-aria"):
+            if attrs.get(attr):
+                self.i18n_keys.add(attrs[attr])
+        if attrs.get("data-lang"):
+            self.lang_buttons.append(attrs["data-lang"])
+
+
 class Tests(unittest.TestCase):
- def test_structure(self):
-  data=json.loads((R/'data.json').read_text());self.assertEqual(len(data),51);self.assertEqual([x['id'] for x in data],list(range(1,52)));self.assertEqual({x['group'] for x in data},set(range(1,8)))
-  for x in data:
-   self.assertTrue(all(x.get(k) for k in ('name','url','description','limits','solutions')));self.assertIn(urlparse(x['url']).scheme,('http','https'))
- def test_embedded(self):
-  s=(R/'index.html').read_text();self.assertEqual(json.loads(re.search(r'const DATA=(.*?);\nconst GROUPS=',s,re.S).group(1)),json.loads((R/'data.json').read_text()))
-if __name__=='__main__':unittest.main()
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads((R / "data.json").read_text(encoding="utf-8"))
+        cls.index = (R / "index.html").read_text(encoding="utf-8")
+        cls.template = (R / "template.html").read_text(encoding="utf-8")
+        cls.english = json.loads((R / "translations" / "en.json").read_text(encoding="utf-8"))
+
+    def test_structure(self):
+        data = self.data
+        self.assertEqual(len(data), 51)
+        self.assertEqual([x["id"] for x in data], list(range(1, 52)))
+        self.assertEqual({x["group"] for x in data}, set(range(1, 8)))
+        self.assertTrue({x["status"] for x in data} <= {"active", "conditional", "inactive"})
+        for x in data:
+            for key in ("name", "url", "description", "limits", "solutions"):
+                self.assertTrue(x.get(key), f"Missing {key} in entry {x['id']}")
+                self.assertIsInstance(x[key], str)
+            parsed = urlparse(x["url"])
+            self.assertIn(parsed.scheme, ("http", "https"), f"Bad URL for entry {x['id']}")
+            self.assertTrue(parsed.netloc, f"Missing host for entry {x['id']}")
+            self.assertNotIn(" ", x["url"], f"Whitespace in URL for entry {x['id']}")
+            for key in ("name", "description", "limits", "solutions"):
+                self.assertIsNone(MARKDOWN_RE.search(x[key]), f"Markdown left in {key} for entry {x['id']}")
+
+    def test_english_complete(self):
+        self.assertEqual(set(self.english), {str(i) for i in range(1, 52)})
+        for x in self.data:
+            source = self.english[str(x["id"])]
+            self.assertEqual(set(x["en"]), {"name", "description", "limits", "solutions"})
+            self.assertEqual(x["en"], {k: source[k].strip() for k in ("name", "description", "limits", "solutions")})
+            for key in ("name", "description", "limits", "solutions"):
+                value = x["en"][key]
+                self.assertTrue(value, f"Missing English {key} in entry {x['id']}")
+                self.assertIsNone(PERSIAN_RE.search(value), f"Persian text in English {key} for entry {x['id']}")
+                self.assertIsNone(MARKDOWN_RE.search(value), f"Markdown left in English {key} for entry {x['id']}")
+
+    def test_embedded(self):
+        s = (R / "index.html").read_text(encoding="utf-8")
+        embedded = json.loads(re.search(r"const DATA=(.*?);\nconst GROUPS=", s, re.S).group(1))
+        self.assertEqual(embedded, self.data)
+        self.assertNotIn("__DATA__", self.index)
+
+    def test_page_shell_and_assets(self):
+        self.assertTrue(self.index.lstrip().lower().startswith("<!doctype html>"))
+        self.assertRegex(self.index, r'<html lang="fa" dir="rtl">')
+        self.assertIn('<link rel="canonical" href="https://matrixteam.cv/server-directory/">', self.index)
+        self.assertIn("MATRIX TEAM · SERVER DIRECTORY", self.index)
+        self.assertIn('class="warning"', self.index)
+        self.assertIn("assets/fonts/Vazirmatn-latin-arabic.woff2", self.index)
+        self.assertTrue((R / "assets" / "fonts" / "Vazirmatn-latin-arabic.woff2").stat().st_size > 20000)
+        self.assertTrue((R / "assets" / "fonts" / "OFL.txt").exists())
+        for banned in ("fonts.googleapis", "fonts.gstatic", "cdnjs", "unpkg", "cdn.jsdelivr"):
+            self.assertNotIn(banned, self.index.lower())
+        self.assertNotIn("@import", self.index)
+
+    def test_links_and_i18n_keys(self):
+        parser = PageParser()
+        parser.feed(self.index)
+        self.assertEqual(sorted(parser.lang_buttons), ["en", "fa"])
+        for tag, href in parser.hrefs:
+            if href.startswith("#"):
+                self.assertIn(href[1:], parser.ids, f"Broken anchor {href}")
+            elif href.startswith(("http://", "https://")):
+                parsed = urlparse(href)
+                self.assertEqual(parsed.scheme, "https", f"Insecure link {href}")
+                self.assertTrue(parsed.netloc, f"Bad link {href}")
+            else:
+                target = href.split("#")[0].split("?")[0]
+                self.assertTrue(target and (R / target).exists(), f"Missing local target {href}")
+        for ref in parser.refs:
+            if not ref.startswith(("http://", "https://", "data:")):
+                target = ref.split("#")[0].split("?")[0]
+                self.assertTrue((R / target).exists(), f"Missing local asset {ref}")
+        for x in self.data:
+            parsed = urlparse(x["url"])
+            self.assertTrue(parsed.netloc and parsed.scheme in ("http", "https"))
+
+        block = re.search(r"const I18N=\{(.*?)\n\};\nconst STATUS_LABELS=", self.template, re.S)
+        self.assertIsNotNone(block, "I18N block not found")
+        fa_part, en_part = block.group(1).split("  en:{", 1)
+        fa_keys = set(re.findall(r"^    (\w+):", fa_part, re.M))
+        en_keys = set(re.findall(r"^    (\w+):", en_part, re.M))
+        self.assertEqual(fa_keys, en_keys, "FA and EN dictionaries must have the same keys")
+        missing = parser.i18n_keys - fa_keys
+        self.assertFalse(missing, f"Missing I18N keys: {sorted(missing)}")
+
+
+if __name__ == "__main__":
+    unittest.main()

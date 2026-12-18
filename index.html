@@ -1,43 +1,1101 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><meta name="description" content="راهنمای سرویس‌های سرور، هاست، دیتابیس و ابزارهای ابری بر اساس فایل ارسالی، با وضعیت‌های تأییدنشده.">
-<link rel="canonical" href="https://matrixteam.cv/server-directory/"><title>سروربوک | راهنمای سرویس‌های ابری</title><link rel="icon" href="icon.svg" type="image/svg+xml"><style>
-:root{color-scheme:dark;--bg:#130b0e;--panel:#21151a;--border:#503039;--muted:#cbb1b6}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:radial-gradient(ellipse 70% 30% at 50% 0,#43202a,transparent),var(--bg);color:#fff0f1;font:14px/1.95 Tahoma,system-ui,sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #8bcaff;outline-offset:3px}.wrap{width:min(1200px,calc(100% - 40px));margin:auto}.header{height:72px;background:#160c10ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:3}.head{display:flex;align-items:center;height:100%;gap:12px}.mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:#501e2a;color:#ff9cab;border:1px solid #914353}.mark svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8}.brand{font-weight:bold;line-height:1.4}.brand small{font:700 9px/1.3 system-ui;color:#bc8891;display:block;letter-spacing:.13em}.nav{margin-inline-start:auto;color:#f0d6d9;font-size:12px;border:1px solid var(--border);padding:7px 13px;border-radius:10px;white-space:nowrap}.hero{margin-top:32px;border-radius:24px;padding:60px 50px;overflow:hidden;position:relative;background:radial-gradient(circle at 15% 20%,#e62f4c4a,transparent 30%),linear-gradient(120deg,#261116,#501b28 60%,#812c3c);border:1px solid #a84a5b75;box-shadow:0 30px 60px #0005}.hero:after{content:'☁';position:absolute;left:7%;top:50%;transform:translateY(-50%);font-size:180px;line-height:1;color:#ff9aac20}.hero-content{position:relative;z-index:1;max-width:780px}.eyebrow{font:700 10px system-ui;letter-spacing:.16em;color:#ff9cab;direction:ltr;text-align:right}.hero h1{font-size:clamp(29px,4.5vw,49px);line-height:1.5;margin:16px 0 10px}.hero h1 span{color:#ffadb8}.hero p{color:#f0d5d8;max-width:670px;margin:0;line-height:2.1}.hero-links{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:24px}.hero-links a{display:inline-flex;padding:9px 18px;border-radius:10px;font-weight:bold}.primary{background:#ffabb7;color:#390e18}.secondary{border:1px solid #ed9eab70}.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.hero-meta span{border:1px solid #f18a9b3b;background:#2a0912bb;color:#f3cbd1;border-radius:8px;padding:3px 10px;font-size:11px}.warning{display:flex;gap:12px;margin:20px 0 0;border:1px solid #6a563a;background:#211c16;border-radius:14px;padding:15px 17px;color:#e4cfab;font-size:12px}.warning strong{color:#ffe1a6}.intro{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.intro article{background:#21151b;border:1px solid var(--border);border-radius:15px;padding:18px}.intro b{display:block;color:#ffe5e8;margin-bottom:5px}.intro p{margin:0;color:var(--muted);font-size:12px}.directory{padding:52px 0}.section-label{color:#ff9bac;letter-spacing:.15em;font:700 10px system-ui;direction:ltr;text-align:right}.directory h2{margin:7px 0;font-size:25px}.subtitle{margin:0 0 20px;color:var(--muted)}.toolbar{display:grid;gap:12px}.search{width:100%;height:50px;border-radius:12px;background:#26171d;color:white;border:1px solid #59343d;padding:0 16px}.filters{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:7px 12px;background:#25181e;color:#e4c4ca;border:1px solid #55323c;border-radius:9px;font-size:12px}.chip[aria-pressed=true]{background:#ffa3b0;color:#330c15;border-color:#ffa3b0}.filter-label{font-size:11px;color:#bc9299;align-self:center}.count{color:#c5a0a5;font-size:12px;margin:18px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{display:flex;flex-direction:column;min-width:0;padding:20px;border:1px solid #57343d;border-radius:16px;background:linear-gradient(155deg,#2a1921,#201419);transition:border-color .2s,transform .2s}.card:hover{border-color:#e07183;transform:translateY(-2px)}.card-top{display:flex;gap:12px;align-items:center}.icon{width:43px;height:43px;display:grid;place-items:center;background:#512533;color:#ffc2cc;border:1px solid #894354;border-radius:12px;font:800 14px system-ui;flex:none}.title{direction:ltr;text-align:left;min-width:0}.title h3{margin:0;font:700 16px/1.5 system-ui;overflow-wrap:anywhere}.domain{font:11px/1.4 system-ui;color:#c6a0a8;overflow-wrap:anywhere}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0 10px}.tag{border-radius:7px;padding:2px 8px;font-size:11px;background:#4a2430;color:#ffc1cb;border:1px solid #75404c}.tag.active{color:#a3e9d1;background:#16382e;border-color:#285c4b}.tag.conditional{color:#f9d391;background:#3a301f;border-color:#685634}.tag.inactive{color:#f7b5b7;background:#3b242a;border-color:#734049}.desc{color:#e0cbd0;margin:0 0 14px;line-height:2;flex:1}.details{border-top:1px solid #51343a;padding-top:11px}.details summary{cursor:pointer;color:#ffadba;font-weight:bold;font-size:12px}.details h4{margin:14px 0 4px;font-size:12px;color:#ffe2e6}.details p{white-space:pre-line;margin:0;color:#d0b7bc;line-height:2;overflow-wrap:anywhere;font-size:12px}.foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:15px}.visit{display:inline-flex;background:#ff9dad;color:#3c101a;padding:7px 13px;border-radius:9px;font-size:12px;font-weight:bold}.visit:hover{background:#ffc3cb}.number{margin-inline-start:auto;color:#ad8991;font:11px system-ui}.empty{grid-column:1/-1;text-align:center;padding:45px;color:var(--muted)}.security{background:#22161b;border:1px solid var(--border);padding:20px;border-radius:15px;margin-bottom:40px;color:#d9c0c5}.security h2{font-size:17px;color:#fff2f2;margin:0 0 8px}.security p{margin:0}.footer{border-top:1px solid var(--border);padding:25px 0 40px;color:#bd999f;font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.footer a{color:#ffb5c0}@media(max-width:700px){.wrap{width:calc(100% - 30px)}.hero{margin-top:18px;padding:32px 23px}.hero:after{font-size:95px;left:5%;top:18%;opacity:.4}.hero h1{font-size:clamp(27px,7vw,37px)}.intro{grid-template-columns:1fr;gap:8px}.intro article{padding:12px 15px}.grid{grid-template-columns:1fr}.directory{padding:37px 0}.card{padding:17px}.header{height:65px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-
-/* Clean black and red theme */
-:root{--bg:#080808;--panel:#111113;--border:#2d2d30;--muted:#a8a8ad}
-body{background:#080808;color:#f5f5f5}.header{background:#0a0a0aec;border-bottom:1px solid #27272a}.brand small{color:#a4a0a2}.mark{background:#240e11;border-color:#6d2029;color:#ff5261}.nav{background:#141416;border-color:#303033;color:#e5e5e7}.nav:hover{border-color:#e53948;color:#fff}
-a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline-color:#ff5966}
-.hero{background:radial-gradient(ellipse at 7% 55%,#d5172e30,transparent 40%),linear-gradient(125deg,#100b0c,#1a0c0f 62%,#3b1017);border-color:#6c252d;box-shadow:0 24px 70px #0009}.hero:after{color:#ff3c4f1a}.eyebrow,.section-label{color:#ff5966}.hero h1 span{color:#ff4656}.hero p{color:#d1c9ca}.primary,.visit{background:#db2638;color:#fff;box-shadow:0 5px 20px #ad142940}.primary:hover,.visit:hover{background:#f03a4b;color:#fff}.secondary{border-color:#634045;color:#f3e8e9}.secondary:hover{border-color:#ed5260}.hero-meta span{background:#100d0ed9;border-color:#593138;color:#d8c3c5}
-.intro article,.security{background:#111113;border-color:#2d2d30}.intro b,.security h2{color:#f3f3f4}.intro p,.security{color:#b2b2b7}.subtitle,.count,.filter-label{color:#aaa9ad}.search{background:#111113;border-color:#343438;color:#f6f6f6}.search:focus{border-color:#d73242}.search::placeholder{color:#818187}.chip{background:#141416;border-color:#303033;color:#c8c8ca}.chip:hover{border-color:#b73846}.chip[aria-pressed=true]{background:#ce2739;border-color:#ce2739;color:white}.card{background:#121214;border-color:#2e2e31;box-shadow:0 12px 28px #0003}.card:hover{border-color:#a02f3c}.icon{background:#281114;border-color:#67303a;color:#ff7a85}.title h3{color:#f6f6f7}.domain,.number{color:#9e9ea4}.tag{background:#2b1418;border-color:#66313a;color:#ffadb5}.desc{color:#d0d0d2}.details{border-color:#2d2d30}.details summary,.footer a{color:#ff6b78}.details h4{color:#efeff0}.details p{color:#b3b3b7}.footer{border-color:#29292c;color:#99999e}
-
-
-:root{--bg:#08090b;--panel:#101114;--border:rgba(177,161,163,.16);--muted:#939094}body{position:relative;background:#08090b;color:#f1eeee}body:before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;opacity:.45;background-image:linear-gradient(#a88d900a 1px,transparent 1px),linear-gradient(90deg,#a88d900a 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}.wrap{width:min(1120px,calc(100% - 48px))}.header{background:#08090bee;border-bottom:0;height:80px}.nav{border-color:#423235;background:#151214;color:#eee}.mark{transform:rotate(-7deg);border-radius:11px;box-shadow:0 0 18px #ff344c16}.brand small{font-family:monospace;letter-spacing:.13em}
-.hero{min-height:415px;display:flex;align-items:center;margin-top:8px;padding:65px 68px 70px;background:radial-gradient(circle at 20% 48%,#b320352e,transparent 27%),radial-gradient(circle at 86% 15%,#9d252c20,transparent 34%),linear-gradient(115deg,#1b1013,#120e12 48%,#0b0c10);border:1px solid #71505566;border-radius:21px;box-shadow:0 25px 80px #0005}.hero:after{display:none}.hero-content{max-width:590px;width:60%;margin-left:auto}.hero h1{font-size:clamp(34px,4.3vw,51px);line-height:1.5;letter-spacing:-.04em}.hero h1 span{color:#ff5361;text-shadow:0 0 22px #ff405733}.hero p{font-size:13px;color:#aaa5a7}.eyebrow{font-size:10px;color:#ff6874}.primary{background:#ee3348;color:#fff;box-shadow:0 7px 25px #e427381e}.hero-meta{gap:6px}.hero-meta span{border:0;background:transparent;color:#a99296;padding:2px 0 2px 12px}.hero-meta span+span:before{content:'·';color:#e93d50;margin-left:10px}
-.hero-visual{position:absolute;left:10%;top:50%;transform:translateY(-50%);width:270px;height:220px;display:grid;place-items:center}.orbit{position:absolute;border:1px solid #d689932d;border-radius:50%}.orbit-one{width:280px;height:100px;transform:rotate(-21deg)}.orbit-two{width:215px;height:64px;transform:rotate(33deg)}.orbit-dot{position:absolute;width:6px;height:6px;background:#ff5361;border-radius:50%;left:39px;top:43px;box-shadow:0 0 13px #ff5361}.hero-mark{width:108px;height:108px;display:grid;place-items:center;position:relative;border:1px solid #f8637759;border-radius:31px;background:linear-gradient(145deg,#812a393f,#170f13 62%);box-shadow:inset 0 0 25px #ff35461a,0 12px 35px #0005;transform:rotate(-8deg)}.hero-mark:before{content:"";position:absolute;inset:-8px;border:1px solid #f653661c;border-radius:34px}.hero-mark svg{width:45px;height:45px;fill:none;stroke:#ff6170;stroke-width:1.5;transform:rotate(8deg);filter:drop-shadow(0 0 8px #ff40577a)}.visual-label{position:absolute;bottom:7px;left:29px;color:#887176;font:8px monospace;letter-spacing:.2em;direction:ltr}.hero-caption{position:absolute;bottom:22px;left:27px;right:27px;display:flex;justify-content:space-between;color:#867579;font:8px monospace;letter-spacing:.14em;direction:ltr}
-.warning{border-color:#685038;background:#201b17}.intro article{background:linear-gradient(145deg,#191417,#0e0e11);border-color:#68505455;border-radius:13px}.intro b{color:#eae4e5}.directory{padding-top:78px}.section-label{font-family:monospace;letter-spacing:.15em;color:#a28e92}.directory h2{font-size:25px}.search,.chip{background:#111114;border-color:#57484a88}.chip[aria-pressed=true]{background:#e13347;border-color:#e13347}.card{background:linear-gradient(145deg,#1b171a,#101013);border-color:#68505477;border-radius:13px;box-shadow:none}.card:hover{transform:translateY(-4px);border-color:#e7455877}.icon{background:#e72c411c;border-color:#ea4f603d;color:#ff6d79}.visit{background:#df3043}.security{background:#121113;border-color:#68505455}.footer{border-color:#68505455}
-@media(max-width:940px){.hero-visual{display:none}.hero-content{width:100%;max-width:none}.hero{padding:50px 40px 64px}}
-@media(max-width:800px){.wrap{width:min(100% - 30px,620px)}.hero{padding:38px 25px 60px;min-height:0}.hero-content{width:100%;max-width:none}.hero-visual{display:none}.hero h1{font-size:clamp(27px,7.5vw,40px)}.hero-caption{bottom:17px;left:20px;right:20px}.directory{padding-top:48px}}
-@media(max-width:420px){.head{gap:8px}.mark{width:36px;height:36px;border-radius:10px}.brand{min-width:0}.brand small{font-size:8px;letter-spacing:.04em}.nav{padding:6px 9px;font-size:11px}}
-
-</style>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="دایرکتوری دوزبانه‌ی سرویس‌های سرور، هاست، دیتابیس، مرورگر ابری، ساب‌دامنه و پروکسی؛ با وضعیت، محدودیت‌ها و راهکارهای عملی.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ServerBook · Matrix Team">
+<meta property="og:title" content="سروربوک | دایرکتوری سرویس‌های ابری Matrix Team">
+<meta property="og:description" content="دایرکتوری دوزبانه‌ی سرویس‌های سرور، هاست، دیتابیس، مرورگر ابری، ساب‌دامنه و پروکسی؛ با وضعیت، محدودیت‌ها و راهکارهای عملی.">
 <meta property="og:url" content="https://matrixteam.cv/server-directory/">
-</head><body id="top"><header class="header"><div class="wrap head"><a href="#top" class="mark" aria-label="خانه"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h7M11 17.5h7"/></svg></a><a href="#top" class="brand">سروربوک<small>SERVERBOOK · CLOUD DIRECTORY</small></a><a class="nav" href="#directory">مشاهده فهرست ↓</a></div></header>
-<main class="wrap"><section class="hero"><div class="hero-visual" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit-dot"></span><div class="hero-mark"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h7M11 17.5h7"/></svg></div><span class="visual-label">SERVERS · CONNECTED</span></div><div class="hero-content"><div class="eyebrow">A CURATED CLOUD DIRECTORY</div><h1>سرویس ابری مناسبِ <span>پروژه‌ات</span> رو پیدا کن.</h1><p>یک راهنمای جست‌وجوپذیر برای مرور سرورها، هاست‌ها و ابزارهای ابری معرفی‌شده در فایل؛ با جزئیات، محدودیت‌ها و نکات هر سرویس، همه در یک جا.</p><div class="hero-links"><a class="primary" href="#directory">کاوش سرویس‌ها ↙</a><a class="secondary" href="#safety">نکات امنیتی</a></div><div class="hero-meta"><span>۵۱ مدخل</span><span>۷ گروه</span><span>جست‌وجو و فیلتر</span></div></div><div class="hero-caption" aria-hidden="true"><span>01</span><span>DISCOVER · BUILD · CONNECT</span></div></section>
-<aside class="warning"><div>⚠️ <strong>پیش از انتخاب:</strong> اطلاعات و وضعیت‌ها از فایل ارسالی نقل شده‌اند و مستقلاً تأیید نشده‌اند. رایگان بودن، ظرفیت، قیمت، مدت و شرایط ممکن است تغییر کرده باشند. برچسب «فعال» تضمین سلامت یا در دسترس بودن نیست. قبل از ثبت‌نام یا پرداخت، شرایط رسمی سرویس را بررسی کنید.</div></aside>
-<section class="intro" aria-label="آشنایی با فهرست"><article><b>۰۱ · جست‌وجو کن</b><p>با نام، قابلیت یا بخشی از توضیحات سرویس دلخواه را پیدا کن.</p></article><article><b>۰۲ · مقایسه کن</b><p>فیلترها و بخش جزئیات، محدودیت‌ها و نکات هر مدخل را نشان می‌دهند.</p></article><article><b>۰۳ · آگاهانه انتخاب کن</b><p>قبل از ساخت حساب، اعتبار، هزینه و مجوز استفاده را در منبع اصلی بررسی کن.</p></article></section>
-<section class="directory" id="directory"><div class="section-label">EXPLORE THE DIRECTORY</div><h2>فهرست سرویس‌های ابری</h2><p class="subtitle">از VPS و هاست تا دیتابیس، مرورگر ابری، دامنه و پروکسی؛ همه مدخل‌ها الزاماً سرور نیستند.</p><div class="toolbar"><input class="search" type="search" id="search" placeholder="جست‌وجو در نام، امکانات یا محدودیت‌ها…" aria-label="جست‌وجو در فهرست" autocomplete="off"><div class="filters" id="groups" role="group" aria-label="گروه‌بندی"></div><div class="filters" id="statuses" role="group" aria-label="فیلتر وضعیت"></div></div><p class="count" id="count" aria-live="polite"></p><div class="grid" id="grid"></div></section>
-<section id="safety" class="security"><h2>امنیت و مسئولیت استفاده</h2><p>سرویس‌های رایگان هم ممکن است هزینه، محدودیت یا خطر امنیتی داشته باشند؛ اطلاعات محرمانه را بدون بررسی اعتماد و مجوز سرویس وارد نکنید. فایل ارسالی درباره یک اسکریپت جعلی منتسب به Daytona هشدار داده است؛ این ادعا مستقلاً تأیید نشده، اما هرگز اسکریپت ناشناس را بدون بررسی اجرا نکنید. دستورها و راهکارهای این فهرست نقل‌شده‌اند و لزوماً بررسی، امن یا مطابق مقررات سرویس نیستند. فقط از روش‌های مجاز و مستند استفاده کنید.</p></section></main><footer class="footer"><div class="wrap footer-inner"><span>سروربوک · راهنمای مستقل منابع ابری</span><span>اطلاعات بر اساس فایل ارسالی؛ بدون تضمین صحت یا پایداری</span><a href="https://github.com/matrixteam403-hash/server-directory" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
+<link rel="canonical" href="https://matrixteam.cv/server-directory/">
+<title>سروربوک | دایرکتوری سرویس‌های ابری Matrix Team</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Vazirmatn-latin-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{
+  font-family:"Vazirmatn";
+  src:url("assets/fonts/Vazirmatn-latin-arabic.woff2") format("woff2");
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
+:root{
+  color-scheme:dark;
+  --bg:#08090b;
+  --panel:#111317;
+  --panel-soft:#15181d;
+  --border:rgba(255,255,255,.09);
+  --border-strong:rgba(255,255,255,.16);
+  --text:#f5f2f2;
+  --text-soft:#d3cccd;
+  --muted:#9c9497;
+  --accent:#d51f34;
+  --accent-hover:#e22b41;
+  --accent-text:#ff6b78;
+  --accent-soft:rgba(213,31,52,.13);
+  --amber:#f4c06a;
+  --amber-bg:rgba(244,192,106,.08);
+  --amber-border:rgba(244,192,106,.3);
+  --amber-text:#f1ddbd;
+  --green:#6ee7bf;
+  --radius:16px;
+  --shadow:0 24px 60px rgba(0,0,0,.32);
+  --font:"Vazirmatn",Tahoma,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+[hidden]{display:none!important}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(900px 420px at 82% -8%,rgba(213,31,52,.18),transparent 64%),
+    radial-gradient(640px 360px at 0 10%,rgba(213,31,52,.05),transparent 62%),
+    var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  font-size:14px;
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.45;
+  background-image:linear-gradient(rgba(255,255,255,.026) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.026) 1px,transparent 1px);
+  background-size:58px 58px;
+  mask-image:linear-gradient(to bottom,#000,transparent 82%);
+  -webkit-mask-image:linear-gradient(to bottom,#000,transparent 82%);
+}
+::selection{background:rgba(213,31,52,.55);color:#fff}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+img,svg{display:block}
+:where(a,button,input,summary):focus-visible{
+  outline:2px solid #ffe1e4;
+  outline-offset:3px;
+  box-shadow:0 0 0 5px rgba(213,31,52,.32);
+}
+.wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+.skip-link{
+  position:fixed;
+  inset-inline-start:16px;
+  top:-70px;
+  z-index:50;
+  padding:9px 15px;
+  border-radius:10px;
+  background:#fff;
+  color:#111;
+  font-weight:700;
+  font-size:12px;
+  transition:top .2s ease;
+}
+.skip-link:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Header */
+.header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(8,9,11,.88);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.head{display:flex;align-items:center;gap:12px;min-height:74px}
+.mark{
+  width:42px;
+  height:42px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  color:var(--accent-text);
+  background:linear-gradient(145deg,#2c1116,#1a0c0f);
+  border:1px solid #6d222c;
+  box-shadow:0 0 22px rgba(213,31,52,.14);
+  transform:rotate(-6deg);
+  transition:transform .2s ease,border-color .2s ease;
+}
+.mark:hover{transform:rotate(0);border-color:#b53343}
+.mark svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8}
+.brand{display:flex;flex-direction:column;min-width:0;line-height:1.35;text-align:start}
+.brand strong{font-size:17px;font-weight:800;color:#fff;letter-spacing:-.01em;white-space:nowrap}
+.brand small{
+  display:block;
+  margin-top:2px;
+  color:#a99da0;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.12em;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.header-actions{margin-inline-start:auto;display:flex;align-items:center;gap:10px;flex:none}
+.nav-link{
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  padding:7px 12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#111317;
+  color:#e7e0e1;
+  font-size:11.5px;
+  font-weight:600;
+  white-space:nowrap;
+  transition:border-color .2s ease,color .2s ease,background .2s ease;
+}
+.nav-link:hover{border-color:rgba(255,107,120,.5);color:#fff;background:#15181d}
+.lang-switch{
+  display:flex;
+  gap:2px;
+  padding:3px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#0f1115;
+}
+.lang-switch button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:30px;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  padding:5px 10px;
+  border-radius:7px;
+  font-size:11px;
+  font-weight:700;
+  line-height:1.5;
+  letter-spacing:.04em;
+  transition:background .2s ease,color .2s ease;
+}
+.lang-switch button:hover{color:#fff}
+.lang-switch button[aria-pressed=true]{background:var(--accent);color:#fff;box-shadow:0 3px 12px rgba(213,31,52,.36)}
+
+/* Hero */
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  margin-top:24px;
+  padding:clamp(32px,5.6vw,64px);
+  border:1px solid #5b2b33;
+  border-radius:26px;
+  background:
+    radial-gradient(circle at 84% 24%,rgba(213,31,52,.26),transparent 34%),
+    radial-gradient(circle at 8% 100%,rgba(213,31,52,.08),transparent 32%),
+    linear-gradient(125deg,#191013 0%,#120e12 52%,#0b0c10 100%);
+  box-shadow:var(--shadow);
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset-inline:12%;
+  top:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,107,120,.6),transparent);
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset-inline-end:-90px;
+  top:-120px;
+  width:320px;
+  height:320px;
+  border-radius:50%;
+  border:1px solid rgba(255,107,120,.08);
+  box-shadow:0 0 0 44px rgba(255,107,120,.025),0 0 0 88px rgba(255,107,120,.018);
+  pointer-events:none;
+  z-index:-1;
+}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(250px,.68fr);gap:36px;align-items:center}
+.hero-content{min-width:0}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:5px 11px;
+  border-radius:999px;
+  border:1px solid rgba(213,31,52,.3);
+  background:rgba(213,31,52,.1);
+  color:#ffb3ba;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.09em;
+  line-height:1.6;
+}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-text);box-shadow:0 0 10px var(--accent-text);flex:none}
+.hero h1{
+  margin:16px 0 14px;
+  max-width:720px;
+  color:#fff;
+  font-size:clamp(31px,4.6vw,53px);
+  font-weight:800;
+  line-height:1.5;
+  letter-spacing:-.03em;
+  text-wrap:balance;
+}
+.hero h1 em{display:inline;font-style:normal;color:var(--accent-text);text-shadow:0 0 26px rgba(255,64,87,.25)}
+.hero-desc{margin:0;max-width:625px;color:#cdc5c7;font-size:14.5px;line-height:2.05}
+.hero-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:25px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:44px;
+  padding:9px 18px;
+  border-radius:11px;
+  border:1px solid transparent;
+  font-size:12.5px;
+  font-weight:700;
+  transition:transform .2s ease,background .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease;
+}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 26px rgba(213,31,52,.28)}
+.btn-primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 14px 30px rgba(213,31,52,.34)}
+.btn-secondary{border-color:var(--border-strong);background:rgba(255,255,255,.025);color:#f0e9ea}
+.btn-secondary:hover{border-color:rgba(255,107,120,.55);background:var(--accent-soft);color:#fff;transform:translateY(-2px)}
+.hero-stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin-top:30px;
+  padding-top:22px;
+  border-top:1px solid var(--border);
+}
+.stat{min-width:0;padding-inline-start:13px;border-inline-start:1px solid var(--border)}
+.stat strong{display:block;color:#fff;font-size:clamp(20px,2.4vw,28px);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:5px;color:var(--muted);font-size:10.5px;line-height:1.6}
+.hero-visual{position:relative;display:grid;place-items:center;min-height:300px;min-width:0}
+.orbit{position:absolute;border:1px solid rgba(255,107,120,.18);border-radius:50%;pointer-events:none}
+.orbit-one{width:min(100%,330px);height:116px;transform:rotate(-19deg)}
+.orbit-two{width:230px;height:76px;transform:rotate(32deg);border-color:rgba(255,255,255,.11)}
+.orbit-dot{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--accent-text);box-shadow:0 0 14px var(--accent-text)}
+.orbit-dot-one{top:31%;inset-inline-start:4%}
+.orbit-dot-two{bottom:28%;inset-inline-end:5%;width:5px;height:5px;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.7)}
+.hero-mark{
+  position:relative;
+  width:112px;
+  height:112px;
+  display:grid;
+  place-items:center;
+  border-radius:31px;
+  border:1px solid rgba(255,107,120,.4);
+  background:linear-gradient(145deg,rgba(128,40,54,.48),rgba(21,13,17,.96) 66%);
+  box-shadow:inset 0 0 28px rgba(255,53,70,.12),0 18px 45px rgba(0,0,0,.45);
+  transform:rotate(-7deg);
+}
+.hero-mark::before{content:"";position:absolute;inset:-9px;border-radius:36px;border:1px solid rgba(255,107,120,.12)}
+.hero-mark svg{width:46px;height:46px;fill:none;stroke:#ff7b86;stroke-width:1.5;transform:rotate(7deg);filter:drop-shadow(0 0 9px rgba(255,64,87,.5))}
+.float-chip{
+  position:absolute;
+  padding:5px 10px;
+  border-radius:999px;
+  border:1px solid #5b2a32;
+  background:#1a1114;
+  color:#ffd2d7;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.1em;
+  line-height:1.5;
+  direction:ltr;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.chip-a{top:28px;inset-inline-start:5%}
+.chip-b{bottom:48px;inset-inline-end:4%}
+.visual-caption{position:absolute;bottom:6px;inset-inline:0;text-align:center;color:#7f7074;font-size:8px;letter-spacing:.18em;direction:ltr}
+
+/* Warning */
+.warning{
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  margin-top:18px;
+  padding:16px 18px;
+  border:1px solid var(--amber-border);
+  border-radius:15px;
+  background:linear-gradient(135deg,var(--amber-bg),rgba(244,192,106,.035));
+  color:var(--amber-text);
+  font-size:12.5px;
+  line-height:1.9;
+}
+.warning-icon{width:20px;height:20px;flex:none;margin-top:4px;color:var(--amber)}
+.warning-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.warning strong{display:block;margin-bottom:2px;color:#ffe0a6;font-size:12.5px;font-weight:700}
+.warning p{margin:0}
+
+/* Steps */
+.intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.intro article{
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  padding:18px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:linear-gradient(145deg,rgba(24,21,25,.72),rgba(12,13,17,.78));
+  transition:border-color .2s ease,transform .2s ease;
+}
+.intro article:hover{border-color:rgba(255,107,120,.28);transform:translateY(-2px)}
+.step-num{
+  width:34px;
+  height:34px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  border:1px solid rgba(213,31,52,.28);
+  background:var(--accent-soft);
+  color:#ff96a0;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.06em;
+  direction:ltr;
+}
+.intro h3{margin:0 0 4px;color:#f4f0f1;font-size:13.5px;font-weight:700;line-height:1.6}
+.intro p{margin:0;color:var(--muted);font-size:11.5px;line-height:1.85}
+
+/* Directory */
+.directory{padding:66px 0 54px}
+.section-label{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--accent-text);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  line-height:1.6;
+}
+.section-label::before{content:"";width:18px;height:1px;background:var(--accent);flex:none}
+.directory h2, .security h2{margin:8px 0 8px;color:#fff;font-size:clamp(22px,2.8vw,30px);font-weight:800;line-height:1.4;letter-spacing:-.02em}
+.subtitle{margin:0;max-width:720px;color:var(--muted);font-size:13px;line-height:1.9}
+.toolbar{
+  display:grid;
+  gap:14px;
+  margin-top:24px;
+  padding:16px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:linear-gradient(145deg,rgba(20,22,27,.9),rgba(12,13,17,.9));
+  box-shadow:0 14px 40px rgba(0,0,0,.16);
+}
+.search-wrap{position:relative}
+.search-icon{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none;fill:none;stroke:currentColor;stroke-width:1.8}
+.search{
+  width:100%;
+  height:52px;
+  padding-inline:46px 44px;
+  border-radius:13px;
+  border:1px solid var(--border-strong);
+  background:#0c0e12;
+  color:var(--text);
+  font-size:13px;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.search::placeholder{color:#8d8588;opacity:1}
+.search:hover{border-color:rgba(255,255,255,.24)}
+.search:focus{border-color:var(--accent-text);outline:none;box-shadow:0 0 0 4px rgba(213,31,52,.2)}
+.search:focus-visible{outline:2px solid #ffe1e4;outline-offset:2px}
+.search:not(:placeholder-shown)+.search-hint{display:none}
+.search-hint{
+  position:absolute;
+  inset-inline-end:14px;
+  top:50%;
+  transform:translateY(-50%);
+  min-width:23px;
+  height:23px;
+  display:grid;
+  place-items:center;
+  border-radius:6px;
+  border:1px solid var(--border);
+  background:#15181d;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:600;
+  line-height:1;
+  pointer-events:none;
+}
+.filter-row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.filter-label{color:var(--muted);font-size:11px;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:34px;
+  padding:5px 11px;
+  border-radius:9px;
+  border:1px solid var(--border);
+  background:#14171c;
+  color:#d6d0d1;
+  font-size:11.5px;
+  font-weight:600;
+  line-height:1.6;
+  transition:border-color .2s ease,color .2s ease,background .2s ease;
+}
+.chip:hover{border-color:rgba(255,107,120,.5);color:#fff}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip-count{
+  min-width:20px;
+  padding:0 4px;
+  border-radius:5px;
+  background:rgba(255,255,255,.055);
+  color:var(--muted);
+  font-size:10px;
+  font-weight:700;
+  line-height:1.7;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+.chip[aria-pressed=true] .chip-count{background:rgba(0,0,0,.2);color:#fff}
+.results-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 13px}
+.count{margin:0;color:var(--muted);font-size:12px}
+.count b{color:#e9e3e4;font-weight:700}
+.reset{
+  min-height:34px;
+  padding:5px 12px;
+  border-radius:9px;
+  border:1px solid var(--border-strong);
+  background:transparent;
+  color:#ffb3ba;
+  font-size:11px;
+  font-weight:600;
+  transition:border-color .2s ease,color .2s ease,background .2s ease;
+}
+.reset:hover{border-color:var(--accent-text);background:var(--accent-soft);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.card{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  padding:19px;
+  border:1px solid rgba(255,255,255,.095);
+  border-radius:15px;
+  background:linear-gradient(145deg,#18161a 0%,#101114 100%);
+  transition:border-color .22s ease,transform .22s ease,box-shadow .22s ease;
+}
+@media (hover:hover){
+  .card:hover{border-color:rgba(255,107,120,.42);transform:translateY(-3px);box-shadow:0 18px 36px rgba(0,0,0,.26)}
+}
+.card:focus-within{border-color:rgba(255,107,120,.42)}
+.card-top{display:flex;align-items:center;gap:12px;min-width:0}
+.icon{
+  width:44px;
+  height:44px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  border:1px solid rgba(255,107,120,.24);
+  background:linear-gradient(145deg,rgba(213,31,52,.16),rgba(213,31,52,.05));
+  color:#ff8a95;
+  font-size:12.5px;
+  font-weight:800;
+  letter-spacing:.03em;
+  direction:ltr;
+}
+.title{min-width:0;flex:1}
+.title h3{margin:0;color:#fff;font-size:15.5px;font-weight:700;line-height:1.48;overflow-wrap:anywhere}
+.domain{display:block;margin-top:2px;color:#9d9598;font-size:10.5px;line-height:1.55;overflow-wrap:anywhere;direction:ltr;text-align:start}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 11px}
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:2px 8px;
+  border-radius:7px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.035);
+  color:#d8d1d2;
+  font-size:10.5px;
+  font-weight:600;
+  line-height:1.75;
+}
+.tag.status-active{color:#8ceccb;background:rgba(52,211,153,.08);border-color:rgba(110,231,191,.24)}
+.tag.status-conditional{color:#f6cd88;background:rgba(244,192,106,.08);border-color:rgba(244,192,106,.24)}
+.tag.status-inactive{color:#f4a5ae;background:rgba(213,31,52,.09);border-color:rgba(255,107,120,.24)}
+.tag.status-active::before,.tag.status-conditional::before,.tag.status-inactive::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
+.desc{flex:1;margin:0 0 15px;color:var(--text-soft);font-size:12.5px;line-height:1.95;overflow-wrap:anywhere}
+.details{border-top:1px solid var(--border);padding-top:12px}
+.details summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:2px 0;
+  border-radius:6px;
+  color:var(--accent-text);
+  font-size:12px;
+  font-weight:700;
+  line-height:1.7;
+  list-style:none;
+  cursor:pointer;
+}
+.details summary::-webkit-details-marker{display:none}
+.details summary:hover{color:#ffb0b8}
+.details summary svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s ease}
+.details[open] summary svg{transform:rotate(180deg)}
+.details-body{padding-top:3px}
+.details h4{margin:14px 0 3px;color:#f2eef0;font-size:11px;font-weight:700;line-height:1.7}
+.details p{margin:0;white-space:pre-line;color:#bdb6b8;font-size:11.5px;line-height:1.95;overflow-wrap:anywhere}
+.foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+.visit{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:38px;
+  padding:6px 13px;
+  border-radius:9px;
+  background:var(--accent);
+  color:#fff;
+  font-size:11.5px;
+  font-weight:700;
+  line-height:1.6;
+  box-shadow:0 6px 18px rgba(213,31,52,.2);
+  transition:background .2s ease,transform .2s ease;
+}
+.visit:hover{background:var(--accent-hover);transform:translateY(-1px)}
+.visit span{font-size:12px;line-height:1}
+.number{margin-inline-start:auto;color:#9a9295;font-size:10.5px;letter-spacing:.05em;direction:ltr;font-variant-numeric:tabular-nums}
+.empty{
+  grid-column:1/-1;
+  padding:52px 20px;
+  text-align:center;
+  border:1px dashed var(--border-strong);
+  border-radius:16px;
+  background:rgba(255,255,255,.018);
+}
+.empty svg{width:40px;height:40px;margin:0 auto 12px;color:var(--accent-text);fill:none;stroke:currentColor;stroke-width:1.5}
+.empty h3{margin:0 0 5px;color:#fff;font-size:15px;font-weight:700}
+.empty p{margin:0 auto 16px;max-width:410px;color:var(--muted);font-size:12px}
+.empty .reset{min-height:38px}
+
+/* Safety */
+.security{
+  margin-bottom:48px;
+  padding:clamp(22px,3vw,34px);
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:
+    radial-gradient(circle at 10% 0,rgba(213,31,52,.09),transparent 38%),
+    linear-gradient(145deg,#121115,#0c0d11);
+}
+.security-head{max-width:760px}
+.security-lead{margin:0;color:var(--muted);font-size:12.5px;line-height:1.95}
+.safety-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.safety-grid article{padding:16px;border:1px solid var(--border);border-radius:13px;background:rgba(255,255,255,.022)}
+.safety-grid h3{margin:0 0 6px;color:#f3eff0;font-size:12.5px;font-weight:700;line-height:1.65}
+.safety-grid p{margin:0;color:#b9b2b4;font-size:11.5px;line-height:1.9;overflow-wrap:anywhere}
+.safety-note{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--border);color:var(--muted);font-size:11.5px;line-height:1.8}
+
+/* Footer */
+.footer{border-top:1px solid var(--border);background:rgba(8,9,11,.55);padding:30px 0 36px;color:var(--muted);font-size:11.5px}
+.footer-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:26px;flex-wrap:wrap}
+.footer-brand{max-width:520px}
+.footer-brand strong{display:block;margin-bottom:6px;color:#fff;font-size:14.5px;font-weight:700}
+.footer-brand p{margin:0;line-height:1.9}
+.footer-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px}
+.footer-links a{padding:4px 0;color:#d1cacc;transition:color .2s ease}
+.footer-links a:hover{color:var(--accent-text)}
+
+/* English typography */
+html[lang=en] .hero h1{line-height:1.16;letter-spacing:-.035em}
+html[lang=en] .directory h2,html[lang=en] .security h2{line-height:1.25}
+html[lang=en] .desc{line-height:1.68}
+html[lang=en] .details p{line-height:1.72}
+html[lang=en] .intro p{line-height:1.68}
+
+@media(max-width:940px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .hero-content{max-width:none}
+  .safety-grid{grid-template-columns:1fr}
+}
+@media(max-width:800px){
+  .wrap{width:min(100% - 30px,620px)}
+  .hero h1{font-size:clamp(27px,7.2vw,40px)}
+  .intro{grid-template-columns:1fr;gap:10px}
+  .intro article{padding:15px}
+  .grid{grid-template-columns:1fr}
+  .directory{padding:46px 0 42px}
+  .toolbar{margin-top:20px}
+}
+@media(max-width:640px){
+  html{scroll-padding-top:80px}
+  .head{min-height:64px;gap:9px}
+  .mark{width:36px;height:36px;border-radius:10px}
+  .mark svg{width:20px;height:20px}
+  .brand strong{font-size:15.5px}
+  .brand small{font-size:8px;letter-spacing:.06em}
+  .nav-link{display:none}
+  .header-actions{gap:6px}
+  .lang-switch{padding:2px}
+  .lang-switch button{min-height:34px;padding:4px 8px;font-size:10.5px}
+  .hero{margin-top:16px;padding:30px 22px 28px;border-radius:20px}
+  .hero-desc{font-size:13px}
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;margin-top:26px;padding-top:19px}
+  .stat strong{font-size:22px}
+  .hero-links{gap:8px}
+  .btn{min-height:42px;padding:8px 15px}
+  .warning{padding:14px 14px;font-size:12px}
+  .directory{padding:38px 0 36px}
+  .toolbar{padding:12px;border-radius:15px}
+  .search{height:48px;font-size:12.5px}
+  .search-hint{display:none}
+  .card{padding:16px}
+  .results-bar{margin:15px 0 11px}
+  .security{padding:20px 17px;border-radius:16px;margin-bottom:36px}
+  .footer{padding:25px 0 30px}
+  .footer-links{gap:4px 13px}
+}
+@media(max-width:420px){
+  .wrap{width:calc(100% - 26px)}
+  .brand strong{font-size:14.5px}
+  .brand small{font-size:7px;letter-spacing:.03em}
+  .lang-switch button{padding:4px 7px;font-size:10px}
+  .hero{padding:26px 17px 24px}
+  .hero h1{font-size:clamp(25px,8vw,32px)}
+  .hero-stats{gap:13px 10px}
+  .stat{padding-inline-start:10px}
+  .stat span{font-size:9.5px}
+  .toolbar{padding:10px;gap:12px}
+  .chip{padding:5px 9px;font-size:11px}
+  .card{padding:15px}
+  .details summary{font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#directory" data-i18n="skip">رفتن به فهرست سرویس‌ها</a>
+<header class="header">
+  <div class="wrap head">
+    <a href="#top" class="mark" aria-label="ServerBook" data-i18n-aria="brandLabel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h7M11 17.5h7"/></svg>
+    </a>
+    <a href="#top" class="brand">
+      <strong data-i18n="brandName">سروربوک</strong>
+      <small>MATRIX TEAM · SERVER DIRECTORY</small>
+    </a>
+    <div class="header-actions">
+      <a class="nav-link" href="#directory" data-i18n="navDirectory">مشاهده فهرست</a>
+      <div class="lang-switch" role="group" aria-label="انتخاب زبان" data-i18n-aria="langLabel">
+        <button type="button" data-lang="fa" aria-pressed="true" aria-label="فارسی" lang="fa">FA</button>
+        <button type="button" data-lang="en" aria-pressed="false" aria-label="English" lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="eyebrow" data-i18n="heroEyebrow">فهرست منتخب سرویس‌های ابری</div>
+        <h1 id="hero-title"><span data-i18n="heroLead">سرویس ابری مناسب پروژه‌ات را</span> <em data-i18n="heroAccent">آگاهانه‌تر انتخاب کن.</em></h1>
+        <p class="hero-desc" data-i18n="heroDesc">همه‌ی سرویس‌های فهرست، از VPS و هاست تا دیتابیس، مرورگر ابری، ساب‌دامنه و پروکسی، یک‌جا در دسترس‌اند؛ وضعیت، محدودیت‌ها و راهکارهای عملی هر مدخل را مقایسه کن و انتخاب را ساده‌تر کن.</p>
+        <div class="hero-links">
+          <a class="btn btn-primary" href="#directory"><span data-i18n="heroBrowse">مرور سرویس‌ها</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
+          <a class="btn btn-secondary" href="#safety" data-i18n="heroSafety">نکات امنیتی</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong data-stat="total">—</strong><span data-i18n="statTotal">سرویس در فهرست</span></div>
+          <div class="stat"><strong data-stat="active">—</strong><span data-i18n="statActive">فعال طبق منبع</span></div>
+          <div class="stat"><strong data-stat="conditional">—</strong><span data-i18n="statConditional">مشروط طبق منبع</span></div>
+          <div class="stat"><strong data-stat="groups">—</strong><span data-i18n="statGroups">گروه اصلی</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <span class="orbit orbit-one"></span>
+        <span class="orbit orbit-two"></span>
+        <span class="orbit-dot orbit-dot-one"></span>
+        <span class="orbit-dot orbit-dot-two"></span>
+        <div class="hero-mark">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h7M11 17.5h7"/></svg>
+        </div>
+        <span class="float-chip chip-a">FA / EN</span>
+        <span class="float-chip chip-b">24 / 7</span>
+        <span class="visual-caption">MATRIX TEAM · CLOUD INDEX</span>
+      </div>
+    </div>
+  </section>
+
+  <aside class="warning" role="note" aria-labelledby="warning-title">
+    <span class="warning-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4 3.5 19h17L12 4Z"/><path d="M12 9.5v4.5M12 16.8h.01"/></svg></span>
+    <div>
+      <strong id="warning-title" data-i18n="warnTitle">پیش از انتخاب بخوانید</strong>
+      <p data-i18n="warnText">اطلاعات و وضعیت‌ها از فایل ارسالی نقل شده‌اند و مستقلاً تأیید نشده‌اند. رایگان بودن، ظرفیت، قیمت، مدت و شرایط سرویس‌ها ممکن است تغییر کرده باشد و برچسب «فعال» تضمین سلامت یا در دسترس بودن نیست. پیش از ثبت‌نام یا پرداخت، شرایط رسمی سرویس را بررسی کنید.</p>
+    </div>
+  </aside>
+
+  <section class="intro" aria-label="روش استفاده از فهرست" data-i18n-aria="stepsLabel">
+    <article>
+      <span class="step-num" aria-hidden="true">01</span>
+      <div><h3 data-i18n="step1Title">بگرد و پیدا کن</h3><p data-i18n="step1Text">با نام سرویس، کاربرد یا بخشی از توضیحات جست‌وجو کن و با گروه و وضعیت، فهرست را دقیق‌تر کن.</p></div>
+    </article>
+    <article>
+      <span class="step-num" aria-hidden="true">02</span>
+      <div><h3 data-i18n="step2Title">مقایسه کن</h3><p data-i18n="step2Text">بخش محدودیت‌ها و راهکارها را باز کن تا هزینه‌ها، سقف‌ها و نکات هر سرویس را کنار هم ببینی.</p></div>
+    </article>
+    <article>
+      <span class="step-num" aria-hidden="true">03</span>
+      <div><h3 data-i18n="step3Title">با چشم باز انتخاب کن</h3><p data-i18n="step3Text">پیش از ثبت‌نام یا پرداخت، شرایط رسمی، مجوز استفاده و امنیت سرویس را در منبع اصلی بررسی کن.</p></div>
+    </article>
+  </section>
+
+  <section class="directory" id="directory" aria-labelledby="directory-title">
+    <div class="section-label" data-i18n="dirLabel">کاوش در فهرست</div>
+    <h2 id="directory-title" data-i18n="dirTitle">فهرست سرویس‌های ابری</h2>
+    <p class="subtitle" data-i18n="dirSubtitle">از سرور و هاست تا دیتابیس، مرورگر ابری، ساب‌دامنه و پروکسی؛ همه‌ی مدخل‌ها الزاماً سرور نیستند.</p>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="search" type="search" id="search" placeholder="جست‌وجو در نام، امکانات یا محدودیت‌ها…" aria-label="جست‌وجو در فهرست سرویس‌ها" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchLabel" autocomplete="off" spellcheck="false">
+        <kbd class="search-hint" aria-hidden="true">/</kbd>
+      </div>
+      <div class="filter-row">
+        <div class="filters" id="groups" role="group" aria-label="فیلتر بر اساس گروه" data-i18n-aria="filterGroups"></div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label" data-i18n="filterStatusLabel">وضعیت طبق منبع:</span>
+        <div class="filters" id="statuses" role="group" aria-label="فیلتر بر اساس وضعیت" data-i18n-aria="filterStatus"></div>
+      </div>
+    </div>
+    <div class="results-bar">
+      <p class="count" id="count" aria-live="polite"></p>
+      <button class="reset" id="reset" type="button" hidden data-i18n="resetFilters">حذف فیلترها</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="security" id="safety" aria-labelledby="safety-title">
+    <div class="security-head">
+      <div class="section-label" data-i18n="safetyLabel">استفاده مسئولانه</div>
+      <h2 id="safety-title" data-i18n="safetyTitle">امنیت و مسئولیت استفاده</h2>
+      <p class="security-lead" data-i18n="safetyLead">سرویس رایگان به معنی بی‌خطر یا بی‌هزینه نیست. پیش از ورود اطلاعات حساس یا اجرای دستورها، شرایط و مجوز سرویس را بررسی کن.</p>
+    </div>
+    <div class="safety-grid">
+      <article><h3 data-i18n="safety1Title">اطلاعات را خودت بررسی کن</h3><p data-i18n="safety1Text">وضعیت‌ها، قیمت‌ها و ظرفیت‌ها از فایل ارسالی نقل شده‌اند و ممکن است تغییر کرده باشند. برچسب «فعال» تضمین در دسترس بودن یا سلامت سرویس نیست.</p></article>
+      <article><h3 data-i18n="safety2Title">اسکریپت ناشناس اجرا نکن</h3><p data-i18n="safety2Text">منبع فایل درباره‌ی اسکریپت جعلی منتسب به Daytona با مسیر dxdgame/DAYTONA-VPS1/main/install.sh هشدار داده است؛ این اسکریپت مخفیانه sshx را اجرا می‌کند و دسترسی Root را در اختیار دیگران می‌گذارد. هرگز آن را اجرا نکن و فقط از منابع رسمی استفاده کن.</p></article>
+      <article><h3 data-i18n="safety3Title">مرزهای مالی و قانونی را بشناس</h3><p data-i18n="safety3Text">فقط از روش‌های مجاز و مستند استفاده کن. پیش از ثبت کارت یا پرداخت، هزینه‌ها، شرایط استفاده و قوانین سرویس‌دهنده را بخوان و برای حساب‌های آزمایشی از اطلاعات حساس استفاده نکن.</p></article>
+    </div>
+    <p class="safety-note" data-i18n="safetyNote">این فهرست جای بررسی مستندات رسمی هر سرویس را نمی‌گیرد.</p>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <strong data-i18n="brandName">سروربوک</strong>
+      <p data-i18n="footerDesc">راهنمای دوزبانه‌ی Matrix Team برای مقایسه‌ی سرویس‌های ابری؛ برگرفته از منبع ارسالی و بدون تضمین صحت یا پایداری.</p>
+    </div>
+    <nav class="footer-links" aria-label="پیوندهای پانویس" data-i18n-aria="footerNavLabel">
+      <a href="#directory" data-i18n="footerDirectory">فهرست سرویس‌ها</a>
+      <a href="#safety" data-i18n="footerSafety">امنیت و مسئولیت</a>
+      <a href="#top" data-i18n="footerTop">بازگشت به بالا ↑</a>
+      <a href="https://github.com/matrixteam403-hash/server-directory" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </div>
+</footer>
 <script>
-const DATA=[{"id": 1, "name": "Runta", "url": "https://runta.com/", "group": 1, "status": "active", "description": "سرور مجازی (VPS) لینوکسی مخصوص اجرای ایجنت‌های هوش مصنوعی و پروژه‌های برنامه‌نویسی (۲۴/۷). دارای ۵۰ دلار اعتبار اولیه رایگان بدون نیاز به کارت اعتباری، امکان انتخاب دستی منابع تا ۶۴ گیگابایت RAM و ۳۲ هسته CPU، آدرس IPv4 اختصاصی و اتصال SSH (کلید Ed25519).", "limits": "- انتخاب منابع بالا (مثل ۶۴ گیگ رم و ۳۲ هسته CPU) باعث تمام شدن سریع اعتبار ۵۰ دلاری می‌شود.\n- ورود با رمز عبور ندارد و نیازمند ساخت کلید SSH از نوع Ed25519 است.\n- وضعیت عملکرد آن برای ساخت VPN/فیلترشکن تست نشده است.", "solutions": "- برای افزایش عمر اعتبار ۵۰ دلاری، هنگام ساخت سرور کمترین منابع مورد نیاز خود را انتخاب کنید.\n- از داخل تنظیمات سایت، قابلیت خاموش شدن خودکار را در زمان عدم استفاده فعال کنید.\n- برای ساخت کلید SSH در Termux یا لینوکس، openssh را نصب کرده (pkg update && pkg install openssh)، دستور ssh-keygen -t ed25519 را اجرا کنید و خروجی cat ~/.ssh/id_ed25519.pub را در بخش Keys سایت قرار دهید."}, {"id": 2, "name": "Nodaroo", "url": "https://panel.nodaroo.com/", "group": 1, "status": "active", "description": "پنل سرور و هاست رایگان و دائمی (بدون محدودیت زمانی)، مناسب اجرای ربات تلگرام و تست کدهای برنامه‌نویسی. دارای ۶ گیگابایت RAM و ۲۰۰٪ CPU. ثبت‌نام از طریق اکانت Discord انجام می‌شود. (SSH مستقیم ندارد.)", "limits": "- برای باز کردن کشورهای بیشتر، دریافت رم اضافه و ارتقای منابع، نیاز به زیرمجموعه‌گیری و جمع‌آوری کردیت است.\n- ثبت‌نام وابسته به داشتن اکانت Discord است.\n- برای ساخت فیلترشکن تست نشده است.", "solutions": "- اگر ۶ گیگ رم و ۲۰۰٪ CPU پایه برای ربات یا کد شما کافی است، همان پلن رایگان اولیه بدون زیرمجموعه‌گیری قابل استفاده است.\n- در صورت نیاز به لوکیشن یا منابع بالاتر، از سیستم کردیت و معرفی کاربران در داخل پنل استفاده کنید."}, {"id": 3, "name": "Prized", "url": "https://prized.dev/", "group": 1, "status": "active", "description": "سرور مجازی (VPS) لینوکسی مناسب ایجنت‌های هوش مصنوعی و ربات تلگرام. دارای ۳۰ دلار اعتبار اولیه رایگان، ۴ گیگابایت RAM، ۲ هسته CPU، آدرس IPv4 رایگان و کلید SSH. ثبت‌نام با اکانت GitHub یا Google. نرخ مصرف در حالت فعال حدود ۰.۰۳ دلار (۳ سنت) در ساعت است.", "limits": "- سرور تا ۱۲ ساعت مداوم روشن می‌ماند و پس از آن به حالت Sleep می‌رود.\n- نکته بسیار مهم هزینه: در حالت Sleep به‌جای ۳ سنت، ساعتی ۰.۱۴ دلار (۱۴ سنت) از اعتبار کسر می‌شود که بسیار گران‌تر از حالت فعال است.\n- روی IPv4 داده‌شده پینگ (ICMP) پاسخ نمی‌دهد و گزینه‌ای برای باز کردن آن وجود ندارد (مناسب بودن برای VPN نامشخص است).", "solutions": "- پیش از رسیدن به مرز ۱۲ ساعت، وضعیت سرور را در داشبورد بررسی کرده و در صورت عدم نیاز آن را کاملاً خاموش یا حذف کنید تا هزینه سنگین Sleep کسر نشود.\n- در حالت فعال (۰.۰۳ دلار/ساعت)، ۳۰ دلار معادل حدود ۱۰۰۰ ساعت کارکرد است؛ مرتب بخش Billing را کنترل کنید."}, {"id": 4, "name": "Run.cloud", "url": "https://run.cloud/", "group": 1, "status": "active", "description": "سرور مجازی کوچک (Sandbox) همراه با محیط گرافیکی (GUI)، مناسب تست کد و اجرای ایجنت‌های هوش مصنوعی. دارای ۵ دلار اعتبار اولیه رایگان (حداکثر حدود ۱۰ روز در صورت روشن بودن ۲۴/۷). اطلاعات و فایل‌ها پس از خاموشی حفظ می‌شوند.", "limits": "- دسترسی SSH ندارد و فقط به‌صورت محیط سندباکس تحت وب کار می‌کند.\n- پس از ۴ دقیقه عدم فعالیت (Idle) سرور به‌طور خودکار خاموش می‌شود.\n- IP ثابت نمی‌دهد و به‌خاطر خاموشی ۴ دقیقه‌ای اصلاً مناسب فیلترشکن نیست.\n- مشخصات دقیق RAM و CPU در پلن رایگان اعلام نشده و اعتبار ۵ دلاری در حالت ۲۴/۷ نهایتاً ۱۰ روز دوام می‌آورد.", "solutions": "- چون با خاموش شدن خودکار بعد از ۴ دقیقه اطلاعات حذف نمی‌شود، سرور را فقط هنگام کار واقعی روشن نگه دارید تا اعتبار ۵ دلاری بیش از ۱۰ روز دوام بیاورد."}, {"id": 5, "name": "Cloady", "url": "https://cloady.com/", "group": 1, "status": "active", "description": "هاست کانتینری / VPS مناسب اجرای ربات تلگرام و پنل‌های فیلترشکن Xray (تست‌شده با ایمیج 3x-ui روی اپراتورهای سامانتل و رایتل). دارای ۱ ماه اشتراک رایگان با چند لوکیشن از جمله هند، استرالیا و ژاپن (مشخصات دقیق RAM/CPU مشخص نیست).", "limits": "- مدت رایگان فقط ۱ ماه است و شرایط سرویس ممکن است تغییر کند.\n- سرعت و کیفیت اتصال هر کشور روی اپراتورهای مختلف متفاوت است و ممکن است روی همه اپراتورها وصل نشود.\n- استفاده از پورت پیش‌فرض دامنه ممکن است باعث بروز خطای Xray شود.\n- SSH مستقیم استاندارد ندارد.", "solutions": "- در صورت بروز خطای Xray، پورت کانفیگ را از پورت پیش‌فرض دامنه به پورت‌های دیگر تغییر دهید.\n- اگر یک لوکیشن روی اپراتور شما وصل نشد، لوکیشن‌های دیگر (هند، استرالیا، ژاپن) را آزمایش کنید.\n- برای امنیت بیشتر، هنگام ثبت‌نام از اکانت GitHub فرعی استفاده کنید و قبل از پایان ۱ ماه از اطلاعات بکاپ بگیرید.\n- برای تغییر نام کاربری و رمز پنل 3x-ui می‌توان از دستور /app/x-ui setting -username admin -password <PASSWORD> استفاده کرد (در صورت خطا با نام ایمیج، از مخزن رسمی mhsanaei/3x-ui استفاده کنید)."}, {"id": 6, "name": "Zode", "url": "https://console.zode.dev/billing", "group": 1, "status": "active", "description": "سرور مجازی (VPS) لینوکسی مناسب ایجنت‌های هوش مصنوعی و پروژه‌های برنامه‌نویسی. دارای ۱۰ دلار اعتبار اولیه رایگان، ۴ گیگابایت RAM و ۲ هسته CPU. در حالت روشن ۲۴/۷ حدود ۲۳ روز فعال می‌ماند.", "limits": "- اعتبار اولیه ۱۰ دلاری در حالت دائمی (۲۴/۷) حداکثر حدود ۲۳ روز پاسخگو است.\n- برای ساخت فیلترشکن تست شده و کار نکرده است.\n- دسترسی SSH کامل ذکر نشده است.", "solutions": "- در زمان‌هایی که با سرور کار نمی‌کنید آن را متوقف (Stop) کنید تا عمر اعتبار ۱۰ دلاری بیشتر شود.\n- صرفاً برای پروژه‌های برنامه‌نویسی، اسکریپت‌ها و ایجنت‌های هوش مصنوعی استفاده کنید."}, {"id": 7, "name": "CreateOS Sandbox", "url": "https://createos.sh/app/sandbox", "group": 1, "status": "active", "description": "سرور مجازی / سندباکس با سیستم‌عامل Ubuntu 26، مناسب ایجنت‌های هوش مصنوعی و ربات تلگرام (۲۴/۷). دارای ۵۰۰ دلار اعتبار اولیه رایگان (مصرف ساعتی)، ۲ گیگابایت RAM و ۲ هسته CPU.", "limits": "- مصرف به‌صورت ساعتی از اعتبار ۵۰۰ دلاری کسر می‌شود.\n- مناسب ساخت فیلترشکن (VPN) نیست.\n- SSH مستقیم ندارد (محیط سندباکس).", "solutions": "- تیک گزینه Pause را در تنظیمات فعال کنید تا در زمان عدم استفاده، سرور به‌طور خودکار خاموش شود و اعتبار دیرتر تمام شود."}, {"id": 8, "name": "Simular Box", "url": "https://box.simular.ai/", "group": 1, "status": "active", "description": "محیط VPS لینوکسی مخصوص ایجنت‌های هوش مصنوعی و برنامه‌نویسی با قابلیت استفاده در وب و اپلیکیشن اختصاصی ویندوز. دارای ۴ گیگابایت RAM، ۲ هسته CPU، اینترنت پرسرعت (تا 10Gbps) و ۱۰۰۰ کردیت رایگان روزانه (شارژ مجدد هر ۲۴ ساعت).", "limits": "- اتصال SSH ندارد.\n- آدرس IPv4 آن به‌درستی کار نمی‌کند و مناسب فیلترشکن نیست.\n- پس از ۱۰ دقیقه عدم فعالیت (Idle) سرور به‌طور خودکار غیرفعال می‌شود.", "solutions": "- به‌جای SSH از نرم‌افزار اختصاصی ویندوز این سرویس استفاده کنید.\n- برای جلوگیری از خاموشی پس از ۱۰ دقیقه بیکاری، از اسکریپت یا روش‌های حفظ فعالیت سشن (Keep-Alive) در زمان کار استفاده کنید و از اطلاعات مهم بکاپ داشته باشید."}, {"id": 9, "name": "InstaBox", "url": "https://instabox.sh/", "group": 1, "status": "active", "description": "سرور VPS / سندباکس لینوکسی پرقدرت مناسب تست کد و اجرای ایجنت‌های هوش مصنوعی. دارای ۸ گیگابایت RAM، ۴ هسته CPU و ۲۰ گیگابایت هارد. ثبت‌نام با ایمیل اصلی یا اکانت GitHub.", "limits": "- در پلن رایگان هر نوبت فقط ۳۰ دقیقه فعال می‌ماند و سپس خاموش می‌شود.\n- اتصال SSH مستقیم ندارد و برای VPN تست نشده است.", "solutions": "- برای جلوگیری از خاموشی ۳۰ دقیقه‌ای، می‌توان از یک اسکریپت پینگ/بیدارنگه‌دارنده روی یک هاست پایتون ۲۴/۷ رایگان (مثل wispbyte.com) استفاده کرد.\n- توجه داشته باشید استفاده از اسکریپت‌های Keep-Alive ممکن است با قوانین سرویس‌دهنده مغایرت داشته باشد؛ بنابراین همیشه از فایل‌های مهم نسخه پشتیبان بگیرید."}, {"id": 10, "name": "InjectCloud", "url": "https://injectcloud.space/", "group": 1, "status": "active", "description": "هاست رایگان و ۲۴/۷ (بدون محدودیت زمانی) برای میزبانی ربات تلگرام و پروژه‌های برنامه‌نویسی. پشتیبانی از زبان‌های Python، Node.js، Rust و Go با امکان ایمپورت مستقیم از GitHub یا آپلود دستی فایل. (مشخصات دقیق RAM/CPU ذکر نشده است.)", "limits": "- در پلن رایگان فقط بخش ساخت و میزبانی ربات (Bot Hosting) رایگان است و سایر بخش‌ها پولی هستند.\n- ممکن است سایت بدون فیلترشکن باز نشود.\n- دسترسی SSH و قابلیت ساخت VPN ندارد.", "solutions": "- با VPN مناسب وارد سایت شوید و پروژه خود را از طریق بخش Bot Hosting به‌صورت مستقیم از GitHub ایمپورت یا دستی آپلود کنید."}, {"id": 11, "name": "Wasmer", "url": "https://wasmer.io/", "group": 1, "status": "active", "description": "پلتفرم و هاست رایگان و ۲۴/۷ برای ربات تلگرام و اپلیکیشن‌های Python و PHP. منابع دقیق پلن رایگان: ۱ گیگابایت فضا (Storage)، ۱۵۰ گیگابایت پهنای باند، ۱۰۰,۰۰۰ درخواست، ۵ GB/h حافظه (Memory) و ۱۰۰ مگابایت دیتابیس داخلی.", "limits": "- دارای سقف مشخص منابع (۱ گیگ دیسک، ۱۰۰ مگابایت دیتابیس، ۱۵۰ گیگ پهنای باند و ۱۰۰ هزار درخواست).\n- برای استقرار پروژه نیاز به اتصال و اعطای دسترسی به اکانت GitHub دارد.\n- مناسب ساخت VPN یا استفاده به‌عنوان VPS با SSH نیست.", "solutions": "- برای حفظ امنیت، به‌جای اکانت اصلی، با یک اکانت GitHub فرعی به سایت متصل شوید.\n- در صورت نیاز به فضای دیتابیس بیشتر از ۱۰۰ مگابایت، از یک دیتابیس ابری خارجی رایگان (مثل SurrealDB با ۱۰ گیگ فضا) در کنار آن استفاده کنید."}, {"id": 12, "name": "MoLab (marimo Cloud)", "url": "https://molab.marimo.io/", "group": 1, "status": "active", "description": "محیط ابری رایگان نوت‌بوک Python/Marimo با پشتیبانی از GPU و امکان اجرای ترمینال Root لینوکس (Debian) از طریق تونل SSH/وب مثل Pinggy. به‌صورت پیش‌فرض دارای ۳۲ گیگابایت RAM و ۴ هسته CPU (به همراه امکان اتصال GPU در محیط نوت‌بوک) و اجرای سشن تا ۱۲ ساعت.", "limits": "- سشن‌های طولانی پس از حداکثر ۱۲ ساعت یا پس از ۹۰ دقیقه عدم فعالیت (Idle) بسته می‌شوند.\n- هنگام راه‌اندازی تونل Pinggy با اسکریپت‌های پایتونی، ممکن است در صورت اشتباه در نحو دستور (Syntax) لینک تونل ساخته نشود.\n- مناسب ساخت فیلترشکن و میزبانی دائمی ۲۴/۷ نیست.", "solutions": "- برای بررسی دقیق منابع تخصیص‌یافته داخل ترمینال دبیان، ابزار fastfetch را نصب و اجرا کنید (apt update && apt install -y fastfetch && fastfetch).\n- در صورت خطای سینتکس هنگام ساخت لینک Pinggy، خروجی لاگ اسکریپت را بررسی کرده و از آرگومان استاندارد تونل SSH/HTTP در Pinggy (یا marimo pair برای اتصال ایجنت‌ها) استفاده کنید."}, {"id": 13, "name": "H2.nexus CLI", "url": "https://h2.nexus/cli", "group": 1, "status": "active", "description": "سرور آزمایشی بسیار سریع با پشتیبانی از هر دو سیستم‌عامل ویندوز و لینوکس به‌صورت فوری. (مشخصات دقیق RAM و CPU اعلام نشده است.)", "limits": "- مدت زمان بسیار کوتاه: فقط ۱۵ دقیقه فعال است.\n- برای اجرای دائمی ربات، پروژه‌های سنگین، SSH طولانی یا VPN اصلاً مناسب نیست.", "solutions": "- راه‌حلی برای افزایش زمان ۱۵ دقیقه‌ای وجود ندارد؛ صرفاً برای تست‌های لحظه‌ای، اجرای دستورات کوتاه و بررسی سریع فایل‌ها از آن استفاده کنید."}, {"id": 14, "name": "LabEx", "url": "https://labex.io/learn/linux", "group": 1, "status": "active", "description": "محیط آزمایشگاهی لینوکس هم به‌صورت گرافیکی (Desktop) و هم ترمینال (از طریق بخش Your First Linux lab). دارای ۱۵ گیگابایت RAM و ۴ هسته CPU اینتل زئون (Intel Xeon). سهمیه رایگان: روزانه ۳ سرور ۱ ساعته (مجموعاً ۳ ساعت در روز).", "limits": "- هر سشن فقط ۱ ساعت دوام می‌آورد (حداکثر ۳ بار در روز).\n- اتصال SSH ندارد و مناسب ساخت فیلترشکن نیست.\n- داده‌ها بین سشن‌های کوتاه حفظ نمی‌شوند.", "solutions": "- به دلیل رم بالای ۱۵ گیگابایت و پردازنده Xeon، برای تست کد پیش از اجرای نهایی، یادگیری لینوکس و آزمایش‌های سنگین کوتاه‌مدت بسیار مناسب است.\n- از انجام کارهایی مثل ماینینگ پرهیز کنید و در پایان هر سشن ۱ ساعته، خروجی‌های خود را روی فضای ابری یا GitHub ذخیره نمایید."}, {"id": 15, "name": "JetBrains Datalore", "url": "https://datalore.jetbrains.com/", "group": 1, "status": "active", "description": "محیط ابری نوت‌بوک و ترمینال لینوکس با پلن رایگان دائمی (همراه با سهمیه ماهانه سرویس)، مناسب برنامه‌نویسی پایتون، دیتاساینس و اجرای سبک ایجنت‌های هوش مصنوعی.", "limits": "- دسترسی SSH مستقیم ندارد و کار از محیط تحت وب انجام می‌شود.\n- مناسب ساخت فیلترشکن و پنل VPN نیست.\n- در پلن رایگان دارای سقف سهمیه مصرف ماهانه و محدودیت زمان اجرای مداوم است.", "solutions": "- برای پروژه‌های برنامه‌نویسی و اسکریپت‌های کوتاه از ترمینال وب داخلی استفاده کنید و پس از اتمام کار، ماشین (Machine) را متوقف کنید تا سهمیه ماهانه حفظ شود."}, {"id": 16, "name": "GitHub Codespaces", "url": "https://github.com/features/codespaces", "group": 1, "status": "active", "description": "سرور مجازی لینوکس Ubuntu 24.04 بسیار پایدار و پرسرعت با اتصال SSH (قابل استفاده در اندروید و ویندوز) و حفظ کامل فایل‌ها بدون حذف اطلاعات. دارای ۱۲۰ ساعت سهمیه رایگان ماهانه (شارژ مجدد هر ماه)؛ معمولاً ۲ هسته CPU و ۴ تا ۸ گیگ رم.", "limits": "- سقف رایگان ۱۲۰ ساعت در ماه است (اگر ۲۴/۷ روشن بماند ظرف چند روز تمام می‌شود).\n- هر سشن در صورت عدم فعالیت به حالت Sleep می‌رود (پیشنهاد کار مداوم: تا ۴ ساعت).\n- مناسب ساخت فیلترشکن و پنل VPN نیست.\n- در اتصال با Termux اندروید، مشکل راست‌چین نبودن متون فارسی وجود دارد.", "solutions": "- روزی حداکثر ۴ ساعت از سرور استفاده کنید و پس از اتمام کار آن را Stop کنید تا سهمیه ۱۲۰ ساعته دقیقاً کل یک ماه را پوشش دهد.\n- از تنظیمات پیش‌فرض Codespaces در اکانت GitHub، زمان Idle Timeout را متناسب با نیاز (مثلاً تا ۴ ساعت / ۲۴۰ دقیقه) تنظیم کنید تا وسط کار به Sleep نرود."}, {"id": 17, "name": "Google Colab (VPS و GPU)", "url": "https://colab.research.google.com/", "group": 1, "status": "active", "description": "محیط ابری قابل استفاده به‌عنوان سرور لینوکس Ubuntu 24 با دسترسی Root، بسیار مناسب مدل‌های متن‌باز تصویر/موسیقی و ایجنت‌های هوش مصنوعی. دارای حدود ۱۲ گیگابایت RAM سیستمی و ۱۵ گیگابایت رم GPU (VRAM) (معمولاً کارت T4). سهمیه GPU حدود ۱۲ ساعت در روز.", "limits": "- پس از اتمام هر سشن، تمام فایل‌های داخل محیط Colab پاک می‌شوند.\n- پس از مصرف سهمیه روزانه GPU (حدود ۱۲ ساعت)، بین ۳ تا ۲۴ ساعت محدودیت (کول‌داون) اعمال می‌شود.\n- برای اجرای مدل‌های LLM بسیار بزرگ کافی نیست و مناسب ساخت فیلترشکن نیست.\n- هشدار بن: اجرای ماینر باعث بسته شدن اکانت گوگل/کولاب می‌شود.", "solutions": "- Google Drive را به محیط Colab متصل (Mount) کرده و از یک اسکریپت بکاپ‌گیری و بازیابی خودکار روی درایو استفاده کنید تا با پایان سشن هیچ فایلی از دست نرود.\n- هنگام کارهایی که نیاز به کارت گرافیک ندارند، Runtime را روی CPU بگذارید تا سهمیه GPU نسوزد."}, {"id": 18, "name": "SmarterASP.NET", "url": "https://www.smarterasp.net/", "group": 1, "status": "active", "description": "هاست ویندوزی رایگان (مناسب وب‌سایت و ربات‌های تلگرام PHP / ASP.NET) بدون نیاز به کارت اعتباری. دارای ۸۰۰ مگابایت RAM، گواهی SSL رایگان و مدت ۶۰ روز (۲ ماه رایگان). (مقدار دقیق فضای دیسک متغیر/ذکرنشده است.)", "limits": "- دوره رایگان محدود به ۶۰ روز آزمایشی است.\n- حافظه رم پایین (۸۰۰ مگابایت) دارد؛ هاست وب است نه سرور مجازی (VPS) کامل لینوکسی.\n- دسترسی SSH ندارد و مناسب VPN نیست.", "solutions": "- صرفاً برای میزبانی وب‌سایت‌های سبک و ربات‌های PHP با SSL رایگان استفاده کنید و چند روز پیش از پایان دوره ۶۰ روزه، از کل فایل‌ها و دیتابیس بکاپ بگیرید."}, {"id": 19, "name": "SuperServe", "url": "https://superserve.ai/", "group": 1, "status": "active", "description": "سرور مجازی لینوکسی آزمایشی مناسب کدنویسی و ایجنت‌های هوش مصنوعی. دارای ۵ دلار کردیت اولیه رایگان و فعالیت ۲۴/۷ بدون قطع ساعتی به مدت ۱۳ روز. مشخصات سخت‌افزاری بسته به سرویس انتخابی متغیر است.", "limits": "- دسترسی SSH ندارد و فقط از طریق ترمینال وب داخلی سایت کار می‌کند.\n- پینگ (ICMP) مسدود است و مناسب ساخت فیلترشکن یا پروکسی نیست.\n- مدت اعتبار رایگان فقط ۱۳ روز (یا تا اتمام ۵ دلار) است.", "solutions": "- از ترمینال وب داخلی برای اجرای کد و تست‌ها استفاده کرده و پیش از پایان روز سیزدهم فایل‌ها و خروجی‌ها را منتقل کنید."}, {"id": 20, "name": "Railway", "url": "https://railway.com/", "group": 1, "status": "active", "description": "پلتفرم ابری کانتینری ۲۴/۷ (ثبت‌نام با GitHub)، مناسب میزبانی ربات تلگرام، سرویس‌های وب و ساخت پروکسی MTProto تلگرام روی پورت 443 (با قابلیت کانال اسپانسر). دارای ۳۰ روز تریال رایگان و دامنه رندوم رایگان (با امکان اتصال دامنه شخصی).", "limits": "- بسیاری از IPهای رندوم آن روی برخی اپراتورها (به‌خصوص ایرانسل) فیلتر هستند.\n- انتخاب دستی IP از یک رنج خاص روی پروکسی کار نمی‌کند.\n- اعتبار آزمایشی ۳۰ روزه است و SSH سنتی ندارد.", "solutions": "- برای پروکسی MTProto حتماً پورت 443 را تنظیم کنید.\n- برای اپراتور ایرانسل، لوکیشن US West (رنج‌های 162.220.232.0/24 و 162.220.233.0/24) یا US East (رنج‌های 162.220.234.0/24 و 162.220.235.0/24) عملکرد بهتری داشته‌اند.\n- اگر IP تخصیص‌یافته فیلتر بود، دکمه Redeploy را بزنید تا IP جدید بگیرد؛ همچنین تست با ۱۰ ثانیه حالت هواپیما روی گوشی و اتصال دامنه شخصی به رفع مشکل کمک می‌کند."}, {"id": 21, "name": "DeepNote", "url": "https://deepnote.com/", "group": 1, "status": "active", "description": "محیط ابری نوت‌بوک و ترمینال لینوکس Debian با حفظ فایل‌های پروژه، مناسب ایجنت‌های هوش مصنوعی، ربات و کدنویسی. دارای ۱۴ روز تریال پرمیوم (تا سقف ادعاشده ۶۰ گیگابایت RAM و ۱۶ هسته CPU روی ماشین‌های سطح بالا) و پلن رایگان دائمی بدون حذف پروژه‌ها.", "limits": "- دسترسی SSH کاملاً بسته است.\n- آدرس IP مدام تغییر می‌کند و ICMP/پینگ بسته است؛ بنابراین اصلاً مناسب ساخت VPN و پروکسی MTProto نیست.\n- منابع بالا (۶۰ گیگ رم / ۱۶ هسته) معمولاً مربوط به ماشین‌های پرمیوم/دوره تریال است و در پلن رایگان عادی منابع کمتر است.", "solutions": "- از ترمینال داخلی پرسرعت وب DeepNote برای اجرای دستورات و پروژه‌ها استفاده کنید و پس از اتمام کار ماشین را خاموش نمایید."}, {"id": 22, "name": "GitHub Actions Ubuntu VPS", "url": "https://github.com/", "group": 1, "status": "active", "description": "ساخت سرور لینوکس Ubuntu از طریق Workflow در GitHub Actions با اتصال SSH (تونل). دارای ۸ گیگابایت RAM، ۲ هسته CPU و سرعت اینترنت 10Gbps. سهمیه رایگان اکانت عادی: حدود ۲۰۰۰ دقیقه (~۳۳ ساعت) در ماه.", "limits": "- هر اجرا حداکثر ۶ ساعت زنده می‌ماند و سپس متوقف شده و تمام فایل‌های محیط پاک می‌شوند.\n- سقف رایگان ماهانه حدود ۳۳ ساعت است.\n- مناسب ساخت فیلترشکن نیست و استفاده خلاف قوانین از GitHub Actions می‌تواند ریسک محدودسازی یا بسته شدن اکانت گیت‌هاب را داشته باشد.", "solutions": "- اجرا را به ۶ بخش ۵ ساعته تقسیم کنید و در Workflow مرحله‌ای بگذارید که پیش از اتمام ۵ ساعت، به‌طور خودکار از فایل‌ها بکاپ (Artifact / مخزن / فضای ابری) بگیرد و در سشن بعدی بازیابی کند.\n- برای جلوگیری از ریسک، روی اکانت اصلی و حاوی پروژه‌های مهم خود اجرا نکنید."}, {"id": 23, "name": "Cloudflare Workers", "url": "https://workers.cloudflare.com/", "group": 1, "status": "active", "description": "زیرساخت Serverless بسیار پایدار، رایگان و دائمی ۲۴/۷ (JS/TS)، مناسب ربات‌های تلگرام سبک، وب‌هوک‌ها و پنل‌های مبتنی بر Worker. دارای ۱۰۰,۰۰۰ درخواست رایگان روزانه (شارژ هر ۲۴ ساعت) به همراه سهمیه رایگان Cloudflare KV.", "limits": "- منابع پردازشی و حافظه محدود است (مناسب استفاده شخصی یا تعداد کاربر کم).\n- سقف ۱۰۰ هزار درخواست در روز.\n- محدودیت ۳۰ ثانیه Timeout در تماس با APIها؛ اگر پاسخ مدل‌های هوش مصنوعی بیشتر از ۳۰ ثانیه طول بکشد، درخواست قطع می‌شود.\n- VPS لینوکسی نیست و SSH ندارد.", "solutions": "- برای ربات‌هایی که به مدل‌های هوش مصنوعی کند وصل می‌شوند و بیشتر از ۳۰ ثانیه منتظر پاسخ می‌مانند، کد را به نسخه پایتونی منتقل کرده و روی یک هاست پایتون ۲۴/۷ (مثل Nodaroo، Altare، Wasmer یا InjectCloud) اجرا کنید.\n- برای ذخیره‌سازی پیشرفته‌تر داده‌ها می‌توانید کنار آن از Upstash Redis یا SurrealDB استفاده کنید."}, {"id": 24, "name": "Daytona", "url": "https://www.daytona.io/", "group": 1, "status": "active", "description": "سندباکس و محیط ابری توسعه لینوکس Ubuntu با دسترسی Root به‌صورت پیش‌فرض و امکان اتصال SSH. دارای منابع متوسط/پایین مناسب تست کد، اسکریپت‌ها و ربات‌های سبک تلگرام.", "limits": "- مناسب ساخت پنل فیلترشکن و اجرای پردازش‌های خیلی سنگین نیست.\n- 🚨 هشدار امنیتی: برخی اسکریپت‌های ناشناس در اینترنت (به‌ویژه dxdgame/DAYTONA-VPS1/main/install.sh) به اسم گرفتن روت یا نصب VPS روی Daytona پخش شده‌اند که تروجان و بک‌دور sshx هستند و دسترسی Root را به هکر می‌دهند.", "solutions": "- خود Daytona به‌صورت پیش‌فرض دسترسی Root دارد؛ بنابراین هرگز اسکریپت‌های ناشناس و غیررسمی را برای گرفتن روت یا شبیه‌سازی QEMU روی آن اجرا نکنید."}, {"id": 25, "name": "Windows 11 RDP (GitHub Workflow)", "url": "https://github.com/", "group": 1, "status": "active", "description": "سرور مجازی ویندوز ۱۱ (RDP) با لوکیشن آمریکا و سرعت اینترنت 10Gbps بدون نیاز به کارت اعتباری، راه‌اندازی‌شده روی رانر ویندوزی GitHub Actions. مدت هر اجرا تا ۴۸ ساعت زنده و لایسنس API مرتبط حدود ۹۰ روزه (۳ ماهه).", "limits": "- پس از ۴۸ ساعت اتصال زنده متوقف می‌شود و اطلاعات پاک می‌گردد.\n- لایسنس API آن پس از ۹۰ روز منقضی می‌شود.\n- مناسب ساخت فیلترشکن نیست؛ همچنین به دلیل قدیمی‌تر بودن روش، احتمال اعمال محدودیت توسط سرویس‌دهنده RDP یا GitHub وجود دارد.", "solutions": "- پس از پایان ۴۸ ساعت، Workflow را در GitHub دوباره اجرا (Re-run) کنید تا سرور جدید ایجاد شود.\n- روی اکانت اصلی GitHub اجرا نکنید و فایل‌های مهم را قبل از اتمام زمان روی فضای ابری ذخیره نمایید."}, {"id": 26, "name": "Altare", "url": "https://console.altare.gg/", "group": 2, "status": "conditional", "description": "هاست رایگان و دائمی ۲۴/۷ برای اجرای Python و Node.js (ثبت‌نام با اکانت Discord). دارای ۴ گیگابایت RAM، ۱۲۵٪ CPU، ۴۰ گیگابایت هارد و لوکیشن رایگان سوئد (و در زمان‌های شارژ ظرفیت، لوکیشن هلند).", "limits": "- بخش مسدودشده: روش نصب ترمینال روت/SSH (از طریق sshx.io و freeroot) و اجرای پنل 3x-ui توسط سایت مسدود شده است. دسترسی به منابع بالای نود هلند (۶۴ هسته / ۲۰۰ گیگ رم) نیز دیگر وجود ندارد و فقط همان ۴ گیگ رم استاندارد در دسترس است.\n- در بخش Language فقط زبان‌های Python و Node.js قابل فعال‌سازی هستند.\n- ظرفیت ساخت سرور رایگان گاهی پر می‌شود و نیاز به اکانت Discord دارد.", "solutions": "- همچنان برای اجرای ۲۴/۷ ربات‌های تلگرام و پروژه‌های Python و Node.js با ۴ گیگ رم و ۴۰ گیگ فضا کاملاً فعال و قابل استفاده است.\n- اگر هنگام ساخت سرور با پیام تکمیل ظرفیت روبه‌رو شدید، در ساعات یا روزهای دیگر دوباره چک کنید (ظرفیت به‌صورت دوره‌ای شارژ می‌شود)."}, {"id": 27, "name": "Sandbox0", "url": "https://sandbox0.ai/", "group": 2, "status": "conditional", "description": "محیط VPS / Sandbox اختصاصی برای اجرای ایجنت‌های هوش مصنوعی. دارای ۵ دلار اعتبار اولیه رایگان (مشخصات دقیق RAM و CPU ذکر نشده است).", "limits": "- هنگام ثبت‌نام اطلاعات کارت بانکی و آدرس می‌خواهد (مبلغی کسر نمی‌شود).\n- مناسب ساخت فیلترشکن نیست و SSH مستقیم ندارد.", "solutions": "- برای فعال‌سازی از کارت بانکی معتبر بین‌المللی استفاده کنید.\n- اگر به کارت بین‌المللی دسترسی ندارید، از گزینه‌های بدون کارت مثل Runta، Prized یا CreateOS استفاده کنید."}, {"id": 28, "name": "Boxd.sh", "url": "https://app.boxd.sh/", "group": 2, "status": "conditional", "description": "سرور مجازی (VPS) لینوکسی Ubuntu همراه با اتصال SSH و ۳۰ دلار اعتبار اولیه رایگان (سرویس آزمایشی/موقت).", "limits": "- ظرفیت رایگان سایت خیلی سریع پر/تمام شده است.\n- در بخش Billing (https://app.boxd.sh/org?tab=billing) نیاز به ثبت کارت بانکی برای احراز هویت دارد.\n- مشخصات دقیق سخت‌افزاری و وضعیت VPN آن تست نشده است.", "solutions": "- در ساعات و روزهای مختلف دوباره سایت را بررسی کنید تا در صورت شارژ شدن مجدد ظرفیت رایگان، سرور بسازید.\n- برای بخش Billing از کارت بانکی معتبر استفاده کنید."}, {"id": 29, "name": "Wispbyte", "url": "https://wispbyte.com/", "group": 2, "status": "conditional", "description": "هاست پایتون رایگان، نامحدود و ۲۴/۷ (سبک)، بسیار مناسب اجرای ربات‌های تلگرام و اسکریپت‌های Keep-Alive (از جمله برای بیدار نگه داشتن InstaBox).", "limits": "- موجودی سرورهای رایگان سایت در برخی ساعات تمام می‌شود.\n- مشخصات دقیق RAM و CPU اعلام نشده، SSH ندارد و مناسب VPN نیست.", "solutions": "- در صورت نبود سرور رایگان، چند ساعت بعد مجدداً امتحان کنید تا ظرفیت آزاد شود.\n- برای ذخیره پایدار داده‌های ربات تلگرام، آن را به یک دیتابیس ابری رایگان مثل Upstash یا SurrealDB متصل کنید."}, {"id": 30, "name": "Prepare.sh (Hetzner)", "url": "https://prepare.sh/", "group": 2, "status": "conditional", "description": "سرور مجازی Ubuntu با ترمینال Root و تونل SSH از دیتاسنتر Hetzner آلمان، دارای IP تمیز و سرعت اینترنت بسیار بالا (مقدار دقیق RAM/CPU ذکر نشده است).", "limits": "- بدون احراز هویت و ثبت کارت در صفحه https://prepare.sh/verify-account، اینترنت خروجی (Outbound) و دستور curl مسدود است.\n- هر ۲ روز یک‌بار تمامی اطلاعات و سرورها به‌طور کامل پاک می‌شوند.\n- به‌صورت پیش‌فرض پس از ۱ ساعت خاموش می‌شود.\n- برای پنل فیلترشکن ناپایدار است (در تست اولیه کار نکرده است).", "solutions": "- برای باز شدن اینترنت خروجی، احراز هویت را در prepare.sh/verify-account با کارت معتبر انجام دهید (بدون کسر وجه).\n- نکته کلیدی: پس از تایید حساب، سرور قبلی را یک‌بار حذف کنید و از نو بسازید تا اینترنت خروجی، curl و SSH فعال شوند.\n- به دلیل پاک‌سازی ۲ روزه، حتماً از فایل‌های خود بکاپ خارجی (GitHub یا Google Drive) نگه دارید."}, {"id": 31, "name": "KataBump (OVH فرانسه)", "url": "https://katabump.com/", "group": 2, "status": "conditional", "description": "هاست رایگان و ۲۴/۷ (بدون محدودیت زمانی و بدون نیاز به کد دعوت) روی دیتاسنتر OVH فرانسه، مناسب اجرای ربات/Node.js، پنل‌های V2Ray پنج‌پروتکله و میزبانی ایمیل‌باکس شخصی.", "limits": "- پورت 443 نمی‌دهد (فقط پورت رندوم)؛ بنابراین برای پروکسی MTProto تلگرام کار نمی‌کند.\n- دیتابیس داخلی اختصاصی ندارد.\n- ظرفیت ساخت سرور رایگان روزانه سریع پر می‌شود.\n- هنگام ثبت‌نام در مرورگر Google Chrome ممکن است خطا یا مشکل کپچا رخ دهد.", "solutions": "- برای رفع خطای ثبت‌نام، به‌جای Chrome از مرورگر Brave استفاده کنید و لوکیشن VPN خود را تغییر دهید.\n- اگر ظرفیت رایگان پر بود، روز بعد سر بزنید؛ موجودی هر ۲۴ ساعت شارژ می‌شود.\n- اگر کانفیگ V2Ray وصل نشد، چند بار گوشی را ۵ ثانیه روی حالت هواپیما بگذارید تا IP اپراتور تغییر کند."}, {"id": 32, "name": "Freestyle.sh", "url": "https://dash.freestyle.sh/", "group": 2, "status": "conditional", "description": "سرور مجازی لینوکسی معرفی‌شده با ۸ گیگابایت RAM، ۴ هسته CPU و ۳۵ گیگابایت هارد.", "limits": "- هنگام ثبت‌نام برای برخی کاربران درخواست کارت بانکی می‌کند.\n- برخی کاربران در آپلود کد و بسته شدن خودکار پروژه‌ها به مشکل خورده‌اند.\n- پینگ (ICMP) بسته است و مناسب ساخت فیلترشکن نیست.\n- از سرویس‌های قدیمی‌تر این فهرست است و احتمال تغییر سیاست پلن رایگان آن وجود دارد.", "solutions": "- هنگام ثبت‌نام پلن Free را انتخاب کرده و روی Skip بزنید؛ در صورت درخواست کارت، با یک اکانت GitHub قدیمی‌تر (با قدمت ۱ ماه تا ۱ سال) مجدداً امتحان کنید."}, {"id": 33, "name": "BotKeep (طرح هالووین ۳ ماهه)", "url": "https://botkeep.cloud/halloween-free", "group": 3, "status": "inactive", "description": "کمپین مناسبتی هالووین که ۳ ماه اشتراک رایگان + ۳ عدد سرور VPS رایگان برای ربات تلگرام و پنل VPN (Node.js) ارائه می‌داد.", "limits": "- خط‌خورده و تمام‌شده: این کمپین به‌طور کامل به پایان رسیده و لینک رایگان آن غیرفعال شده است.", "solutions": "- راه‌حلی برای فعال‌سازی همین آفر وجود ندارد؛ صفحه اصلی https://botkeep.cloud/ را برای کمپین‌های احتمالی آینده چک کنید یا از جایگزین‌های فعال مثل Nodaroo، Altare، Wasmer یا InjectCloud استفاده نمایید."}, {"id": 34, "name": "BotKeep (طرح Founder Free)", "url": "https://botkeep.cloud/#founder-free", "group": 3, "status": "inactive", "description": "هاست رایگان چندزبانه با پشتیبانی از Python، Java، PHP، Node.js و C++ (تست‌شده برای اجرای ربات تلگرام و پنل VPN مبتنی بر Node.js).", "limits": "- مهلت رسمی ثبت‌نام رایگان تا ۱۵ اکتبر ۲۰۲۶ ساعت ۵ عصر بوده و به پایان رسیده است.\n- ظرفیت پنل رایگان آن همان روزهای اول به اتمام رسید.", "solutions": "- می‌توانید در ساعات مختلف سایت را بررسی کنید که آیا پلن رایگان مجدداً باز شده یا خیر؛ در غیر این صورت از هاست‌های فعال بخش ۱ استفاده کنید."}, {"id": 35, "name": "AWS Free Tier (Amazon)", "url": "https://aws.amazon.com/free", "group": 3, "status": "inactive", "description": "سرویس رسمی ابری آمازون (EC2) برای ساخت VPS لینوکسی و ویندوزی با SSH کامل و سهمیه ۶ ماهه رایگان (در حالت رسمی فعال است، اما روش ساخت بدون کارت آن از کار افتاده).", "limits": "- روش رایگان بدون کارت کنسل شده است: آمازون اکانت‌های جدید ساخته‌شده با این روش را حتی با Gmail واقعی بن (مسدود) می‌کند.\n- حساسیت بسیار شدید به IP (هرگونه ورود با IP ایران یا IP آلوده باعث بسته شدن فوری اکانت می‌شود).\n- در روش رسمی نیاز به هویت و کارت بانکی معتبر بین‌المللی (خارج از تحریم) است.", "solutions": "- تنها در صورت داشتن کارت و هویت معتبر غیرتحریمی اقدام کنید؛ هرگز با IP ایران وارد نشوید و از ایمیل واقعی (Gmail / ProtonMail) و IP ثابت/تمیز (مثل مرورگرهای ابری با IP Residential) استفاده کنید. (برای SSH در اندروید، اپلیکیشن JuiceSSH کاربرد دارد.)\n- در نبود کارت معتبر، از جایگزین‌های بدون کارت مثل Runta یا Prized استفاده نمایید."}, {"id": 36, "name": "SurrealDB Cloud (Studio)", "url": "https://studio.surrealdb.com/", "group": 4, "status": "active", "description": "دیتابیس ابری آنلاین میزبانی‌شده روی زیرساخت Cloudflare. دارای ۱۰ گیگابایت فضای ذخیره‌سازی رایگان و ۳ میلیون درخواست ماهانه (شارژ شونده).", "limits": "- فقط دیتابیس ابری است و برای اجرای مستقیم کد یا VPS استفاده نمی‌شود.", "solutions": "- بهترین مکمل برای نگهداری اطلاعات کاربران ربات تلگرام و بکاپ داده‌های ایجنت‌ها تا در صورت خاموشی یا پاک شدن VPS رایگان، اطلاعات شما از بین نرود."}, {"id": 37, "name": "Upstash (Redis)", "url": "https://upstash.com/", "group": 4, "status": "active", "description": "دیتابیس ابری Redis به‌صورت Serverless با پلن رایگان، مناسب اتصال به ربات‌های تلگرام و پروژه‌های سبک.", "limits": "- در پلن رایگان دارای سقف تعداد درخواست و حجم حافظه است.", "solutions": "- ترکیب آن با Cloudflare Workers یا Wispbyte برای ذخیره سریع وضعیت کاربران و تنظیمات ربات تلگرام بسیار کارآمد است."}, {"id": 38, "name": "pCloud (آفر 500GB)", "url": "https://www.pcloud.com/promo.html", "group": 4, "status": "conditional", "description": "سرویس فضای ابری ذخیره‌سازی فایل و عکس؛ ارائه ۵۰۰ گیگابایت فضای ابری از طریق صفحه پرومو با کد 3MONTHS500GB.", "limits": "- اختلاف مهم در مدت زمان: هرچند برخی جاها این آفر به‌عنوان «دائمی/لایف‌تایم» معرفی شده، نام خود کد (3MONTHS500GB) نشان می‌دهد این پرومو معمولاً ۳ ماهه است و احتمال منقضی شدن کد نیز وجود دارد.", "solutions": "- ابتدا در https://www.pcloud.com/ ثبت‌نام کرده و کد را در promo.html وارد کنید؛ پیش از آپلود فایل‌های حیاتی، تاریخ انقضای واقعی پلن را داخل پنل حساب بررسی کنید."}, {"id": 39, "name": "Upload.am (آفر 100GB + OpenVPN)", "url": "https://upload.am/", "group": 4, "status": "inactive", "description": "سرویس فضای ابری که با کد ووچر WINNINGPC (در بخش Billing) تا ۱۰۰ گیگابایت فضای ابری رایگان + API Key برای ربات + کانفیگ OpenVPN ارائه می‌داد.", "limits": "- خط‌خورده و تمام‌شده: این آفر تبلیغاتی منقضی شده و دیگر فعال نیست.", "solutions": "- راه‌حلی برای فعال‌سازی ووچر قبلی وجود ندارد؛ از سرویس‌های فضای ابری یا دیتابیس جایگزین استفاده کنید."}, {"id": 40, "name": "Browser-Use Cloud", "url": "https://cloud.browser-use.com/", "group": 5, "status": "active", "description": "مرورگر ابری با IP تمیز Residential و قابلیت انتخاب کشور دلخواه. دارای ۱ دلار اعتبار اولیه رایگان و سازگار با گوشی اندروید.", "limits": "- اعتبار اولیه به ۱ دلار محدود است (مناسب کارهای کوتاه و ثبت‌نام‌ها).", "solutions": "- برخلاف Browsa.io، مشکل تاچ و کیبورد در اندروید ندارد؛ پس از پایان کار حتماً سشن را ببندید تا اعتبار ذخیره بماند."}, {"id": 41, "name": "Browsa.io", "url": "https://app.browsa.io/", "group": 5, "status": "active", "description": "مرورگر ابری با ۱۰۰ کردیت رایگان، امکان تغییر سیستم‌عامل و ابعاد صفحه، پروفایل TLS و محافظت ضدنشتی WebRTC.", "limits": "- قابلیت تاچ صفحه آن روی گوشی اندروید کار نمی‌کند.", "solutions": "- برای استفاده بدون مشکل، از طریق مرورگر ویندوز / دسکتاپ وارد شوید."}, {"id": 42, "name": "Browser.lol", "url": "https://browser.lol/en/create", "group": 5, "status": "active", "description": "مرورگر ابری Chrome و Firefox با IP تمیز آمریکا، قابل اجرا روی اندروید همراه با امکان آپلود فایل از گوشی.", "limits": "- در پلن رایگان فقط ۱ سشن فعال ارائه می‌دهد.", "solutions": "- مناسب تست سریع سایت‌های حساس به IP و باز کردن لینک‌های مشکوک در محیط ایزوله و امن."}, {"id": 43, "name": "Notte.cc", "url": "https://console.notte.cc/", "group": 5, "status": "active", "description": "مرورگر ابری با ۱۰ دلار اعتبار اولیه رایگان و امکان انتخاب IP Residential از کشورهای مختلف.", "limits": "- محدود به سقف ۱۰ دلار اعتبار اولیه است.", "solutions": "- بلافاصله بعد از اتمام کار، سشن مرورگر را ببندید تا کردیت هدر نرود."}, {"id": 44, "name": "OnKernel", "url": "https://dashboard.onkernel.com/", "group": 5, "status": "active", "description": "مرورگر ابری با ۵ دلار اعتبار رایگان ماهانه (شارژ شونده)، IP آمریکا، قابلیت حل خودکار کپچا (Auto-CAPTCHA Solver) و API Key برای اتصال به ایجنت‌های هوش مصنوعی.", "limits": "- محدود به ۵ دلار اعتبار در ماه.", "solutions": "- می‌توانید از طریق API Key آن را مستقیماً به ایجنت‌های هوش مصنوعی خود متصل کرده و فقط هنگام نیاز اجرا کنید."}, {"id": 45, "name": "Yunamo (loc.cc)", "url": "https://yunamo.com/", "group": 6, "status": "active", "description": "ارائه ساب‌دامنه ۱ ساله رایگان (با کد تخفیف FORFREEDOM)، مناسب اتصال به Cloudflare و سرورها.", "limits": "- همه پسوندهای سایت بدون خطا روی Cloudflare ثبت نمی‌شوند و اعتبار رایگان ۱ ساله است.", "solutions": "- حتماً پسوند loc.cc را انتخاب کنید؛ این پسوند بدون خطا پشت Cloudflare ثبت می‌شود."}, {"id": 46, "name": "IPv64", "url": "https://ipv64.net/", "group": 6, "status": "active", "description": "ارائه ۳ ساب‌دامنه رایگان نامحدود روی پسوندهای ipv64.net، ipv64.de و home64.de.", "limits": "- همه دامنه‌ها و پسوندهای آن توسط Cloudflare پذیرفته نمی‌شوند.", "solutions": "- در صورت دریافت خطا هنگام ثبت در Cloudflare، پسوند/دامنه دیگری را از میان گزینه‌های سایت امتحان کنید."}, {"id": 47, "name": "Stackryze", "url": "https://domain.stackryze.com/", "group": 6, "status": "active", "description": "ارائه ساب‌دامنه ۱ ساله رایگان با پشتیبانی از NameServer کلودفلر روی پسوندهای indevs.in، sryze.cc، ryzedns.org، nx.kg و ryzn.pro.", "limits": "- مدت اعتبار رایگان ۱ ساله است و به اکانت GitHub نیاز دارد.", "solutions": "- برای ثبت‌نام از یک اکانت GitHub فرعی استفاده کنید و رکوردهای NameServer را روی Cloudflare تنظیم نمایید."}, {"id": 48, "name": "DNSHE", "url": "https://my.dnshe.com/", "group": 6, "status": "active", "description": "ارائه ۳ ساب‌دامنه ۱ ساله رایگان، مناسب اتصال به Cloudflare، پنل‌ها و راه‌اندازی ایمیل‌باکس شخصی (در کنار هاست‌هایی مثل KataBump).", "limits": "- محدود به ۳ ساب‌دامنه ۱ ساله در هر اکانت.", "solutions": "- پیش از پایان سال اول، در صورت نیاز تمدید یا به ساب‌دامنه جدید مهاجرت کنید."}, {"id": 49, "name": "Indo.domains", "url": "https://indo.domains/", "group": 6, "status": "inactive", "description": "ارائه ۳ ساب‌دامنه ۱ ساله رایگان با پسوندهای my.id، web.id و biz.id.", "limits": "- خط‌خورده و تمام‌شده: این پیشنهاد منقضی شده و دیگر رایگان فعال نیست.", "solutions": "- به‌جای آن از سرویس‌های فعال مثل Yunamo (loc.cc)، IPv64، Stackryze یا DNSHE استفاده کنید."}, {"id": 50, "name": "Fugui (اشتراک آماده V2Ray)", "url": "https://login520.fugui.lol/", "group": 7, "status": "active", "description": "سرویس ارائه اشتراک آماده V2Ray با IP هنگ‌کنگ و ۵۰۰ گیگابایت حجم رایگان (پلن اول در بخش /#/plan با کد تخفیف laicai و کپی لینک سابسکریپشن از /#/dashboard). (سرور VPS نیست.)", "limits": "- صرفاً اشتراک آماده V2Ray است و امکان اجرای کد یا دسترسی سرور ندارد.\n- کد تخفیف‌های این‌گونه سرویس‌ها ممکن است هر لحظه منقضی شوند یا روی برخی اپراتورها کار نکنند.", "solutions": "- لینک سابسکریپشن را در کلاینت‌هایی مثل v2rayNG وارد کنید و در صورت عدم اتصال، کد تخفیف و وضعیت آنلاین بودن نودها را در داشبورد بررسی نمایید."}, {"id": 51, "name": "TrueProxies (پروکسی آزمایشی)", "url": "https://dashboard.trueproxies.com/", "group": 7, "status": "active", "description": "ارائه پروکسی تمیز Socks5 و HTTPS (از جمله IP ژاپن) در قالب تست رایگان ۱ ساعته (بخش Free Trial)، مناسب ثبت‌نام در سایت‌های حساس به IP. (سرور VPS نیست.)", "limits": "- مدت تست رایگان فقط ۱ ساعت است و برای فعال‌سازی ممکن است نیاز به تایید از طریق ربات سایت داشته باشد.", "solutions": "- از آن صرفاً برای ثبت‌نام‌های کوتاه و بررسی‌های نیازمند IP تمیز استفاده کنید و مراحل را پیش از فعال کردن تایمر ۱ ساعته آماده نمایید."}];
-const GROUPS=[['all','همه گروه‌ها'],[1,'سرور و هاست'],[2,'مشروط و محدود'],[3,'منقضی یا غیرفعال'],[4,'دیتابیس و فضای ابری'],[5,'مرورگر ابری'],[6,'ساب‌دامنه'],[7,'پروکسی و اشتراک']];
-const STATUS=[['all','همه وضعیت‌ها'],['active','فعال در فایل'],['conditional','مشروط در فایل'],['inactive','غیرفعال در فایل']];
-const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>String(s).toLowerCase().replace(/[\u064A\u0649]/g,'ی').replace(/\u0643/g,'ک').replace(/\u0629/g,'ه').replace(/[\u0623\u0625\u0622]/g,'ا').replace(/[\u200c\u200d\u200e\u200f\u0640]/g,'').replace(/\s+/g,' ').trim();
-const groupLabel=k=>(GROUPS.find(g=>String(g[0])===String(k))||['',''])[1];
-const statusLabel=k=>(STATUS.find(s=>s[0]===k)||['',''])[1];
-const SEARCH=DATA.map(x=>norm([x.name,x.url,x.description,x.limits,x.solutions,groupLabel(x.group),statusLabel(x.status)].join(' ')));
-let group='all',status='all',query='',queryTight='';
-function setPressed(sel,attr,val){document.querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attr]===String(val))))}
-function filters(){$('#groups').innerHTML=GROUPS.map(([k,v])=>`<button type="button" class="chip" data-group="${k}" aria-pressed="${String(k)===String(group)}">${v}</button>`).join('');$('#statuses').innerHTML='<span class="filter-label">وضعیت طبق فایل:</span>'+STATUS.map(([k,v])=>`<button type="button" class="chip" data-status="${k}" aria-pressed="${k===status}">${v}</button>`).join('')}
-function render(){const result=DATA.filter((x,i)=>(group==='all'||x.group===Number(group))&&(status==='all'||x.status===status)&&(!query||SEARCH[i].includes(query)||(queryTight&&SEARCH[i].replace(/ /g,'').includes(queryTight))));$('#count').textContent=`${result.length.toLocaleString('fa-IR')} مورد از ${DATA.length.toLocaleString('fa-IR')} مدخل نمایش داده می‌شود`;$('#grid').innerHTML=result.length?result.map(x=>{let url='';try{let u=new URL(x.url);if(['http:','https:'].includes(u.protocol))url=u.href}catch(e){}let domain='';try{domain=new URL(url).hostname}catch(e){}return `<article class="card"><div class="card-top"><span class="icon" aria-hidden="true">${esc(x.name.slice(0,2).toUpperCase())}</span><div class="title"><h3>${esc(x.name)}</h3><span class="domain">${esc(domain)}</span></div></div><div class="tags"><span class="tag">${esc(groupLabel(x.group))}</span><span class="tag ${esc(x.status)}">${esc(statusLabel(x.status))}</span></div><p class="desc">${esc(x.description)}</p><details class="details"><summary>محدودیت‌ها و نکات نقل‌شده</summary><h4>محدودیت‌ها</h4><p>${esc(x.limits)}</p><h4>راهکارهای ذکرشده در فایل</h4><p>${esc(x.solutions)}</p></details><div class="foot">${url?`<a class="visit" href="${esc(url)}" target="_blank" rel="noopener noreferrer">صفحه سرویس ↗</a>`:''}<span class="number">#${String(x.id).padStart(2,'0')}</span></div></article>`}).join(''):'<div class="empty">موردی پیدا نشد؛ عبارت یا فیلتر دیگری امتحان کن.</div>'}
-$('#groups').addEventListener('click',e=>{let b=e.target.closest('[data-group]');if(!b)return;group=b.dataset.group;setPressed('[data-group]','group',group);render()});$('#statuses').addEventListener('click',e=>{let b=e.target.closest('[data-status]');if(!b)return;status=b.dataset.status;setPressed('[data-status]','status',status);render()});$('#search').addEventListener('input',e=>{query=norm(e.target.value);queryTight=query.replace(/ /g,'');render()});filters();render();
-</script></body></html>
+const DATA=[{"id": 1, "name": "Runta", "url": "https://runta.com/", "group": 1, "status": "active", "description": "سرور مجازی (VPS) لینوکسی مخصوص اجرای ایجنت‌های هوش مصنوعی و پروژه‌های برنامه‌نویسی (۲۴/۷). دارای ۵۰ دلار اعتبار اولیه رایگان بدون نیاز به کارت اعتباری، امکان انتخاب دستی منابع تا ۶۴ گیگابایت RAM و ۳۲ هسته CPU، آدرس IPv4 اختصاصی و اتصال SSH (کلید Ed25519).", "limits": "- انتخاب منابع بالا (مثل ۶۴ گیگ رم و ۳۲ هسته CPU) باعث تمام شدن سریع اعتبار ۵۰ دلاری می‌شود.\n- ورود با رمز عبور ندارد و نیازمند ساخت کلید SSH از نوع Ed25519 است.\n- وضعیت عملکرد آن برای ساخت VPN/فیلترشکن تست نشده است.", "solutions": "- برای افزایش عمر اعتبار ۵۰ دلاری، هنگام ساخت سرور کمترین منابع مورد نیاز خود را انتخاب کنید.\n- از داخل تنظیمات سایت، قابلیت خاموش شدن خودکار را در زمان عدم استفاده فعال کنید.\n- برای ساخت کلید SSH در Termux یا لینوکس، openssh را نصب کرده (pkg update && pkg install openssh)، دستور ssh-keygen -t ed25519 را اجرا کنید و خروجی cat ~/.ssh/id_ed25519.pub را در بخش Keys سایت قرار دهید.", "en": {"name": "Runta", "description": "Linux virtual private server (VPS) built for running AI agents and programming projects 24/7. Includes $50 in free starting credit with no credit card, manual resource selection up to 64 GB RAM and 32 CPU cores, a dedicated IPv4 address, and SSH access with an Ed25519 key.", "limits": "- Choosing high resource allocations (such as 64 GB RAM and 32 CPU cores) uses up the $50 credit quickly.\n- Password login is not available; you must create an Ed25519 SSH key.\n- Performance as a VPN or proxy has not been tested.", "solutions": "- To make the $50 credit last longer, choose the smallest resources your project needs when creating the server.\n- Enable auto-shutdown in the site settings so the server turns off when idle.\n- To create an SSH key in Termux or Linux, install openssh (pkg update && pkg install openssh), run ssh-keygen -t ed25519, and paste the output of cat ~/.ssh/id_ed25519.pub into the Keys section of the site."}}, {"id": 2, "name": "Nodaroo", "url": "https://panel.nodaroo.com/", "group": 1, "status": "active", "description": "پنل سرور و هاست رایگان و دائمی (بدون محدودیت زمانی)، مناسب اجرای ربات تلگرام و تست کدهای برنامه‌نویسی. دارای ۶ گیگابایت RAM و ۲۰۰٪ CPU. ثبت‌نام از طریق اکانت Discord انجام می‌شود. (SSH مستقیم ندارد.)", "limits": "- برای باز کردن کشورهای بیشتر، دریافت رم اضافه و ارتقای منابع، نیاز به زیرمجموعه‌گیری و جمع‌آوری کردیت است.\n- ثبت‌نام وابسته به داشتن اکانت Discord است.\n- برای ساخت فیلترشکن تست نشده است.", "solutions": "- اگر ۶ گیگ رم و ۲۰۰٪ CPU پایه برای ربات یا کد شما کافی است، همان پلن رایگان اولیه بدون زیرمجموعه‌گیری قابل استفاده است.\n- در صورت نیاز به لوکیشن یا منابع بالاتر، از سیستم کردیت و معرفی کاربران در داخل پنل استفاده کنید.", "en": {"name": "Nodaroo", "description": "Free, permanent server and hosting panel with no time limit, suitable for Telegram bots and testing code. Includes 6 GB RAM and 200% CPU. Sign-up is through a Discord account. (No direct SSH.)", "limits": "- Unlocking more countries, extra RAM, and higher resources requires referrals and collecting credits.\n- Registration depends on having a Discord account.\n- Not tested for building VPNs or proxies.", "solutions": "- If the base 6 GB RAM and 200% CPU are enough for your bot or code, you can use the initial free plan without referrals.\n- If you need more locations or resources, use the in-panel credit and referral system."}}, {"id": 3, "name": "Prized", "url": "https://prized.dev/", "group": 1, "status": "active", "description": "سرور مجازی (VPS) لینوکسی مناسب ایجنت‌های هوش مصنوعی و ربات تلگرام. دارای ۳۰ دلار اعتبار اولیه رایگان، ۴ گیگابایت RAM، ۲ هسته CPU، آدرس IPv4 رایگان و کلید SSH. ثبت‌نام با اکانت GitHub یا Google. نرخ مصرف در حالت فعال حدود ۰.۰۳ دلار (۳ سنت) در ساعت است.", "limits": "- سرور تا ۱۲ ساعت مداوم روشن می‌ماند و پس از آن به حالت Sleep می‌رود.\n- نکته بسیار مهم هزینه: در حالت Sleep به‌جای ۳ سنت، ساعتی ۰.۱۴ دلار (۱۴ سنت) از اعتبار کسر می‌شود که بسیار گران‌تر از حالت فعال است.\n- روی IPv4 داده‌شده پینگ (ICMP) پاسخ نمی‌دهد و گزینه‌ای برای باز کردن آن وجود ندارد (مناسب بودن برای VPN نامشخص است).", "solutions": "- پیش از رسیدن به مرز ۱۲ ساعت، وضعیت سرور را در داشبورد بررسی کرده و در صورت عدم نیاز آن را کاملاً خاموش یا حذف کنید تا هزینه سنگین Sleep کسر نشود.\n- در حالت فعال (۰.۰۳ دلار/ساعت)، ۳۰ دلار معادل حدود ۱۰۰۰ ساعت کارکرد است؛ مرتب بخش Billing را کنترل کنید.", "en": {"name": "Prized", "description": "Linux virtual private server (VPS) for AI agents and Telegram bots. Includes $30 in free starting credit, 4 GB RAM, 2 CPU cores, a free IPv4 address, and an SSH key. Sign up with GitHub or Google. Active usage costs about $0.03 (3 cents) per hour.", "limits": "- The server stays on for up to 12 hours continuously, then goes to Sleep.\n- Important cost note: in Sleep mode, the credit is charged $0.14 (14 cents) per hour instead of 3 cents, which is much more expensive than active mode.\n- The assigned IPv4 address does not answer ping (ICMP), and there is no option to enable it (suitability for VPN use is unclear).", "solutions": "- Before reaching the 12-hour limit, check the server in the dashboard and shut it down or delete it if you no longer need it, so the high Sleep charge is not deducted.\n- In active mode ($0.03/hour), $30 is about 1,000 hours of runtime; check the Billing section often."}}, {"id": 4, "name": "Run.cloud", "url": "https://run.cloud/", "group": 1, "status": "active", "description": "سرور مجازی کوچک (Sandbox) همراه با محیط گرافیکی (GUI)، مناسب تست کد و اجرای ایجنت‌های هوش مصنوعی. دارای ۵ دلار اعتبار اولیه رایگان (حداکثر حدود ۱۰ روز در صورت روشن بودن ۲۴/۷). اطلاعات و فایل‌ها پس از خاموشی حفظ می‌شوند.", "limits": "- دسترسی SSH ندارد و فقط به‌صورت محیط سندباکس تحت وب کار می‌کند.\n- پس از ۴ دقیقه عدم فعالیت (Idle) سرور به‌طور خودکار خاموش می‌شود.\n- IP ثابت نمی‌دهد و به‌خاطر خاموشی ۴ دقیقه‌ای اصلاً مناسب فیلترشکن نیست.\n- مشخصات دقیق RAM و CPU در پلن رایگان اعلام نشده و اعتبار ۵ دلاری در حالت ۲۴/۷ نهایتاً ۱۰ روز دوام می‌آورد.", "solutions": "- چون با خاموش شدن خودکار بعد از ۴ دقیقه اطلاعات حذف نمی‌شود، سرور را فقط هنگام کار واقعی روشن نگه دارید تا اعتبار ۵ دلاری بیش از ۱۰ روز دوام بیاورد.", "en": {"name": "Run.cloud", "description": "Small virtual server (sandbox) with a graphical environment (GUI), suitable for testing code and running AI agents. Includes $5 in free starting credit (up to about 10 days if kept on 24/7). Files and data are kept after shutdown.", "limits": "- No SSH access; it works only as a web-based sandbox.\n- After 4 minutes of inactivity (Idle), the server shuts down automatically.\n- It does not provide a static IP and is not suitable for a VPN or proxy because it turns off after 4 minutes.\n- Exact RAM and CPU specs are not published for the free plan, and the $5 credit lasts at most 10 days at 24/7 usage.", "solutions": "- Because data is not deleted when the server shuts down after 4 minutes, keep it on only while you are working so the $5 credit lasts longer than 10 days."}}, {"id": 5, "name": "Cloady", "url": "https://cloady.com/", "group": 1, "status": "active", "description": "هاست کانتینری / VPS مناسب اجرای ربات تلگرام و پنل‌های فیلترشکن Xray (تست‌شده با ایمیج 3x-ui روی اپراتورهای سامانتل و رایتل). دارای ۱ ماه اشتراک رایگان با چند لوکیشن از جمله هند، استرالیا و ژاپن (مشخصات دقیق RAM/CPU مشخص نیست).", "limits": "- مدت رایگان فقط ۱ ماه است و شرایط سرویس ممکن است تغییر کند.\n- سرعت و کیفیت اتصال هر کشور روی اپراتورهای مختلف متفاوت است و ممکن است روی همه اپراتورها وصل نشود.\n- استفاده از پورت پیش‌فرض دامنه ممکن است باعث بروز خطای Xray شود.\n- SSH مستقیم استاندارد ندارد.", "solutions": "- در صورت بروز خطای Xray، پورت کانفیگ را از پورت پیش‌فرض دامنه به پورت‌های دیگر تغییر دهید.\n- اگر یک لوکیشن روی اپراتور شما وصل نشد، لوکیشن‌های دیگر (هند، استرالیا، ژاپن) را آزمایش کنید.\n- برای امنیت بیشتر، هنگام ثبت‌نام از اکانت GitHub فرعی استفاده کنید و قبل از پایان ۱ ماه از اطلاعات بکاپ بگیرید.\n- برای تغییر نام کاربری و رمز پنل 3x-ui می‌توان از دستور /app/x-ui setting -username admin -password <PASSWORD> استفاده کرد (در صورت خطا با نام ایمیج، از مخزن رسمی mhsanaei/3x-ui استفاده کنید).", "en": {"name": "Cloady", "description": "Container hosting / VPS suitable for Telegram bots and Xray proxy panels (tested with the 3x-ui image on Samantel and Rightel networks). Includes 1 month of free service with several locations, including India, Australia, and Japan (exact RAM/CPU specs are not specified).", "limits": "- The free period is only 1 month, and service terms may change.\n- Connection speed and quality vary by country and mobile operator, and may not work on every operator.\n- Using the domain's default port may cause an Xray error.\n- No standard direct SSH.", "solutions": "- If Xray reports an error, change the config port from the domain's default port to another port.\n- If a location does not connect on your operator, try other locations (India, Australia, Japan).\n- For better security, use a secondary GitHub account when signing up and back up your data before the month ends.\n- To change the 3x-ui panel username and password, you can use the command /app/x-ui setting -username admin -password <PASSWORD> (if the image name causes an error, use the official mhsanaei/3x-ui repository)."}}, {"id": 6, "name": "Zode", "url": "https://console.zode.dev/billing", "group": 1, "status": "active", "description": "سرور مجازی (VPS) لینوکسی مناسب ایجنت‌های هوش مصنوعی و پروژه‌های برنامه‌نویسی. دارای ۱۰ دلار اعتبار اولیه رایگان، ۴ گیگابایت RAM و ۲ هسته CPU. در حالت روشن ۲۴/۷ حدود ۲۳ روز فعال می‌ماند.", "limits": "- اعتبار اولیه ۱۰ دلاری در حالت دائمی (۲۴/۷) حداکثر حدود ۲۳ روز پاسخگو است.\n- برای ساخت فیلترشکن تست شده و کار نکرده است.\n- دسترسی SSH کامل ذکر نشده است.", "solutions": "- در زمان‌هایی که با سرور کار نمی‌کنید آن را متوقف (Stop) کنید تا عمر اعتبار ۱۰ دلاری بیشتر شود.\n- صرفاً برای پروژه‌های برنامه‌نویسی، اسکریپت‌ها و ایجنت‌های هوش مصنوعی استفاده کنید.", "en": {"name": "Zode", "description": "Linux virtual private server (VPS) for AI agents and programming projects. Includes $10 in free starting credit, 4 GB RAM, and 2 CPU cores. Runs for about 23 days if kept on 24/7.", "limits": "- The $10 starting credit lasts at most about 23 days at 24/7 usage.\n- Tested for VPN or proxy use and did not work.\n- Full SSH access is not mentioned.", "solutions": "- Stop the server when you are not working on it so the $10 credit lasts longer.\n- Use it only for programming projects, scripts, and AI agents."}}, {"id": 7, "name": "CreateOS Sandbox", "url": "https://createos.sh/app/sandbox", "group": 1, "status": "active", "description": "سرور مجازی / سندباکس با سیستم‌عامل Ubuntu 26، مناسب ایجنت‌های هوش مصنوعی و ربات تلگرام (۲۴/۷). دارای ۵۰۰ دلار اعتبار اولیه رایگان (مصرف ساعتی)، ۲ گیگابایت RAM و ۲ هسته CPU.", "limits": "- مصرف به‌صورت ساعتی از اعتبار ۵۰۰ دلاری کسر می‌شود.\n- مناسب ساخت فیلترشکن (VPN) نیست.\n- SSH مستقیم ندارد (محیط سندباکس).", "solutions": "- تیک گزینه Pause را در تنظیمات فعال کنید تا در زمان عدم استفاده، سرور به‌طور خودکار خاموش شود و اعتبار دیرتر تمام شود.", "en": {"name": "CreateOS Sandbox", "description": "Virtual server / sandbox running Ubuntu 26, suitable for AI agents and Telegram bots (24/7). Includes $500 in free starting credit (billed hourly), 2 GB RAM, and 2 CPU cores.", "limits": "- Usage is deducted hourly from the $500 credit.\n- Not suitable for VPN or proxy use.\n- No direct SSH (sandbox environment).", "solutions": "- Enable the Pause option in settings so the server shuts down automatically when idle and the credit lasts longer."}}, {"id": 8, "name": "Simular Box", "url": "https://box.simular.ai/", "group": 1, "status": "active", "description": "محیط VPS لینوکسی مخصوص ایجنت‌های هوش مصنوعی و برنامه‌نویسی با قابلیت استفاده در وب و اپلیکیشن اختصاصی ویندوز. دارای ۴ گیگابایت RAM، ۲ هسته CPU، اینترنت پرسرعت (تا 10Gbps) و ۱۰۰۰ کردیت رایگان روزانه (شارژ مجدد هر ۲۴ ساعت).", "limits": "- اتصال SSH ندارد.\n- آدرس IPv4 آن به‌درستی کار نمی‌کند و مناسب فیلترشکن نیست.\n- پس از ۱۰ دقیقه عدم فعالیت (Idle) سرور به‌طور خودکار غیرفعال می‌شود.", "solutions": "- به‌جای SSH از نرم‌افزار اختصاصی ویندوز این سرویس استفاده کنید.\n- برای جلوگیری از خاموشی پس از ۱۰ دقیقه بیکاری، از اسکریپت یا روش‌های حفظ فعالیت سشن (Keep-Alive) در زمان کار استفاده کنید و از اطلاعات مهم بکاپ داشته باشید.", "en": {"name": "Simular Box", "description": "Linux VPS environment for AI agents and programming, usable on the web and in a dedicated Windows app. Includes 4 GB RAM, 2 CPU cores, fast internet (up to 10 Gbps), and 1,000 free daily credits (renewed every 24 hours).", "limits": "- No SSH connection.\n- Its IPv4 address does not work properly and it is not suitable for VPN or proxy use.\n- After 10 minutes of inactivity (Idle), the server is disabled automatically.", "solutions": "- Use the service's dedicated Windows app instead of SSH.\n- To prevent shutdown after 10 idle minutes, use a script or keep-alive method while working, and back up important data."}}, {"id": 9, "name": "InstaBox", "url": "https://instabox.sh/", "group": 1, "status": "active", "description": "سرور VPS / سندباکس لینوکسی پرقدرت مناسب تست کد و اجرای ایجنت‌های هوش مصنوعی. دارای ۸ گیگابایت RAM، ۴ هسته CPU و ۲۰ گیگابایت هارد. ثبت‌نام با ایمیل اصلی یا اکانت GitHub.", "limits": "- در پلن رایگان هر نوبت فقط ۳۰ دقیقه فعال می‌ماند و سپس خاموش می‌شود.\n- اتصال SSH مستقیم ندارد و برای VPN تست نشده است.", "solutions": "- برای جلوگیری از خاموشی ۳۰ دقیقه‌ای، می‌توان از یک اسکریپت پینگ/بیدارنگه‌دارنده روی یک هاست پایتون ۲۴/۷ رایگان (مثل wispbyte.com) استفاده کرد.\n- توجه داشته باشید استفاده از اسکریپت‌های Keep-Alive ممکن است با قوانین سرویس‌دهنده مغایرت داشته باشد؛ بنابراین همیشه از فایل‌های مهم نسخه پشتیبان بگیرید.", "en": {"name": "InstaBox", "description": "Powerful Linux VPS / sandbox suitable for testing code and running AI agents. Includes 8 GB RAM, 4 CPU cores, and 20 GB storage. Sign up with a primary email or a GitHub account.", "limits": "- On the free plan, each session stays active for only 30 minutes and then shuts down.\n- No direct SSH connection, and VPN use has not been tested.", "solutions": "- To avoid the 30-minute shutdown, you can use a ping or keep-alive script on a free 24/7 Python host (such as wispbyte.com).\n- Keep in mind that keep-alive scripts may violate the provider's terms, so always back up important files."}}, {"id": 10, "name": "InjectCloud", "url": "https://injectcloud.space/", "group": 1, "status": "active", "description": "هاست رایگان و ۲۴/۷ (بدون محدودیت زمانی) برای میزبانی ربات تلگرام و پروژه‌های برنامه‌نویسی. پشتیبانی از زبان‌های Python، Node.js، Rust و Go با امکان ایمپورت مستقیم از GitHub یا آپلود دستی فایل. (مشخصات دقیق RAM/CPU ذکر نشده است.)", "limits": "- در پلن رایگان فقط بخش ساخت و میزبانی ربات (Bot Hosting) رایگان است و سایر بخش‌ها پولی هستند.\n- ممکن است سایت بدون فیلترشکن باز نشود.\n- دسترسی SSH و قابلیت ساخت VPN ندارد.", "solutions": "- با VPN مناسب وارد سایت شوید و پروژه خود را از طریق بخش Bot Hosting به‌صورت مستقیم از GitHub ایمپورت یا دستی آپلود کنید.", "en": {"name": "InjectCloud", "description": "Free 24/7 hosting (no time limit) for Telegram bots and programming projects. Supports Python, Node.js, Rust, and Go, with direct import from GitHub or manual file upload. (Exact RAM/CPU specs are not listed.)", "limits": "- On the free plan, only Bot Hosting is free; other sections are paid.\n- The site may not open without a VPN or proxy.\n- No SSH access and no VPN or proxy hosting.", "solutions": "- Open the site through a suitable VPN and import your project from GitHub or upload it manually through the Bot Hosting section."}}, {"id": 11, "name": "Wasmer", "url": "https://wasmer.io/", "group": 1, "status": "active", "description": "پلتفرم و هاست رایگان و ۲۴/۷ برای ربات تلگرام و اپلیکیشن‌های Python و PHP. منابع دقیق پلن رایگان: ۱ گیگابایت فضا (Storage)، ۱۵۰ گیگابایت پهنای باند، ۱۰۰,۰۰۰ درخواست، ۵ GB/h حافظه (Memory) و ۱۰۰ مگابایت دیتابیس داخلی.", "limits": "- دارای سقف مشخص منابع (۱ گیگ دیسک، ۱۰۰ مگابایت دیتابیس، ۱۵۰ گیگ پهنای باند و ۱۰۰ هزار درخواست).\n- برای استقرار پروژه نیاز به اتصال و اعطای دسترسی به اکانت GitHub دارد.\n- مناسب ساخت VPN یا استفاده به‌عنوان VPS با SSH نیست.", "solutions": "- برای حفظ امنیت، به‌جای اکانت اصلی، با یک اکانت GitHub فرعی به سایت متصل شوید.\n- در صورت نیاز به فضای دیتابیس بیشتر از ۱۰۰ مگابایت، از یک دیتابیس ابری خارجی رایگان (مثل SurrealDB با ۱۰ گیگ فضا) در کنار آن استفاده کنید.", "en": {"name": "Wasmer", "description": "Free 24/7 platform and hosting for Telegram bots and Python or PHP apps. Exact free plan resources: 1 GB storage, 150 GB bandwidth, 100,000 requests, 5 GB/h memory, and a 100 MB internal database.", "limits": "- Fixed resource limits (1 GB disk, 100 MB database, 150 GB bandwidth, and 100,000 requests).\n- Deploying a project requires connecting and granting access to a GitHub account.\n- Not suitable for VPN or proxy use, or as a VPS with SSH.", "solutions": "- For better security, connect the site with a secondary GitHub account instead of your main account.\n- If you need more than 100 MB of database space, use a free external cloud database (such as SurrealDB with 10 GB) alongside it."}}, {"id": 12, "name": "MoLab (marimo Cloud)", "url": "https://molab.marimo.io/", "group": 1, "status": "active", "description": "محیط ابری رایگان نوت‌بوک Python/Marimo با پشتیبانی از GPU و امکان اجرای ترمینال Root لینوکس (Debian) از طریق تونل SSH/وب مثل Pinggy. به‌صورت پیش‌فرض دارای ۳۲ گیگابایت RAM و ۴ هسته CPU (به همراه امکان اتصال GPU در محیط نوت‌بوک) و اجرای سشن تا ۱۲ ساعت.", "limits": "- سشن‌های طولانی پس از حداکثر ۱۲ ساعت یا پس از ۹۰ دقیقه عدم فعالیت (Idle) بسته می‌شوند.\n- هنگام راه‌اندازی تونل Pinggy با اسکریپت‌های پایتونی، ممکن است در صورت اشتباه در نحو دستور (Syntax) لینک تونل ساخته نشود.\n- مناسب ساخت فیلترشکن و میزبانی دائمی ۲۴/۷ نیست.", "solutions": "- برای بررسی دقیق منابع تخصیص‌یافته داخل ترمینال دبیان، ابزار fastfetch را نصب و اجرا کنید (apt update && apt install -y fastfetch && fastfetch).\n- در صورت خطای سینتکس هنگام ساخت لینک Pinggy، خروجی لاگ اسکریپت را بررسی کرده و از آرگومان استاندارد تونل SSH/HTTP در Pinggy (یا marimo pair برای اتصال ایجنت‌ها) استفاده کنید.", "en": {"name": "MoLab (marimo Cloud)", "description": "Free cloud Python/Marimo notebook environment with GPU support and a root Debian Linux terminal accessible through an SSH or web tunnel such as Pinggy. By default it provides 32 GB RAM and 4 CPU cores (with optional GPU attachment in the notebook), and sessions run for up to 12 hours.", "limits": "- Long sessions close after at most 12 hours or after 90 minutes of inactivity (Idle).\n- When setting up a Pinggy tunnel with Python scripts, a syntax error in the command can prevent the tunnel link from being created.\n- Not suitable for VPN or proxy use, or permanent 24/7 hosting.", "solutions": "- To inspect the allocated resources in the Debian terminal, install and run fastfetch (apt update && apt install -y fastfetch && fastfetch).\n- If Pinggy reports a syntax error, check the script log and use the standard Pinggy SSH/HTTP tunnel arguments (or marimo pair to connect agents)."}}, {"id": 13, "name": "H2.nexus CLI", "url": "https://h2.nexus/cli", "group": 1, "status": "active", "description": "سرور آزمایشی بسیار سریع با پشتیبانی از هر دو سیستم‌عامل ویندوز و لینوکس به‌صورت فوری. (مشخصات دقیق RAM و CPU اعلام نشده است.)", "limits": "- مدت زمان بسیار کوتاه: فقط ۱۵ دقیقه فعال است.\n- برای اجرای دائمی ربات، پروژه‌های سنگین، SSH طولانی یا VPN اصلاً مناسب نیست.", "solutions": "- راه‌حلی برای افزایش زمان ۱۵ دقیقه‌ای وجود ندارد؛ صرفاً برای تست‌های لحظه‌ای، اجرای دستورات کوتاه و بررسی سریع فایل‌ها از آن استفاده کنید.", "en": {"name": "H2.nexus CLI", "description": "Very fast instant test server supporting both Windows and Linux. (Exact RAM and CPU specs are not announced.)", "limits": "- Very short duration: active for only 15 minutes.\n- Not suitable at all for permanent bots, heavy projects, long SSH sessions, or VPN or proxy use.", "solutions": "- There is no way to extend the 15-minute limit; use it only for quick tests, short commands, and fast file checks."}}, {"id": 14, "name": "LabEx", "url": "https://labex.io/learn/linux", "group": 1, "status": "active", "description": "محیط آزمایشگاهی لینوکس هم به‌صورت گرافیکی (Desktop) و هم ترمینال (از طریق بخش Your First Linux lab). دارای ۱۵ گیگابایت RAM و ۴ هسته CPU اینتل زئون (Intel Xeon). سهمیه رایگان: روزانه ۳ سرور ۱ ساعته (مجموعاً ۳ ساعت در روز).", "limits": "- هر سشن فقط ۱ ساعت دوام می‌آورد (حداکثر ۳ بار در روز).\n- اتصال SSH ندارد و مناسب ساخت فیلترشکن نیست.\n- داده‌ها بین سشن‌های کوتاه حفظ نمی‌شوند.", "solutions": "- به دلیل رم بالای ۱۵ گیگابایت و پردازنده Xeon، برای تست کد پیش از اجرای نهایی، یادگیری لینوکس و آزمایش‌های سنگین کوتاه‌مدت بسیار مناسب است.\n- از انجام کارهایی مثل ماینینگ پرهیز کنید و در پایان هر سشن ۱ ساعته، خروجی‌های خود را روی فضای ابری یا GitHub ذخیره نمایید.", "en": {"name": "LabEx", "description": "Linux lab environment available as both a graphical desktop and a terminal (through the Your First Linux lab section). Includes 15 GB RAM and 4 Intel Xeon CPU cores. Free quota: three 1-hour servers per day (3 hours total daily).", "limits": "- Each session lasts only 1 hour (up to 3 times per day).\n- No SSH access and not suitable for VPN or proxy use.\n- Data is not preserved between short sessions.", "solutions": "- With 15 GB RAM and a Xeon CPU, it is very useful for testing code before final deployment, learning Linux, and short heavy experiments.\n- Avoid activities such as mining, and save your output to cloud storage or GitHub at the end of each 1-hour session."}}, {"id": 15, "name": "JetBrains Datalore", "url": "https://datalore.jetbrains.com/", "group": 1, "status": "active", "description": "محیط ابری نوت‌بوک و ترمینال لینوکس با پلن رایگان دائمی (همراه با سهمیه ماهانه سرویس)، مناسب برنامه‌نویسی پایتون، دیتاساینس و اجرای سبک ایجنت‌های هوش مصنوعی.", "limits": "- دسترسی SSH مستقیم ندارد و کار از محیط تحت وب انجام می‌شود.\n- مناسب ساخت فیلترشکن و پنل VPN نیست.\n- در پلن رایگان دارای سقف سهمیه مصرف ماهانه و محدودیت زمان اجرای مداوم است.", "solutions": "- برای پروژه‌های برنامه‌نویسی و اسکریپت‌های کوتاه از ترمینال وب داخلی استفاده کنید و پس از اتمام کار، ماشین (Machine) را متوقف کنید تا سهمیه ماهانه حفظ شود.", "en": {"name": "JetBrains Datalore", "description": "Cloud notebook and Linux terminal environment with a permanent free plan (with a monthly service quota), suitable for Python programming, data science, and light AI agent workloads.", "limits": "- No direct SSH access; work is done in the web environment.\n- Not suitable for VPN or proxy use, or VPN panels.\n- The free plan has a monthly usage quota and limits on continuous runtime.", "solutions": "- Use the built-in web terminal for programming projects and short scripts, and stop the machine when done to preserve the monthly quota."}}, {"id": 16, "name": "GitHub Codespaces", "url": "https://github.com/features/codespaces", "group": 1, "status": "active", "description": "سرور مجازی لینوکس Ubuntu 24.04 بسیار پایدار و پرسرعت با اتصال SSH (قابل استفاده در اندروید و ویندوز) و حفظ کامل فایل‌ها بدون حذف اطلاعات. دارای ۱۲۰ ساعت سهمیه رایگان ماهانه (شارژ مجدد هر ماه)؛ معمولاً ۲ هسته CPU و ۴ تا ۸ گیگ رم.", "limits": "- سقف رایگان ۱۲۰ ساعت در ماه است (اگر ۲۴/۷ روشن بماند ظرف چند روز تمام می‌شود).\n- هر سشن در صورت عدم فعالیت به حالت Sleep می‌رود (پیشنهاد کار مداوم: تا ۴ ساعت).\n- مناسب ساخت فیلترشکن و پنل VPN نیست.\n- در اتصال با Termux اندروید، مشکل راست‌چین نبودن متون فارسی وجود دارد.", "solutions": "- روزی حداکثر ۴ ساعت از سرور استفاده کنید و پس از اتمام کار آن را Stop کنید تا سهمیه ۱۲۰ ساعته دقیقاً کل یک ماه را پوشش دهد.\n- از تنظیمات پیش‌فرض Codespaces در اکانت GitHub، زمان Idle Timeout را متناسب با نیاز (مثلاً تا ۴ ساعت / ۲۴۰ دقیقه) تنظیم کنید تا وسط کار به Sleep نرود.", "en": {"name": "GitHub Codespaces", "description": "Very stable, fast Ubuntu 24.04 Linux virtual server with SSH access (usable on Android and Windows) and full file persistence without data deletion. Includes 120 hours of free monthly quota (renewed each month); usually 2 CPU cores and 4 to 8 GB RAM.", "limits": "- Free limit is 120 hours per month (running 24/7 uses it up in a few days).\n- Each session goes to Sleep when idle (recommended continuous work: up to 4 hours).\n- Not suitable for VPN or proxy use, or VPN panels.\n- When connecting from Termux on Android, Persian text is not right-aligned correctly.", "solutions": "- Use the server for at most 4 hours per day and Stop it when done so the 120-hour quota covers the whole month.\n- In your GitHub Codespaces settings, set the Idle Timeout to what you need (for example, up to 4 hours or 240 minutes) so it does not go to Sleep mid-task."}}, {"id": 17, "name": "Google Colab (VPS و GPU)", "url": "https://colab.research.google.com/", "group": 1, "status": "active", "description": "محیط ابری قابل استفاده به‌عنوان سرور لینوکس Ubuntu 24 با دسترسی Root، بسیار مناسب مدل‌های متن‌باز تصویر/موسیقی و ایجنت‌های هوش مصنوعی. دارای حدود ۱۲ گیگابایت RAM سیستمی و ۱۵ گیگابایت رم GPU (VRAM) (معمولاً کارت T4). سهمیه GPU حدود ۱۲ ساعت در روز.", "limits": "- پس از اتمام هر سشن، تمام فایل‌های داخل محیط Colab پاک می‌شوند.\n- پس از مصرف سهمیه روزانه GPU (حدود ۱۲ ساعت)، بین ۳ تا ۲۴ ساعت محدودیت (کول‌داون) اعمال می‌شود.\n- برای اجرای مدل‌های LLM بسیار بزرگ کافی نیست و مناسب ساخت فیلترشکن نیست.\n- هشدار بن: اجرای ماینر باعث بسته شدن اکانت گوگل/کولاب می‌شود.", "solutions": "- Google Drive را به محیط Colab متصل (Mount) کرده و از یک اسکریپت بکاپ‌گیری و بازیابی خودکار روی درایو استفاده کنید تا با پایان سشن هیچ فایلی از دست نرود.\n- هنگام کارهایی که نیاز به کارت گرافیک ندارند، Runtime را روی CPU بگذارید تا سهمیه GPU نسوزد.", "en": {"name": "Google Colab (VPS & GPU)", "description": "Cloud environment usable as an Ubuntu 24 Linux server with Root access, well suited to open-source image and music models and AI agents. Includes about 12 GB system RAM and 15 GB GPU VRAM (usually a T4 card). GPU quota is about 12 hours per day.", "limits": "- All files inside Colab are deleted when each session ends.\n- After the daily GPU quota (about 12 hours), a 3 to 24 hour cooldown applies.\n- Not powerful enough for very large LLMs and not suitable for VPN or proxy use.\n- Ban warning: running a miner gets your Google or Colab account closed.", "solutions": "- Mount Google Drive in Colab and use an automatic backup and restore script on the drive so no files are lost when a session ends.\n- For tasks that do not need a GPU, set Runtime to CPU so you do not use up the GPU quota."}}, {"id": 18, "name": "SmarterASP.NET", "url": "https://www.smarterasp.net/", "group": 1, "status": "active", "description": "هاست ویندوزی رایگان (مناسب وب‌سایت و ربات‌های تلگرام PHP / ASP.NET) بدون نیاز به کارت اعتباری. دارای ۸۰۰ مگابایت RAM، گواهی SSL رایگان و مدت ۶۰ روز (۲ ماه رایگان). (مقدار دقیق فضای دیسک متغیر/ذکرنشده است.)", "limits": "- دوره رایگان محدود به ۶۰ روز آزمایشی است.\n- حافظه رم پایین (۸۰۰ مگابایت) دارد؛ هاست وب است نه سرور مجازی (VPS) کامل لینوکسی.\n- دسترسی SSH ندارد و مناسب VPN نیست.", "solutions": "- صرفاً برای میزبانی وب‌سایت‌های سبک و ربات‌های PHP با SSL رایگان استفاده کنید و چند روز پیش از پایان دوره ۶۰ روزه، از کل فایل‌ها و دیتابیس بکاپ بگیرید.", "en": {"name": "SmarterASP.NET", "description": "Free Windows hosting (suitable for websites and PHP or ASP.NET Telegram bots) with no credit card required. Includes 800 MB RAM, a free SSL certificate, and a 60-day period (2 months free). (Exact disk space varies or is not listed.)", "limits": "- Free period is limited to a 60-day trial.\n- Low RAM (800 MB); it is web hosting, not a full Linux VPS.\n- No SSH access and not suitable for VPN use.", "solutions": "- Use it only for lightweight websites and PHP bots with free SSL, and back up all files and databases a few days before the 60-day period ends."}}, {"id": 19, "name": "SuperServe", "url": "https://superserve.ai/", "group": 1, "status": "active", "description": "سرور مجازی لینوکسی آزمایشی مناسب کدنویسی و ایجنت‌های هوش مصنوعی. دارای ۵ دلار کردیت اولیه رایگان و فعالیت ۲۴/۷ بدون قطع ساعتی به مدت ۱۳ روز. مشخصات سخت‌افزاری بسته به سرویس انتخابی متغیر است.", "limits": "- دسترسی SSH ندارد و فقط از طریق ترمینال وب داخلی سایت کار می‌کند.\n- پینگ (ICMP) مسدود است و مناسب ساخت فیلترشکن یا پروکسی نیست.\n- مدت اعتبار رایگان فقط ۱۳ روز (یا تا اتمام ۵ دلار) است.", "solutions": "- از ترمینال وب داخلی برای اجرای کد و تست‌ها استفاده کرده و پیش از پایان روز سیزدهم فایل‌ها و خروجی‌ها را منتقل کنید.", "en": {"name": "SuperServe", "description": "Trial Linux virtual server suitable for coding and AI agents. Includes $5 in free starting credit and 24/7 operation without hourly interruptions for 13 days. Hardware specs vary by the service you choose.", "limits": "- No SSH access; it works only through the site's built-in web terminal.\n- Ping (ICMP) is blocked, and it is not suitable for VPN or proxy use.\n- Free period is only 13 days (or until the $5 runs out).", "solutions": "- Use the built-in web terminal for code and tests, and move your files and output before the 13th day ends."}}, {"id": 20, "name": "Railway", "url": "https://railway.com/", "group": 1, "status": "active", "description": "پلتفرم ابری کانتینری ۲۴/۷ (ثبت‌نام با GitHub)، مناسب میزبانی ربات تلگرام، سرویس‌های وب و ساخت پروکسی MTProto تلگرام روی پورت 443 (با قابلیت کانال اسپانسر). دارای ۳۰ روز تریال رایگان و دامنه رندوم رایگان (با امکان اتصال دامنه شخصی).", "limits": "- بسیاری از IPهای رندوم آن روی برخی اپراتورها (به‌خصوص ایرانسل) فیلتر هستند.\n- انتخاب دستی IP از یک رنج خاص روی پروکسی کار نمی‌کند.\n- اعتبار آزمایشی ۳۰ روزه است و SSH سنتی ندارد.", "solutions": "- برای پروکسی MTProto حتماً پورت 443 را تنظیم کنید.\n- برای اپراتور ایرانسل، لوکیشن US West (رنج‌های 162.220.232.0/24 و 162.220.233.0/24) یا US East (رنج‌های 162.220.234.0/24 و 162.220.235.0/24) عملکرد بهتری داشته‌اند.\n- اگر IP تخصیص‌یافته فیلتر بود، دکمه Redeploy را بزنید تا IP جدید بگیرد؛ همچنین تست با ۱۰ ثانیه حالت هواپیما روی گوشی و اتصال دامنه شخصی به رفع مشکل کمک می‌کند.", "en": {"name": "Railway", "description": "24/7 container cloud platform (sign up with GitHub), suitable for Telegram bots, web services, and Telegram MTProto proxies on port 443 (with sponsored channel support). Includes a 30-day free trial and a free random domain (with optional custom domain).", "limits": "- Many random IPs are blocked on some operators (especially Irancell).\n- Manually choosing an IP from a specific range does not work for proxies.\n- Trial credit lasts 30 days, and there is no traditional SSH.", "solutions": "- For MTProto proxies, always set port 443.\n- For Irancell, US West (162.220.232.0/24 and 162.220.233.0/24) or US East (162.220.234.0/24 and 162.220.235.0/24) have performed better.\n- If the assigned IP is blocked, press Redeploy to get a new one; a 10-second airplane-mode toggle on your phone and connecting a custom domain can also help."}}, {"id": 21, "name": "DeepNote", "url": "https://deepnote.com/", "group": 1, "status": "active", "description": "محیط ابری نوت‌بوک و ترمینال لینوکس Debian با حفظ فایل‌های پروژه، مناسب ایجنت‌های هوش مصنوعی، ربات و کدنویسی. دارای ۱۴ روز تریال پرمیوم (تا سقف ادعاشده ۶۰ گیگابایت RAM و ۱۶ هسته CPU روی ماشین‌های سطح بالا) و پلن رایگان دائمی بدون حذف پروژه‌ها.", "limits": "- دسترسی SSH کاملاً بسته است.\n- آدرس IP مدام تغییر می‌کند و ICMP/پینگ بسته است؛ بنابراین اصلاً مناسب ساخت VPN و پروکسی MTProto نیست.\n- منابع بالا (۶۰ گیگ رم / ۱۶ هسته) معمولاً مربوط به ماشین‌های پرمیوم/دوره تریال است و در پلن رایگان عادی منابع کمتر است.", "solutions": "- از ترمینال داخلی پرسرعت وب DeepNote برای اجرای دستورات و پروژه‌ها استفاده کنید و پس از اتمام کار ماشین را خاموش نمایید.", "en": {"name": "DeepNote", "description": "Cloud notebook and Debian Linux terminal environment that preserves project files, suitable for AI agents, bots, and coding. Includes a 14-day Premium trial (up to an advertised 60 GB RAM and 16 CPU cores on high-tier machines) and a permanent free plan that does not delete projects.", "limits": "- SSH access is fully closed.\n- The IP address changes constantly and ICMP or ping is blocked, so it is not suitable at all for VPNs or MTProto proxies.\n- High resources (60 GB RAM / 16 cores) usually belong to premium or trial machines; normal free plans have fewer resources.", "solutions": "- Use the fast built-in web terminal for commands and projects, and shut the machine down when done."}}, {"id": 22, "name": "GitHub Actions Ubuntu VPS", "url": "https://github.com/", "group": 1, "status": "active", "description": "ساخت سرور لینوکس Ubuntu از طریق Workflow در GitHub Actions با اتصال SSH (تونل). دارای ۸ گیگابایت RAM، ۲ هسته CPU و سرعت اینترنت 10Gbps. سهمیه رایگان اکانت عادی: حدود ۲۰۰۰ دقیقه (~۳۳ ساعت) در ماه.", "limits": "- هر اجرا حداکثر ۶ ساعت زنده می‌ماند و سپس متوقف شده و تمام فایل‌های محیط پاک می‌شوند.\n- سقف رایگان ماهانه حدود ۳۳ ساعت است.\n- مناسب ساخت فیلترشکن نیست و استفاده خلاف قوانین از GitHub Actions می‌تواند ریسک محدودسازی یا بسته شدن اکانت گیت‌هاب را داشته باشد.", "solutions": "- اجرا را به ۶ بخش ۵ ساعته تقسیم کنید و در Workflow مرحله‌ای بگذارید که پیش از اتمام ۵ ساعت، به‌طور خودکار از فایل‌ها بکاپ (Artifact / مخزن / فضای ابری) بگیرد و در سشن بعدی بازیابی کند.\n- برای جلوگیری از ریسک، روی اکانت اصلی و حاوی پروژه‌های مهم خود اجرا نکنید.", "en": {"name": "GitHub Actions Ubuntu VPS", "description": "Build an Ubuntu Linux server through a GitHub Actions workflow with SSH (tunnel) access. Includes 8 GB RAM, 2 CPU cores, and 10 Gbps internet. Free quota for a regular account: about 2,000 minutes (~33 hours) per month.", "limits": "- Each run stays live for at most 6 hours, then stops and all environment files are deleted.\n- Monthly free limit is about 33 hours.\n- Not suitable for VPN or proxy use; using GitHub Actions against its rules can risk restrictions or GitHub account closure.", "solutions": "- Split runs into six 5-hour blocks and add a workflow step that automatically backs up files (Artifact, repository, or cloud storage) before 5 hours and restores them in the next session.\n- To reduce risk, do not run it on your main account with important projects."}}, {"id": 23, "name": "Cloudflare Workers", "url": "https://workers.cloudflare.com/", "group": 1, "status": "active", "description": "زیرساخت Serverless بسیار پایدار، رایگان و دائمی ۲۴/۷ (JS/TS)، مناسب ربات‌های تلگرام سبک، وب‌هوک‌ها و پنل‌های مبتنی بر Worker. دارای ۱۰۰,۰۰۰ درخواست رایگان روزانه (شارژ هر ۲۴ ساعت) به همراه سهمیه رایگان Cloudflare KV.", "limits": "- منابع پردازشی و حافظه محدود است (مناسب استفاده شخصی یا تعداد کاربر کم).\n- سقف ۱۰۰ هزار درخواست در روز.\n- محدودیت ۳۰ ثانیه Timeout در تماس با APIها؛ اگر پاسخ مدل‌های هوش مصنوعی بیشتر از ۳۰ ثانیه طول بکشد، درخواست قطع می‌شود.\n- VPS لینوکسی نیست و SSH ندارد.", "solutions": "- برای ربات‌هایی که به مدل‌های هوش مصنوعی کند وصل می‌شوند و بیشتر از ۳۰ ثانیه منتظر پاسخ می‌مانند، کد را به نسخه پایتونی منتقل کرده و روی یک هاست پایتون ۲۴/۷ (مثل Nodaroo، Altare، Wasmer یا InjectCloud) اجرا کنید.\n- برای ذخیره‌سازی پیشرفته‌تر داده‌ها می‌توانید کنار آن از Upstash Redis یا SurrealDB استفاده کنید.", "en": {"name": "Cloudflare Workers", "description": "Very stable, free, permanent 24/7 Serverless infrastructure (JS/TS), suitable for lightweight Telegram bots, webhooks, and Worker-based panels. Includes 100,000 free requests per day (renewed every 24 hours), plus a free Cloudflare KV quota.", "limits": "- Processing power and memory are limited (suitable for personal use or small user counts).\n- Limit of 100,000 requests per day.\n- 30-second timeout on API calls; if an AI model takes more than 30 seconds to respond, the request is cut off.\n- Not a Linux VPS and has no SSH.", "solutions": "- For bots that call slow AI models and wait more than 30 seconds, port the code to Python and run it on a 24/7 Python host (such as Nodaroo, Altare, Wasmer, or InjectCloud).\n- For more advanced data storage, you can use Upstash Redis or SurrealDB alongside it."}}, {"id": 24, "name": "Daytona", "url": "https://www.daytona.io/", "group": 1, "status": "active", "description": "سندباکس و محیط ابری توسعه لینوکس Ubuntu با دسترسی Root به‌صورت پیش‌فرض و امکان اتصال SSH. دارای منابع متوسط/پایین مناسب تست کد، اسکریپت‌ها و ربات‌های سبک تلگرام.", "limits": "- مناسب ساخت پنل فیلترشکن و اجرای پردازش‌های خیلی سنگین نیست.\n- 🚨 هشدار امنیتی: برخی اسکریپت‌های ناشناس در اینترنت (به‌ویژه dxdgame/DAYTONA-VPS1/main/install.sh) به اسم گرفتن روت یا نصب VPS روی Daytona پخش شده‌اند که تروجان و بک‌دور sshx هستند و دسترسی Root را به هکر می‌دهند.", "solutions": "- خود Daytona به‌صورت پیش‌فرض دسترسی Root دارد؛ بنابراین هرگز اسکریپت‌های ناشناس و غیررسمی را برای گرفتن روت یا شبیه‌سازی QEMU روی آن اجرا نکنید.", "en": {"name": "Daytona", "description": "Ubuntu Linux development sandbox and cloud environment with Root access by default and optional SSH. Has low-to-medium resources suitable for testing code, scripts, and lightweight Telegram bots.", "limits": "- Not suitable for VPN panels or very heavy processing.\n- Security warning: unknown scripts are circulating online (notably dxdgame/DAYTONA-VPS1/main/install.sh) claiming to give root or install a VPS on Daytona; they are trojans or backdoors using sshx and give an attacker Root access.", "solutions": "- Daytona already has Root access by default, so never run unknown or unofficial scripts to get root or emulate QEMU on it."}}, {"id": 25, "name": "Windows 11 RDP (GitHub Workflow)", "url": "https://github.com/", "group": 1, "status": "active", "description": "سرور مجازی ویندوز ۱۱ (RDP) با لوکیشن آمریکا و سرعت اینترنت 10Gbps بدون نیاز به کارت اعتباری، راه‌اندازی‌شده روی رانر ویندوزی GitHub Actions. مدت هر اجرا تا ۴۸ ساعت زنده و لایسنس API مرتبط حدود ۹۰ روزه (۳ ماهه).", "limits": "- پس از ۴۸ ساعت اتصال زنده متوقف می‌شود و اطلاعات پاک می‌گردد.\n- لایسنس API آن پس از ۹۰ روز منقضی می‌شود.\n- مناسب ساخت فیلترشکن نیست؛ همچنین به دلیل قدیمی‌تر بودن روش، احتمال اعمال محدودیت توسط سرویس‌دهنده RDP یا GitHub وجود دارد.", "solutions": "- پس از پایان ۴۸ ساعت، Workflow را در GitHub دوباره اجرا (Re-run) کنید تا سرور جدید ایجاد شود.\n- روی اکانت اصلی GitHub اجرا نکنید و فایل‌های مهم را قبل از اتمام زمان روی فضای ابری ذخیره نمایید.", "en": {"name": "Windows 11 RDP (GitHub Workflow)", "description": "Windows 11 virtual server (RDP) in the US with 10 Gbps internet and no credit card needed, running on a GitHub Actions Windows runner. Each run stays live for up to 48 hours, and the related API license lasts about 90 days (3 months).", "limits": "- Live connection stops after 48 hours and data is deleted.\n- Its API license expires after 90 days.\n- Not suitable for VPN or proxy use; because the method is older, the RDP provider or GitHub may impose restrictions.", "solutions": "- After 48 hours, re-run the workflow on GitHub to create a new server.\n- Do not run it on your main GitHub account, and save important files to cloud storage before time runs out."}}, {"id": 26, "name": "Altare", "url": "https://console.altare.gg/", "group": 2, "status": "conditional", "description": "هاست رایگان و دائمی ۲۴/۷ برای اجرای Python و Node.js (ثبت‌نام با اکانت Discord). دارای ۴ گیگابایت RAM، ۱۲۵٪ CPU، ۴۰ گیگابایت هارد و لوکیشن رایگان سوئد (و در زمان‌های شارژ ظرفیت، لوکیشن هلند).", "limits": "- بخش مسدودشده: روش نصب ترمینال روت/SSH (از طریق sshx.io و freeroot) و اجرای پنل 3x-ui توسط سایت مسدود شده است. دسترسی به منابع بالای نود هلند (۶۴ هسته / ۲۰۰ گیگ رم) نیز دیگر وجود ندارد و فقط همان ۴ گیگ رم استاندارد در دسترس است.\n- در بخش Language فقط زبان‌های Python و Node.js قابل فعال‌سازی هستند.\n- ظرفیت ساخت سرور رایگان گاهی پر می‌شود و نیاز به اکانت Discord دارد.", "solutions": "- همچنان برای اجرای ۲۴/۷ ربات‌های تلگرام و پروژه‌های Python و Node.js با ۴ گیگ رم و ۴۰ گیگ فضا کاملاً فعال و قابل استفاده است.\n- اگر هنگام ساخت سرور با پیام تکمیل ظرفیت روبه‌رو شدید، در ساعات یا روزهای دیگر دوباره چک کنید (ظرفیت به‌صورت دوره‌ای شارژ می‌شود).", "en": {"name": "Altare", "description": "Free permanent 24/7 hosting for Python and Node.js (sign up with a Discord account). Includes 4 GB RAM, 125% CPU, 40 GB storage, and a free Sweden location (plus Netherlands when capacity is available).", "limits": "- Blocked features: the site has blocked root or SSH terminal installs (via sshx.io and freeroot) and running the 3x-ui panel. High-resource Netherlands nodes (64 cores / 200 GB RAM) are no longer available; only the standard 4 GB RAM is offered.\n- In the Language section, only Python and Node.js can be enabled.\n- Free server capacity sometimes fills up, and a Discord account is required.", "solutions": "- It is still fully usable for 24/7 Telegram bots and Python or Node.js projects with 4 GB RAM and 40 GB storage.\n- If you see a capacity-full message when creating a server, check again in other hours or days (capacity is replenished periodically)."}}, {"id": 27, "name": "Sandbox0", "url": "https://sandbox0.ai/", "group": 2, "status": "conditional", "description": "محیط VPS / Sandbox اختصاصی برای اجرای ایجنت‌های هوش مصنوعی. دارای ۵ دلار اعتبار اولیه رایگان (مشخصات دقیق RAM و CPU ذکر نشده است).", "limits": "- هنگام ثبت‌نام اطلاعات کارت بانکی و آدرس می‌خواهد (مبلغی کسر نمی‌شود).\n- مناسب ساخت فیلترشکن نیست و SSH مستقیم ندارد.", "solutions": "- برای فعال‌سازی از کارت بانکی معتبر بین‌المللی استفاده کنید.\n- اگر به کارت بین‌المللی دسترسی ندارید، از گزینه‌های بدون کارت مثل Runta، Prized یا CreateOS استفاده کنید.", "en": {"name": "Sandbox0", "description": "Dedicated VPS / sandbox environment for running AI agents. Includes $5 in free starting credit (exact RAM and CPU specs are not listed).", "limits": "- Sign-up asks for bank card details and an address (no charge is made).\n- Not suitable for VPN or proxy use and has no direct SSH.", "solutions": "- Use a valid international bank card to activate it.\n- If you do not have an international card, use no-card options such as Runta, Prized, or CreateOS."}}, {"id": 28, "name": "Boxd.sh", "url": "https://app.boxd.sh/", "group": 2, "status": "conditional", "description": "سرور مجازی (VPS) لینوکسی Ubuntu همراه با اتصال SSH و ۳۰ دلار اعتبار اولیه رایگان (سرویس آزمایشی/موقت).", "limits": "- ظرفیت رایگان سایت خیلی سریع پر/تمام شده است.\n- در بخش Billing (https://app.boxd.sh/org?tab=billing) نیاز به ثبت کارت بانکی برای احراز هویت دارد.\n- مشخصات دقیق سخت‌افزاری و وضعیت VPN آن تست نشده است.", "solutions": "- در ساعات و روزهای مختلف دوباره سایت را بررسی کنید تا در صورت شارژ شدن مجدد ظرفیت رایگان، سرور بسازید.\n- برای بخش Billing از کارت بانکی معتبر استفاده کنید.", "en": {"name": "Boxd.sh", "description": "Ubuntu Linux virtual private server (VPS) with SSH access and $30 in free starting credit (trial or temporary service).", "limits": "- Free capacity fills up very quickly.\n- The Billing section (https://app.boxd.sh/org?tab=billing) requires a bank card for verification.\n- Exact hardware specs and VPN or proxy suitability have not been tested.", "solutions": "- Check the site at different hours and days to create a server if free capacity is replenished.\n- Use a valid bank card for the Billing section."}}, {"id": 29, "name": "Wispbyte", "url": "https://wispbyte.com/", "group": 2, "status": "conditional", "description": "هاست پایتون رایگان، نامحدود و ۲۴/۷ (سبک)، بسیار مناسب اجرای ربات‌های تلگرام و اسکریپت‌های Keep-Alive (از جمله برای بیدار نگه داشتن InstaBox).", "limits": "- موجودی سرورهای رایگان سایت در برخی ساعات تمام می‌شود.\n- مشخصات دقیق RAM و CPU اعلام نشده، SSH ندارد و مناسب VPN نیست.", "solutions": "- در صورت نبود سرور رایگان، چند ساعت بعد مجدداً امتحان کنید تا ظرفیت آزاد شود.\n- برای ذخیره پایدار داده‌های ربات تلگرام، آن را به یک دیتابیس ابری رایگان مثل Upstash یا SurrealDB متصل کنید.", "en": {"name": "Wispbyte", "description": "Free, unlimited, lightweight 24/7 Python hosting, very suitable for Telegram bots and keep-alive scripts (including keeping InstaBox awake).", "limits": "- Free server stock runs out at certain hours.\n- Exact RAM and CPU specs are not announced, there is no SSH, and it is not suitable for VPN use.", "solutions": "- If no free server is available, try again a few hours later when capacity frees up.\n- For persistent Telegram bot data, connect it to a free cloud database such as Upstash or SurrealDB."}}, {"id": 30, "name": "Prepare.sh (Hetzner)", "url": "https://prepare.sh/", "group": 2, "status": "conditional", "description": "سرور مجازی Ubuntu با ترمینال Root و تونل SSH از دیتاسنتر Hetzner آلمان، دارای IP تمیز و سرعت اینترنت بسیار بالا (مقدار دقیق RAM/CPU ذکر نشده است).", "limits": "- بدون احراز هویت و ثبت کارت در صفحه https://prepare.sh/verify-account، اینترنت خروجی (Outbound) و دستور curl مسدود است.\n- هر ۲ روز یک‌بار تمامی اطلاعات و سرورها به‌طور کامل پاک می‌شوند.\n- به‌صورت پیش‌فرض پس از ۱ ساعت خاموش می‌شود.\n- برای پنل فیلترشکن ناپایدار است (در تست اولیه کار نکرده است).", "solutions": "- برای باز شدن اینترنت خروجی، احراز هویت را در prepare.sh/verify-account با کارت معتبر انجام دهید (بدون کسر وجه).\n- نکته کلیدی: پس از تایید حساب، سرور قبلی را یک‌بار حذف کنید و از نو بسازید تا اینترنت خروجی، curl و SSH فعال شوند.\n- به دلیل پاک‌سازی ۲ روزه، حتماً از فایل‌های خود بکاپ خارجی (GitHub یا Google Drive) نگه دارید.", "en": {"name": "Prepare.sh (Hetzner)", "description": "Ubuntu virtual server with a root terminal and SSH tunnel from Hetzner's German data center, with a clean IP and very fast internet (exact RAM/CPU specs are not listed).", "limits": "- Without identity verification and card registration at https://prepare.sh/verify-account, outbound internet and curl are blocked.\n- Every 2 days all data and servers are completely wiped.\n- It shuts down by default after 1 hour.\n- Unstable for VPN panels (did not work in the initial test).", "solutions": "- To enable outbound internet, complete verification at prepare.sh/verify-account with a valid card (no charge).\n- Key tip: after account approval, delete the old server once and create a new one so outbound internet, curl, and SSH work.\n- Because of the 2-day wipe, always keep external backups of your files (GitHub or Google Drive)."}}, {"id": 31, "name": "KataBump (OVH فرانسه)", "url": "https://katabump.com/", "group": 2, "status": "conditional", "description": "هاست رایگان و ۲۴/۷ (بدون محدودیت زمانی و بدون نیاز به کد دعوت) روی دیتاسنتر OVH فرانسه، مناسب اجرای ربات/Node.js، پنل‌های V2Ray پنج‌پروتکله و میزبانی ایمیل‌باکس شخصی.", "limits": "- پورت 443 نمی‌دهد (فقط پورت رندوم)؛ بنابراین برای پروکسی MTProto تلگرام کار نمی‌کند.\n- دیتابیس داخلی اختصاصی ندارد.\n- ظرفیت ساخت سرور رایگان روزانه سریع پر می‌شود.\n- هنگام ثبت‌نام در مرورگر Google Chrome ممکن است خطا یا مشکل کپچا رخ دهد.", "solutions": "- برای رفع خطای ثبت‌نام، به‌جای Chrome از مرورگر Brave استفاده کنید و لوکیشن VPN خود را تغییر دهید.\n- اگر ظرفیت رایگان پر بود، روز بعد سر بزنید؛ موجودی هر ۲۴ ساعت شارژ می‌شود.\n- اگر کانفیگ V2Ray وصل نشد، چند بار گوشی را ۵ ثانیه روی حالت هواپیما بگذارید تا IP اپراتور تغییر کند.", "en": {"name": "KataBump (OVH France)", "description": "Free permanent 24/7 hosting (no time limit and no invite code) on OVH's French data center, suitable for bots and Node.js, five-protocol V2Ray panels, and personal email hosting.", "limits": "- Does not provide port 443 (random ports only), so it does not work for Telegram MTProto proxies.\n- No dedicated internal database.\n- Daily free server capacity fills up quickly.\n- Registration in Google Chrome may hit a captcha error or problem.", "solutions": "- For registration errors, use the Brave browser instead of Chrome and change your VPN location.\n- If free capacity is full, come back the next day; stock is replenished every 24 hours.\n- If the V2Ray config does not connect, toggle airplane mode on your phone for 5 seconds a few times so the carrier IP changes."}}, {"id": 32, "name": "Freestyle.sh", "url": "https://dash.freestyle.sh/", "group": 2, "status": "conditional", "description": "سرور مجازی لینوکسی معرفی‌شده با ۸ گیگابایت RAM، ۴ هسته CPU و ۳۵ گیگابایت هارد.", "limits": "- هنگام ثبت‌نام برای برخی کاربران درخواست کارت بانکی می‌کند.\n- برخی کاربران در آپلود کد و بسته شدن خودکار پروژه‌ها به مشکل خورده‌اند.\n- پینگ (ICMP) بسته است و مناسب ساخت فیلترشکن نیست.\n- از سرویس‌های قدیمی‌تر این فهرست است و احتمال تغییر سیاست پلن رایگان آن وجود دارد.", "solutions": "- هنگام ثبت‌نام پلن Free را انتخاب کرده و روی Skip بزنید؛ در صورت درخواست کارت، با یک اکانت GitHub قدیمی‌تر (با قدمت ۱ ماه تا ۱ سال) مجدداً امتحان کنید.", "en": {"name": "Freestyle.sh", "description": "Linux virtual private server listed with 8 GB RAM, 4 CPU cores, and 35 GB storage.", "limits": "- Sign-up asks some users for a bank card.\n- Some users have had trouble uploading code and projects closing automatically.\n- Ping (ICMP) is blocked and it is not suitable for VPN or proxy use.\n- It is one of the older services in this list, and its free plan policy may change.", "solutions": "- Choose the Free plan at sign-up and press Skip; if it asks for a card, try again with an older GitHub account (1 month to 1 year old)."}}, {"id": 33, "name": "BotKeep (طرح هالووین ۳ ماهه)", "url": "https://botkeep.cloud/halloween-free", "group": 3, "status": "inactive", "description": "کمپین مناسبتی هالووین که ۳ ماه اشتراک رایگان + ۳ عدد سرور VPS رایگان برای ربات تلگرام و پنل VPN (Node.js) ارائه می‌داد.", "limits": "- خط‌خورده و تمام‌شده: این کمپین به‌طور کامل به پایان رسیده و لینک رایگان آن غیرفعال شده است.", "solutions": "- راه‌حلی برای فعال‌سازی همین آفر وجود ندارد؛ صفحه اصلی https://botkeep.cloud/ را برای کمپین‌های احتمالی آینده چک کنید یا از جایگزین‌های فعال مثل Nodaroo، Altare، Wasmer یا InjectCloud استفاده نمایید.", "en": {"name": "BotKeep (3-Month Halloween Plan)", "description": "A seasonal Halloween campaign that offered 3 months of free service plus 3 free VPS servers for Telegram bots and VPN panels (Node.js).", "limits": "- Crossed out and finished: this campaign has ended completely and its free link is disabled.", "solutions": "- There is no way to activate this offer anymore; check the main page https://botkeep.cloud/ for possible future campaigns, or use active alternatives such as Nodaroo, Altare, Wasmer, or InjectCloud."}}, {"id": 34, "name": "BotKeep (طرح Founder Free)", "url": "https://botkeep.cloud/#founder-free", "group": 3, "status": "inactive", "description": "هاست رایگان چندزبانه با پشتیبانی از Python، Java، PHP، Node.js و C++ (تست‌شده برای اجرای ربات تلگرام و پنل VPN مبتنی بر Node.js).", "limits": "- مهلت رسمی ثبت‌نام رایگان تا ۱۵ اکتبر ۲۰۲۶ ساعت ۵ عصر بوده و به پایان رسیده است.\n- ظرفیت پنل رایگان آن همان روزهای اول به اتمام رسید.", "solutions": "- می‌توانید در ساعات مختلف سایت را بررسی کنید که آیا پلن رایگان مجدداً باز شده یا خیر؛ در غیر این صورت از هاست‌های فعال بخش ۱ استفاده کنید.", "en": {"name": "BotKeep (Founder Free Plan)", "description": "Multilingual free hosting supporting Python, Java, PHP, Node.js, and C++ (tested for running Telegram bots and Node.js-based VPN panels).", "limits": "- The official free sign-up deadline was October 15, 2026 at 5 PM and has passed.\n- Free panel capacity ran out in the first days.", "solutions": "- You can check the site at different hours to see if the free plan has reopened; otherwise use the active hosts in section 1."}}, {"id": 35, "name": "AWS Free Tier (Amazon)", "url": "https://aws.amazon.com/free", "group": 3, "status": "inactive", "description": "سرویس رسمی ابری آمازون (EC2) برای ساخت VPS لینوکسی و ویندوزی با SSH کامل و سهمیه ۶ ماهه رایگان (در حالت رسمی فعال است، اما روش ساخت بدون کارت آن از کار افتاده).", "limits": "- روش رایگان بدون کارت کنسل شده است: آمازون اکانت‌های جدید ساخته‌شده با این روش را حتی با Gmail واقعی بن (مسدود) می‌کند.\n- حساسیت بسیار شدید به IP (هرگونه ورود با IP ایران یا IP آلوده باعث بسته شدن فوری اکانت می‌شود).\n- در روش رسمی نیاز به هویت و کارت بانکی معتبر بین‌المللی (خارج از تحریم) است.", "solutions": "- تنها در صورت داشتن کارت و هویت معتبر غیرتحریمی اقدام کنید؛ هرگز با IP ایران وارد نشوید و از ایمیل واقعی (Gmail / ProtonMail) و IP ثابت/تمیز (مثل مرورگرهای ابری با IP Residential) استفاده کنید. (برای SSH در اندروید، اپلیکیشن JuiceSSH کاربرد دارد.)\n- در نبود کارت معتبر، از جایگزین‌های بدون کارت مثل Runta یا Prized استفاده نمایید.", "en": {"name": "AWS Free Tier (Amazon)", "description": "Amazon's official cloud service (EC2) for Linux and Windows VPS with full SSH and a 6-month free quota (active in the official form, but the no-card method no longer works).", "limits": "- The card-free method has been cancelled: Amazon bans accounts created this way even with a real Gmail address.\n- Extremely sensitive to IP (any login from an Iranian IP or a flagged IP causes immediate account closure).\n- The official method requires identity verification and a valid international bank card (outside sanctions).", "solutions": "- Only proceed if you have a valid, non-sanctioned card and identity; never log in from an Iranian IP, and use a real email (Gmail or ProtonMail) with a stable, clean IP (such as cloud browsers with Residential IPs). (For SSH on Android, the JuiceSSH app works.)\n- Without a valid card, use no-card alternatives such as Runta or Prized."}}, {"id": 36, "name": "SurrealDB Cloud (Studio)", "url": "https://studio.surrealdb.com/", "group": 4, "status": "active", "description": "دیتابیس ابری آنلاین میزبانی‌شده روی زیرساخت Cloudflare. دارای ۱۰ گیگابایت فضای ذخیره‌سازی رایگان و ۳ میلیون درخواست ماهانه (شارژ شونده).", "limits": "- فقط دیتابیس ابری است و برای اجرای مستقیم کد یا VPS استفاده نمی‌شود.", "solutions": "- بهترین مکمل برای نگهداری اطلاعات کاربران ربات تلگرام و بکاپ داده‌های ایجنت‌ها تا در صورت خاموشی یا پاک شدن VPS رایگان، اطلاعات شما از بین نرود.", "en": {"name": "SurrealDB Cloud (Studio)", "description": "Online cloud database hosted on Cloudflare infrastructure. Includes 10 GB free storage and 3 million monthly requests (renewable).", "limits": "- It is only a cloud database and cannot run code directly or act as a VPS.", "solutions": "- Best as a companion for storing Telegram bot user data and backing up agent data so your information survives a free VPS shutting down or being wiped."}}, {"id": 37, "name": "Upstash (Redis)", "url": "https://upstash.com/", "group": 4, "status": "active", "description": "دیتابیس ابری Redis به‌صورت Serverless با پلن رایگان، مناسب اتصال به ربات‌های تلگرام و پروژه‌های سبک.", "limits": "- در پلن رایگان دارای سقف تعداد درخواست و حجم حافظه است.", "solutions": "- ترکیب آن با Cloudflare Workers یا Wispbyte برای ذخیره سریع وضعیت کاربران و تنظیمات ربات تلگرام بسیار کارآمد است.", "en": {"name": "Upstash (Redis)", "description": "Serverless cloud Redis database with a free plan, suitable for connecting to Telegram bots and lightweight projects.", "limits": "- The free plan has limits on requests and memory size.", "solutions": "- Combining it with Cloudflare Workers or Wispbyte is very efficient for quickly storing Telegram bot user state and settings."}}, {"id": 38, "name": "pCloud (آفر 500GB)", "url": "https://www.pcloud.com/promo.html", "group": 4, "status": "conditional", "description": "سرویس فضای ابری ذخیره‌سازی فایل و عکس؛ ارائه ۵۰۰ گیگابایت فضای ابری از طریق صفحه پرومو با کد 3MONTHS500GB.", "limits": "- اختلاف مهم در مدت زمان: هرچند برخی جاها این آفر به‌عنوان «دائمی/لایف‌تایم» معرفی شده، نام خود کد (3MONTHS500GB) نشان می‌دهد این پرومو معمولاً ۳ ماهه است و احتمال منقضی شدن کد نیز وجود دارد.", "solutions": "- ابتدا در https://www.pcloud.com/ ثبت‌نام کرده و کد را در promo.html وارد کنید؛ پیش از آپلود فایل‌های حیاتی، تاریخ انقضای واقعی پلن را داخل پنل حساب بررسی کنید.", "en": {"name": "pCloud (500 GB Offer)", "description": "Cloud file and photo storage service; offers 500 GB of cloud storage through the promo page with code 3MONTHS500GB.", "limits": "- Important duration difference: although some places describe this offer as lifetime, the code name (3MONTHS500GB) shows the promotion is usually for 3 months, and the code may expire.", "solutions": "- First sign up at https://www.pcloud.com/ and enter the code on promo.html; before uploading critical files, check the actual plan expiry date in your account panel."}}, {"id": 39, "name": "Upload.am (آفر 100GB + OpenVPN)", "url": "https://upload.am/", "group": 4, "status": "inactive", "description": "سرویس فضای ابری که با کد ووچر WINNINGPC (در بخش Billing) تا ۱۰۰ گیگابایت فضای ابری رایگان + API Key برای ربات + کانفیگ OpenVPN ارائه می‌داد.", "limits": "- خط‌خورده و تمام‌شده: این آفر تبلیغاتی منقضی شده و دیگر فعال نیست.", "solutions": "- راه‌حلی برای فعال‌سازی ووچر قبلی وجود ندارد؛ از سرویس‌های فضای ابری یا دیتابیس جایگزین استفاده کنید.", "en": {"name": "Upload.am (100 GB + OpenVPN Offer)", "description": "Cloud storage service that offered up to 100 GB free storage plus an API Key for bots and an OpenVPN config using voucher code WINNINGPC (in the Billing section).", "limits": "- Crossed out and finished: this promotional offer has expired and is no longer active.", "solutions": "- There is no way to activate the old voucher; use alternative cloud storage or database services."}}, {"id": 40, "name": "Browser-Use Cloud", "url": "https://cloud.browser-use.com/", "group": 5, "status": "active", "description": "مرورگر ابری با IP تمیز Residential و قابلیت انتخاب کشور دلخواه. دارای ۱ دلار اعتبار اولیه رایگان و سازگار با گوشی اندروید.", "limits": "- اعتبار اولیه به ۱ دلار محدود است (مناسب کارهای کوتاه و ثبت‌نام‌ها).", "solutions": "- برخلاف Browsa.io، مشکل تاچ و کیبورد در اندروید ندارد؛ پس از پایان کار حتماً سشن را ببندید تا اعتبار ذخیره بماند.", "en": {"name": "Browser-Use Cloud", "description": "Cloud browser with a clean Residential IP and the ability to choose your country. Includes $1 free starting credit and works on Android phones.", "limits": "- Starting credit is limited to $1 (good for short tasks and sign-ups).", "solutions": "- Unlike Browsa.io, it has no touch or keyboard issues on Android; always close the session when done to save credit."}}, {"id": 41, "name": "Browsa.io", "url": "https://app.browsa.io/", "group": 5, "status": "active", "description": "مرورگر ابری با ۱۰۰ کردیت رایگان، امکان تغییر سیستم‌عامل و ابعاد صفحه، پروفایل TLS و محافظت ضدنشتی WebRTC.", "limits": "- قابلیت تاچ صفحه آن روی گوشی اندروید کار نمی‌کند.", "solutions": "- برای استفاده بدون مشکل، از طریق مرورگر ویندوز / دسکتاپ وارد شوید.", "en": {"name": "Browsa.io", "description": "Cloud browser with 100 free credits, options to change the OS and screen size, TLS profiles, and WebRTC leak protection.", "limits": "- Touch input does not work on Android phones.", "solutions": "- For trouble-free use, open it in a Windows or desktop browser."}}, {"id": 42, "name": "Browser.lol", "url": "https://browser.lol/en/create", "group": 5, "status": "active", "description": "مرورگر ابری Chrome و Firefox با IP تمیز آمریکا، قابل اجرا روی اندروید همراه با امکان آپلود فایل از گوشی.", "limits": "- در پلن رایگان فقط ۱ سشن فعال ارائه می‌دهد.", "solutions": "- مناسب تست سریع سایت‌های حساس به IP و باز کردن لینک‌های مشکوک در محیط ایزوله و امن.", "en": {"name": "Browser.lol", "description": "Cloud Chrome and Firefox browser with a clean US IP, usable on Android and with file uploads from your phone.", "limits": "- The free plan provides only 1 active session.", "solutions": "- Good for quickly testing IP-sensitive sites and opening suspicious links in an isolated, safe environment."}}, {"id": 43, "name": "Notte.cc", "url": "https://console.notte.cc/", "group": 5, "status": "active", "description": "مرورگر ابری با ۱۰ دلار اعتبار اولیه رایگان و امکان انتخاب IP Residential از کشورهای مختلف.", "limits": "- محدود به سقف ۱۰ دلار اعتبار اولیه است.", "solutions": "- بلافاصله بعد از اتمام کار، سشن مرورگر را ببندید تا کردیت هدر نرود.", "en": {"name": "Notte.cc", "description": "Cloud browser with $10 in free starting credit and Residential IP selection from different countries.", "limits": "- Limited to the $10 starting credit.", "solutions": "- Close the browser session as soon as you finish so credits are not wasted."}}, {"id": 44, "name": "OnKernel", "url": "https://dashboard.onkernel.com/", "group": 5, "status": "active", "description": "مرورگر ابری با ۵ دلار اعتبار رایگان ماهانه (شارژ شونده)، IP آمریکا، قابلیت حل خودکار کپچا (Auto-CAPTCHA Solver) و API Key برای اتصال به ایجنت‌های هوش مصنوعی.", "limits": "- محدود به ۵ دلار اعتبار در ماه.", "solutions": "- می‌توانید از طریق API Key آن را مستقیماً به ایجنت‌های هوش مصنوعی خود متصل کرده و فقط هنگام نیاز اجرا کنید.", "en": {"name": "OnKernel", "description": "Cloud browser with $5 in free monthly credit (renewable), a US IP, an automatic CAPTCHA solver, and an API Key for connecting AI agents.", "limits": "- Limited to $5 of credit per month.", "solutions": "- You can connect it directly to your AI agents with the API Key and run it only when needed."}}, {"id": 45, "name": "Yunamo (loc.cc)", "url": "https://yunamo.com/", "group": 6, "status": "active", "description": "ارائه ساب‌دامنه ۱ ساله رایگان (با کد تخفیف FORFREEDOM)، مناسب اتصال به Cloudflare و سرورها.", "limits": "- همه پسوندهای سایت بدون خطا روی Cloudflare ثبت نمی‌شوند و اعتبار رایگان ۱ ساله است.", "solutions": "- حتماً پسوند loc.cc را انتخاب کنید؛ این پسوند بدون خطا پشت Cloudflare ثبت می‌شود.", "en": {"name": "Yunamo (loc.cc)", "description": "Free 1-year subdomain (with discount code FORFREEDOM), suitable for Cloudflare and server connections.", "limits": "- Not all of the site's extensions register on Cloudflare without errors, and the free period is 1 year.", "solutions": "- Be sure to choose the loc.cc extension; it registers behind Cloudflare without errors."}}, {"id": 46, "name": "IPv64", "url": "https://ipv64.net/", "group": 6, "status": "active", "description": "ارائه ۳ ساب‌دامنه رایگان نامحدود روی پسوندهای ipv64.net، ipv64.de و home64.de.", "limits": "- همه دامنه‌ها و پسوندهای آن توسط Cloudflare پذیرفته نمی‌شوند.", "solutions": "- در صورت دریافت خطا هنگام ثبت در Cloudflare، پسوند/دامنه دیگری را از میان گزینه‌های سایت امتحان کنید.", "en": {"name": "IPv64", "description": "Offers 3 free unlimited subdomains on the ipv64.net, ipv64.de, and home64.de extensions.", "limits": "- Not all domains and extensions are accepted by Cloudflare.", "solutions": "- If you get an error adding it to Cloudflare, try another extension or domain from the site's options."}}, {"id": 47, "name": "Stackryze", "url": "https://domain.stackryze.com/", "group": 6, "status": "active", "description": "ارائه ساب‌دامنه ۱ ساله رایگان با پشتیبانی از NameServer کلودفلر روی پسوندهای indevs.in، sryze.cc، ryzedns.org، nx.kg و ryzn.pro.", "limits": "- مدت اعتبار رایگان ۱ ساله است و به اکانت GitHub نیاز دارد.", "solutions": "- برای ثبت‌نام از یک اکانت GitHub فرعی استفاده کنید و رکوردهای NameServer را روی Cloudflare تنظیم نمایید.", "en": {"name": "Stackryze", "description": "Free 1-year subdomain with Cloudflare NameServer support, on the indevs.in, sryze.cc, ryzedns.org, nx.kg, and ryzn.pro extensions.", "limits": "- Free period is 1 year, and a GitHub account is required.", "solutions": "- Use a secondary GitHub account to sign up and set the NameServer records in Cloudflare."}}, {"id": 48, "name": "DNSHE", "url": "https://my.dnshe.com/", "group": 6, "status": "active", "description": "ارائه ۳ ساب‌دامنه ۱ ساله رایگان، مناسب اتصال به Cloudflare، پنل‌ها و راه‌اندازی ایمیل‌باکس شخصی (در کنار هاست‌هایی مثل KataBump).", "limits": "- محدود به ۳ ساب‌دامنه ۱ ساله در هر اکانت.", "solutions": "- پیش از پایان سال اول، در صورت نیاز تمدید یا به ساب‌دامنه جدید مهاجرت کنید.", "en": {"name": "DNSHE", "description": "Offers three free 1-year subdomains, suitable for Cloudflare, panels, and setting up a personal mailbox (alongside hosts such as KataBump).", "limits": "- Limited to 3 one-year subdomains per account.", "solutions": "- Before the first year ends, renew if possible or migrate to a new subdomain."}}, {"id": 49, "name": "Indo.domains", "url": "https://indo.domains/", "group": 6, "status": "inactive", "description": "ارائه ۳ ساب‌دامنه ۱ ساله رایگان با پسوندهای my.id، web.id و biz.id.", "limits": "- خط‌خورده و تمام‌شده: این پیشنهاد منقضی شده و دیگر رایگان فعال نیست.", "solutions": "- به‌جای آن از سرویس‌های فعال مثل Yunamo (loc.cc)، IPv64، Stackryze یا DNSHE استفاده کنید.", "en": {"name": "Indo.domains", "description": "Offers three free 1-year subdomains on the my.id, web.id, and biz.id extensions.", "limits": "- Crossed out and finished: this offer has expired and is no longer free.", "solutions": "- Use active services instead, such as Yunamo (loc.cc), IPv64, Stackryze, or DNSHE."}}, {"id": 50, "name": "Fugui (اشتراک آماده V2Ray)", "url": "https://login520.fugui.lol/", "group": 7, "status": "active", "description": "سرویس ارائه اشتراک آماده V2Ray با IP هنگ‌کنگ و ۵۰۰ گیگابایت حجم رایگان (پلن اول در بخش /#/plan با کد تخفیف laicai و کپی لینک سابسکریپشن از /#/dashboard). (سرور VPS نیست.)", "limits": "- صرفاً اشتراک آماده V2Ray است و امکان اجرای کد یا دسترسی سرور ندارد.\n- کد تخفیف‌های این‌گونه سرویس‌ها ممکن است هر لحظه منقضی شوند یا روی برخی اپراتورها کار نکنند.", "solutions": "- لینک سابسکریپشن را در کلاینت‌هایی مثل v2rayNG وارد کنید و در صورت عدم اتصال، کد تخفیف و وضعیت آنلاین بودن نودها را در داشبورد بررسی نمایید.", "en": {"name": "Fugui (Ready-Made V2Ray Subscription)", "description": "Service offering a ready-made V2Ray subscription with a Hong Kong IP and 500 GB free data (first plan under /#/plan with discount code laicai, and the subscription link copied from /#/dashboard). (Not a VPS.)", "limits": "- It is only a ready-made V2Ray subscription and does not allow running code or server access.\n- Discount codes for these services can expire at any time or fail on some operators.", "solutions": "- Import the subscription link into clients like v2rayNG, and if it does not connect, check the discount code and node status in the dashboard."}}, {"id": 51, "name": "TrueProxies (پروکسی آزمایشی)", "url": "https://dashboard.trueproxies.com/", "group": 7, "status": "active", "description": "ارائه پروکسی تمیز Socks5 و HTTPS (از جمله IP ژاپن) در قالب تست رایگان ۱ ساعته (بخش Free Trial)، مناسب ثبت‌نام در سایت‌های حساس به IP. (سرور VPS نیست.)", "limits": "- مدت تست رایگان فقط ۱ ساعت است و برای فعال‌سازی ممکن است نیاز به تایید از طریق ربات سایت داشته باشد.", "solutions": "- از آن صرفاً برای ثبت‌نام‌های کوتاه و بررسی‌های نیازمند IP تمیز استفاده کنید و مراحل را پیش از فعال کردن تایمر ۱ ساعته آماده نمایید.", "en": {"name": "TrueProxies (Free Trial Proxy)", "description": "Offers clean Socks5 and HTTPS proxies (including Japan IPs) as a free 1-hour trial (Free Trial section), suitable for signing up on IP-sensitive sites. (Not a VPS.)", "limits": "- Free trial lasts only 1 hour, and activation may require confirmation through the site's bot.", "solutions": "- Use it only for short sign-ups and checks that need a clean IP, and prepare all steps before starting the 1-hour timer."}}];
+const GROUPS=[
+  {id:1,fa:'سرور و هاست',en:'Servers & Hosting'},
+  {id:2,fa:'مشروط و محدود',en:'Conditional & Limited'},
+  {id:3,fa:'منقضی یا غیرفعال',en:'Expired or Inactive'},
+  {id:4,fa:'دیتابیس و فضای ابری',en:'Databases & Cloud Storage'},
+  {id:5,fa:'مرورگر ابری',en:'Cloud Browsers'},
+  {id:6,fa:'ساب‌دامنه',en:'Subdomains'},
+  {id:7,fa:'پروکسی و اشتراک',en:'Proxies & Subscriptions'}
+];
+const STATUSES=['active','conditional','inactive'];
+const I18N={
+  fa:{
+    dir:'rtl',
+    pageTitle:'سروربوک | دایرکتوری سرویس‌های ابری Matrix Team',
+    pageDescription:'دایرکتوری دوزبانه‌ی سرویس‌های سرور، هاست، دیتابیس، مرورگر ابری، ساب‌دامنه و پروکسی؛ با وضعیت، محدودیت‌ها و راهکارهای عملی.',
+    brandLabel:'سروربوک — بازگشت به بالا',
+    brandName:'سروربوک',
+    navDirectory:'مشاهده فهرست',
+    langLabel:'انتخاب زبان',
+    skip:'رفتن به فهرست سرویس‌ها',
+    heroEyebrow:'فهرست منتخب سرویس‌های ابری',
+    heroLead:'سرویس ابری مناسب پروژه‌ات را',
+    heroAccent:'آگاهانه‌تر انتخاب کن.',
+    heroDesc:'همه‌ی سرویس‌های فهرست، از VPS و هاست تا دیتابیس، مرورگر ابری، ساب‌دامنه و پروکسی، یک‌جا در دسترس‌اند؛ وضعیت، محدودیت‌ها و راهکارهای عملی هر مدخل را مقایسه کن و انتخاب را ساده‌تر کن.',
+    heroBrowse:'مرور سرویس‌ها',
+    heroSafety:'نکات امنیتی',
+    statTotal:'سرویس در فهرست',
+    statActive:'فعال طبق منبع',
+    statConditional:'مشروط طبق منبع',
+    statGroups:'گروه اصلی',
+    warnTitle:'پیش از انتخاب بخوانید',
+    warnText:'اطلاعات و وضعیت‌ها از فایل ارسالی نقل شده‌اند و مستقلاً تأیید نشده‌اند. رایگان بودن، ظرفیت، قیمت، مدت و شرایط سرویس‌ها ممکن است تغییر کرده باشد و برچسب «فعال» تضمین سلامت یا در دسترس بودن نیست. پیش از ثبت‌نام یا پرداخت، شرایط رسمی سرویس را بررسی کنید.',
+    stepsLabel:'روش استفاده از فهرست',
+    step1Title:'بگرد و پیدا کن',
+    step1Text:'با نام سرویس، کاربرد یا بخشی از توضیحات جست‌وجو کن و با گروه و وضعیت، فهرست را دقیق‌تر کن.',
+    step2Title:'مقایسه کن',
+    step2Text:'بخش محدودیت‌ها و راهکارها را باز کن تا هزینه‌ها، سقف‌ها و نکات هر سرویس را کنار هم ببینی.',
+    step3Title:'با چشم باز انتخاب کن',
+    step3Text:'پیش از ثبت‌نام یا پرداخت، شرایط رسمی، مجوز استفاده و امنیت سرویس را در منبع اصلی بررسی کن.',
+    dirLabel:'کاوش در فهرست',
+    dirTitle:'فهرست سرویس‌های ابری',
+    dirSubtitle:'از سرور و هاست تا دیتابیس، مرورگر ابری، ساب‌دامنه و پروکسی؛ همه‌ی مدخل‌ها الزاماً سرور نیستند.',
+    searchPlaceholder:'جست‌وجو در نام، امکانات یا محدودیت‌ها…',
+    searchLabel:'جست‌وجو در فهرست سرویس‌ها',
+    filterGroups:'فیلتر بر اساس گروه',
+    filterStatus:'فیلتر بر اساس وضعیت',
+    filterStatusLabel:'وضعیت:',
+    allGroups:'همه گروه‌ها',
+    allStatuses:'همه وضعیت‌ها',
+    resetFilters:'حذف فیلترها',
+    detailsSummary:'محدودیت‌ها و راهکارها',
+    limitsTitle:'محدودیت‌ها',
+    solutionsTitle:'راهکارهای ذکرشده',
+    visitService:'مشاهده سرویس',
+    emptyTitle:'نتیجه‌ای پیدا نشد',
+    emptyText:'عبارت جست‌وجو یا فیلترها را تغییر بده و دوباره امتحان کن.',
+    safetyLabel:'استفاده مسئولانه',
+    safetyTitle:'امنیت و مسئولیت استفاده',
+    safetyLead:'سرویس رایگان به معنی بی‌خطر یا بی‌هزینه نیست. پیش از ورود اطلاعات حساس یا اجرای دستورها، شرایط و مجوز سرویس را بررسی کن.',
+    safety1Title:'اطلاعات را خودت بررسی کن',
+    safety1Text:'وضعیت‌ها، قیمت‌ها و ظرفیت‌ها از فایل ارسالی نقل شده‌اند و ممکن است تغییر کرده باشند. برچسب «فعال» تضمین در دسترس بودن یا سلامت سرویس نیست.',
+    safety2Title:'اسکریپت ناشناس اجرا نکن',
+    safety2Text:'منبع فایل درباره‌ی اسکریپت جعلی منتسب به Daytona با مسیر dxdgame/DAYTONA-VPS1/main/install.sh هشدار داده است؛ این اسکریپت مخفیانه sshx را اجرا می‌کند و دسترسی Root را در اختیار دیگران می‌گذارد. هرگز آن را اجرا نکن و فقط از منابع رسمی استفاده کن.',
+    safety3Title:'مرزهای مالی و قانونی را بشناس',
+    safety3Text:'فقط از روش‌های مجاز و مستند استفاده کن. پیش از ثبت کارت یا پرداخت، هزینه‌ها، شرایط استفاده و قوانین سرویس‌دهنده را بخوان و برای حساب‌های آزمایشی از اطلاعات حساس استفاده نکن.',
+    safetyNote:'این فهرست جای بررسی مستندات رسمی هر سرویس را نمی‌گیرد.',
+    footerDesc:'راهنمای دوزبانه‌ی Matrix Team برای مقایسه‌ی سرویس‌های ابری؛ برگرفته از منبع ارسالی و بدون تضمین صحت یا پایداری.',
+    footerDirectory:'فهرست سرویس‌ها',
+    footerSafety:'امنیت و مسئولیت',
+    footerTop:'بازگشت به بالا ↑',
+    footerNavLabel:'پیوندهای پانویس'
+  },
+  en:{
+    dir:'ltr',
+    pageTitle:'ServerBook | Matrix Team Cloud Services Directory',
+    pageDescription:'A bilingual directory of servers, hosting, databases, cloud browsers, subdomains, and proxies, with source status, limits, and practical workarounds.',
+    brandLabel:'ServerBook — back to top',
+    brandName:'ServerBook',
+    navDirectory:'Browse directory',
+    langLabel:'Choose language',
+    skip:'Skip to services',
+    heroEyebrow:'CURATED CLOUD DIRECTORY',
+    heroLead:'Find the right cloud service for your project',
+    heroAccent:'with confidence.',
+    heroDesc:'Every service in one place, from VPS and hosting to databases, cloud browsers, subdomains, and proxies. Compare each entry\'s status, limits, and practical workarounds to make a clearer choice.',
+    heroBrowse:'Explore services',
+    heroSafety:'Safety notes',
+    statTotal:'services listed',
+    statActive:'active per source',
+    statConditional:'conditional per source',
+    statGroups:'categories',
+    warnTitle:'Read before you choose',
+    warnText:'Details and statuses come from the supplied source and have not been independently verified. Free offers, capacity, pricing, duration, and terms may have changed, and an \'Active\' label is not a guarantee of safety or availability. Check the official terms before you sign up or pay.',
+    stepsLabel:'How to use this directory',
+    step1Title:'Search and filter',
+    step1Text:'Search by service name, use case, or a phrase from the description, then narrow the list by category and status.',
+    step2Title:'Compare the details',
+    step2Text:'Open the limits and workarounds section to compare costs, caps, and notes for each service side by side.',
+    step3Title:'Verify before you commit',
+    step3Text:'Before signing up or paying, check the official terms, permitted use, and security of the service at its source.',
+    dirLabel:'EXPLORE THE DIRECTORY',
+    dirTitle:'Cloud services directory',
+    dirSubtitle:'From servers and hosting to databases, cloud browsers, subdomains, and proxies. Not every entry is a server.',
+    searchPlaceholder:'Search names, features, or limits…',
+    searchLabel:'Search the service directory',
+    filterGroups:'Filter by category',
+    filterStatus:'Filter by status',
+    filterStatusLabel:'Status:',
+    allGroups:'All categories',
+    allStatuses:'All statuses',
+    resetFilters:'Clear filters',
+    detailsSummary:'Limits & workarounds',
+    limitsTitle:'Limits',
+    solutionsTitle:'Suggested workarounds',
+    visitService:'Visit service',
+    emptyTitle:'No services found',
+    emptyText:'Adjust your search or filters and try again.',
+    safetyLabel:'USE RESPONSIBLY',
+    safetyTitle:'Safety and responsible use',
+    safetyLead:'Free does not mean safe or cost-free. Before you share sensitive data or run commands, check the service\'s terms and permissions.',
+    safety1Title:'Verify the details yourself',
+    safety1Text:'Statuses, prices, and capacity come from the supplied source and may have changed. An \'Active\' label does not guarantee availability or safety.',
+    safety2Title:'Never run unknown scripts',
+    safety2Text:'The source warns about a fake Daytona script at dxdgame/DAYTONA-VPS1/main/install.sh. It secretly runs sshx and hands Root access to an attacker. Never run it; use official sources only.',
+    safety3Title:'Know the financial and legal limits',
+    safety3Text:'Use only documented, permitted methods. Before entering card details or paying, read the fees, terms of use, and provider rules, and keep sensitive data out of trial accounts.',
+    safetyNote:'This directory does not replace each service\'s official documentation.',
+    footerDesc:'Matrix Team\'s bilingual guide for comparing cloud services, based on the supplied source with no guarantee of accuracy or uptime.',
+    footerDirectory:'Directory',
+    footerSafety:'Safety',
+    footerTop:'Back to top ↑',
+    footerNavLabel:'Footer links'
+  }
+};
+const STATUS_LABELS={
+  fa:{active:'فعال طبق منبع',conditional:'مشروط طبق منبع',inactive:'غیرفعال طبق منبع'},
+  en:{active:'Active in source',conditional:'Conditional in source',inactive:'Inactive in source'}
+};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u064A\u0649]/g,'ی').replace(/\u0643/g,'ک').replace(/\u0629/g,'ه').replace(/[\u0623\u0625\u0622]/g,'ا').replace(/[\u200c\u200d\u200e\u200f\u0640\u064B-\u065F\u0670]/g,'').replace(/\s+/g,' ').trim();
+const locale=()=>lang==='fa'?'fa-IR':'en-US';
+const fmt=n=>Number(n).toLocaleString(locale());
+const localized=x=>{
+  if(lang==='fa')return x;
+  const en=x.en||{};
+  return {name:en.name||x.name,description:en.description||x.description,limits:en.limits||x.limits,solutions:en.solutions||x.solutions};
+};
+const groupLabel=id=>{const g=GROUPS.find(item=>item.id===Number(id));return g?g[lang]:''};
+const statusLabel=s=>(STATUS_LABELS[lang]&&STATUS_LABELS[lang][s])||s;
+const searchEl=$('#search'),gridEl=$('#grid'),groupsEl=$('#groups'),statusesEl=$('#statuses'),countEl=$('#count'),resetEl=$('#reset');
+let lang='fa',group='all',status='all',query='';
+const openIds=new Set();
+let searchIndex=[];
+
+function buildIndex(){
+  searchIndex=DATA.map(x=>{
+    const t=localized(x);
+    return norm([x.name,t.name,x.url,t.description,t.limits,t.solutions,groupLabel(x.group),statusLabel(x.status)].join(' '));
+  });
+}
+function matches(index){
+  if(!query)return true;
+  if(index.includes(query))return true;
+  const tight=query.replace(/ /g,'');
+  if(tight&&index.replace(/ /g,'').includes(tight))return true;
+  return query.split(' ').every(token=>index.includes(token));
+}
+function countText(shown,total){
+  return lang==='fa'
+    ?`<b>${fmt(shown)}</b> سرویس از <b>${fmt(total)}</b> سرویس نمایش داده می‌شود`
+    :`Showing <b>${fmt(shown)}</b> of <b>${fmt(total)}</b> services`;
+}
+function totalForGroup(id){return id==='all'?DATA.length:DATA.filter(x=>x.group===Number(id)).length}
+function totalForStatus(value){return value==='all'?DATA.length:DATA.filter(x=>x.status===value).length}
+
+function renderFilters(){
+  const t=I18N[lang];
+  const groupButtons=[{id:'all',label:t.allGroups},...GROUPS.map(g=>({id:g.id,label:g[lang]}))];
+  groupsEl.innerHTML=groupButtons.map(item=>`<button type="button" class="chip" data-group="${item.id}" aria-pressed="${String(group)===String(item.id)}"><span>${esc(item.label)}</span><span class="chip-count">${fmt(totalForGroup(item.id))}</span></button>`).join('');
+  const statusButtons=[{id:'all',label:t.allStatuses},...STATUSES.map(value=>({id:value,label:statusLabel(value)}))];
+  statusesEl.innerHTML=statusButtons.map(item=>`<button type="button" class="chip" data-status="${item.id}" aria-pressed="${status===item.id}"><span>${esc(item.label)}</span><span class="chip-count">${fmt(totalForStatus(item.id))}</span></button>`).join('');
+}
+function syncFilters(){
+  groupsEl.querySelectorAll('[data-group]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.group===String(group))));
+  statusesEl.querySelectorAll('[data-status]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.status===status)));
+}
+function safeUrl(raw){
+  try{
+    const u=new URL(raw);
+    if(!['http:','https:'].includes(u.protocol))return null;
+    return {href:u.href,domain:u.hostname.replace(/^www\./,'')};
+  }catch(e){return null}
+}
+function renderCard(x){
+  const t=I18N[lang],text=localized(x),url=safeUrl(x.url);
+  const monogram=text.name.replace(/[^\p{L}\p{N}]/gu,'').slice(0,2).toUpperCase()||'#'+x.id;
+  const visitAria=lang==='fa'?`باز کردن سایت ${text.name} در زبانه جدید`:`Open ${text.name} in a new tab`;
+  return `<article class="card" data-id="${x.id}">
+    <div class="card-top">
+      <span class="icon" aria-hidden="true">${esc(monogram)}</span>
+      <div class="title"><h3 dir="auto">${esc(text.name)}</h3>${url?`<span class="domain">${esc(url.domain)}</span>`:''}</div>
+    </div>
+    <div class="tags"><span class="tag">${esc(groupLabel(x.group))}</span><span class="tag status-${esc(x.status)}">${esc(statusLabel(x.status))}</span></div>
+    <p class="desc">${esc(text.description)}</p>
+    <details class="details" data-id="${x.id}"${openIds.has(x.id)?' open':''}>
+      <summary><span>${esc(t.detailsSummary)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="details-body"><h4>${esc(t.limitsTitle)}</h4><p>${esc(text.limits)}</p><h4>${esc(t.solutionsTitle)}</h4><p>${esc(text.solutions)}</p></div>
+    </details>
+    <div class="foot">${url?`<a class="visit" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(visitAria)}">${esc(t.visitService)} <span aria-hidden="true">↗</span></a>`:''}<span class="number">#${String(x.id).padStart(2,'0')}</span></div>
+  </article>`;
+}
+function render(){
+  const t=I18N[lang];
+  const result=DATA.filter((x,i)=>(group==='all'||x.group===Number(group))&&(status==='all'||x.status===status)&&matches(searchIndex[i]||''));
+  countEl.innerHTML=countText(result.length,DATA.length);
+  resetEl.hidden=!(group!=='all'||status!=='all'||query);
+  gridEl.innerHTML=result.length?result.map(renderCard).join(''):`<div class="empty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg><h3>${esc(t.emptyTitle)}</h3><p>${esc(t.emptyText)}</p><button class="reset" type="button" data-reset>${esc(t.resetFilters)}</button></div>`;
+}
+function updateStats(){
+  const values={total:DATA.length,active:DATA.filter(x=>x.status==='active').length,conditional:DATA.filter(x=>x.status==='conditional').length,groups:new Set(DATA.map(x=>x.group)).size};
+  document.querySelectorAll('[data-stat]').forEach(el=>{el.textContent=fmt(values[el.dataset.stat]||0)});
+}
+function applyLanguage(){
+  const t=I18N[lang];
+  document.documentElement.lang=lang;
+  document.documentElement.dir=t.dir;
+  document.title=t.pageTitle;
+  const metaDesc=document.querySelector('meta[name="description"]');
+  if(metaDesc)metaDesc.content=t.pageDescription;
+  const ogTitle=document.querySelector('meta[property="og:title"]');
+  if(ogTitle)ogTitle.content=t.pageTitle;
+  const ogDesc=document.querySelector('meta[property="og:description"]');
+  if(ogDesc)ogDesc.content=t.pageDescription;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(key in t)el.textContent=t[key]});
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{const key=el.dataset.i18nPlaceholder;if(key in t)el.placeholder=t[key]});
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{const key=el.dataset.i18nAria;if(key in t)el.setAttribute('aria-label',t[key])});
+  document.querySelectorAll('[data-lang]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.lang===lang)));
+}
+function setLanguage(next,persist=true){
+  lang=next==='en'?'en':'fa';
+  applyLanguage();
+  buildIndex();
+  renderFilters();
+  updateStats();
+  render();
+  if(persist){try{localStorage.setItem('serverbook-lang',lang)}catch(e){}}
+}
+function resetAll(){
+  group='all';status='all';query='';searchEl.value='';
+  syncFilters();render();searchEl.focus();
+}
+
+groupsEl.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-group]');if(!btn)return;
+  group=btn.dataset.group;syncFilters();render();
+});
+statusesEl.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-status]');if(!btn)return;
+  status=btn.dataset.status;syncFilters();render();
+});
+searchEl.addEventListener('input',e=>{query=norm(e.target.value);render()});
+resetEl.addEventListener('click',resetAll);
+gridEl.addEventListener('click',e=>{if(e.target.closest('[data-reset]'))resetAll()});
+gridEl.addEventListener('toggle',e=>{
+  const details=e.target.closest&&e.target.closest('details[data-id]');if(!details)return;
+  const id=Number(details.dataset.id);
+  if(details.open)openIds.add(id);else openIds.delete(id);
+},true);
+document.querySelectorAll('[data-lang]').forEach(btn=>btn.addEventListener('click',()=>{
+  if(btn.dataset.lang!==lang)setLanguage(btn.dataset.lang);
+}));
+document.addEventListener('keydown',e=>{
+  if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey)return;
+  const tag=(e.target.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea'||e.target.isContentEditable)return;
+  e.preventDefault();searchEl.focus();
+});
+let savedLang='fa';
+try{const saved=localStorage.getItem('serverbook-lang');if(saved==='fa'||saved==='en')savedLang=saved}catch(e){}
+setLanguage(savedLang,false);
+</script>
+</body>
+</html>

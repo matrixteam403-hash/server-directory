@@ -1,19 +1,101 @@
 from pathlib import Path
-import json,re
-root=Path(__file__).resolve().parent.parent
-text=(root/'source.md').read_text(encoding='utf-8');data=[]
-for group,section in enumerate(re.split(r'(?m)^## بخش \d+: ',text)[1:],1):
- parts=re.split(r'(?m)^### (\d+)\. ',section)
- for n,entry in zip(parts[1::2],parts[2::2]):
-  title,body=entry.split('\n',1);status='active' if '✅' in title else 'conditional' if '⚠️' in title else 'inactive';name=re.sub(r'[✅⚠️🔴❌~]','',title).strip()
-  url=re.search(r'\*\*لینک:\*\*\s*(https?://\S+)',body)
-  desc=re.search(r'\*\*توضیحات و منابع:\*\*\s*(.*?)(?=\n\s*\n\*\*محدودیت)',body,re.S)
-  limits=re.search(r'\*\*محدودیت ها:\*\*\s*(.*?)(?=\n\s*\n\*\*راه حل)',body,re.S)
-  solutions=re.search(r'\*\*راه حل ها:\*\*\s*(.*?)(?=\n\s*---|\Z)',body,re.S)
-  def clean(s):return re.sub(r'\*+|`|~~','',s or '').strip()
-  data.append({'id':int(n),'name':name,'url':url.group(1) if url else '', 'group':group,'status':status,'description':clean(desc.group(1) if desc else ''),'limits':clean(limits.group(1) if limits else ''),'solutions':clean(solutions.group(1) if solutions else '')})
-assert len(data)==51 and all(x['description'] and x['limits'] and x['solutions'] for x in data),f'Incomplete extraction: {len(data)}'
-(root/'data.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-template=(root/'template.html').read_text(encoding='utf-8')
-(root/'index.html').write_text(template.replace('__DATA__',json.dumps(data,ensure_ascii=False).replace('</','<\\/')),encoding='utf-8')
-print('Built',len(data),'entries')
+import json
+import re
+
+ROOT = Path(__file__).resolve().parent.parent
+EXPECTED_ENTRIES = 51
+PERSIAN_RE = re.compile(r"[\u0600-\u06FF]")
+
+
+def extract_persian_entries():
+    text = (ROOT / "source.md").read_text(encoding="utf-8")
+    data = []
+    sections = re.split(r"(?m)^## بخش \d+: ", text)[1:]
+    for group, section in enumerate(sections, 1):
+        parts = re.split(r"(?m)^### (\d+)\. ", section)
+        for number, entry in zip(parts[1::2], parts[2::2]):
+            title, body = entry.split("\n", 1)
+            status = (
+                "active"
+                if "✅" in title
+                else "conditional"
+                if "⚠️" in title
+                else "inactive"
+            )
+            name = re.sub(r"[✅⚠️🔴❌~]", "", title).strip()
+            url = re.search(r"\*\*لینک:\*\*\s*(https?://\S+)", body)
+            description = re.search(
+                r"\*\*توضیحات و منابع:\*\*\s*(.*?)(?=\n\s*\n\*\*محدودیت)",
+                body,
+                re.S,
+            )
+            limits = re.search(
+                r"\*\*محدودیت ها:\*\*\s*(.*?)(?=\n\s*\n\*\*راه حل)",
+                body,
+                re.S,
+            )
+            solutions = re.search(
+                r"\*\*راه حل ها:\*\*\s*(.*?)(?=\n\s*---|\Z)", body, re.S
+            )
+
+            def clean(value):
+                return re.sub(r"\*+|`|~~", "", value or "").strip()
+
+            data.append(
+                {
+                    "id": int(number),
+                    "name": name,
+                    "url": url.group(1) if url else "",
+                    "group": group,
+                    "status": status,
+                    "description": clean(description.group(1) if description else ""),
+                    "limits": clean(limits.group(1) if limits else ""),
+                    "solutions": clean(solutions.group(1) if solutions else ""),
+                }
+            )
+    return data
+
+
+def load_english():
+    return json.loads((ROOT / "translations" / "en.json").read_text(encoding="utf-8"))
+
+
+def validate(data, english):
+    assert len(data) == EXPECTED_ENTRIES, f"Incomplete extraction: {len(data)}"
+    expected_ids = list(range(1, EXPECTED_ENTRIES + 1))
+    assert [item["id"] for item in data] == expected_ids, "IDs must be 1..51"
+    assert {item["group"] for item in data} == set(range(1, 8)), "Groups must be 1..7"
+    assert set(english) == {str(i) for i in expected_ids}, "English IDs must be 1..51"
+    for item in data:
+        for key in ("name", "url", "description", "limits", "solutions"):
+            assert item[key], f"Missing {key} for entry {item['id']}"
+        assert item["url"].startswith(("http://", "https://")), item["id"]
+        en = english[str(item["id"])]
+        for key in ("name", "description", "limits", "solutions"):
+            assert en.get(key), f"Missing English {key} for entry {item['id']}"
+            assert not PERSIAN_RE.search(en[key]), f"Persian text in English {key} for entry {item['id']}"
+            assert "**" not in en[key] and "`" not in en[key], f"Markdown left in English {key} for entry {item['id']}"
+        item["en"] = {
+            key: en[key].strip() for key in ("name", "description", "limits", "solutions")
+        }
+
+
+def main():
+    data = extract_persian_entries()
+    english = load_english()
+    validate(data, english)
+
+    (ROOT / "data.json").write_text(
+        json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    template = (ROOT / "template.html").read_text(encoding="utf-8")
+    assert template.count("__DATA__") == 1, "Template must contain exactly one __DATA__ placeholder"
+    embedded = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    (ROOT / "index.html").write_text(
+        template.replace("__DATA__", embedded), encoding="utf-8"
+    )
+    print(f"Built {len(data)} entries (FA + EN)")
+
+
+if __name__ == "__main__":
+    main()

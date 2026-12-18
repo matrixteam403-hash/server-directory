@@ -1,40 +1,1101 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><meta name="description" content="راهنمای سرویس‌های سرور، هاست، دیتابیس و ابزارهای ابری بر اساس فایل ارسالی، با وضعیت‌های تأییدنشده."><title>سروربوک | راهنمای سرویس‌های ابری</title><link rel="icon" href="icon.svg" type="image/svg+xml"><style>
-:root{color-scheme:dark;--bg:#130b0e;--panel:#21151a;--border:#503039;--muted:#cbb1b6}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:radial-gradient(ellipse 70% 30% at 50% 0,#43202a,transparent),var(--bg);color:#fff0f1;font:14px/1.95 Tahoma,system-ui,sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #8bcaff;outline-offset:3px}.wrap{width:min(1200px,calc(100% - 40px));margin:auto}.header{height:72px;background:#160c10ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:3}.head{display:flex;align-items:center;height:100%;gap:12px}.mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:#501e2a;color:#ff9cab;border:1px solid #914353}.mark svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8}.brand{font-weight:bold;line-height:1.4}.brand small{font:700 9px/1.3 system-ui;color:#bc8891;display:block;letter-spacing:.13em}.nav{margin-inline-start:auto;color:#f0d6d9;font-size:12px;border:1px solid var(--border);padding:7px 13px;border-radius:10px;white-space:nowrap}.hero{margin-top:32px;border-radius:24px;padding:60px 50px;overflow:hidden;position:relative;background:radial-gradient(circle at 15% 20%,#e62f4c4a,transparent 30%),linear-gradient(120deg,#261116,#501b28 60%,#812c3c);border:1px solid #a84a5b75;box-shadow:0 30px 60px #0005}.hero:after{content:'☁';position:absolute;left:7%;top:50%;transform:translateY(-50%);font-size:180px;line-height:1;color:#ff9aac20}.hero-content{position:relative;z-index:1;max-width:780px}.eyebrow{font:700 10px system-ui;letter-spacing:.16em;color:#ff9cab;direction:ltr;text-align:right}.hero h1{font-size:clamp(29px,4.5vw,49px);line-height:1.5;margin:16px 0 10px}.hero h1 span{color:#ffadb8}.hero p{color:#f0d5d8;max-width:670px;margin:0;line-height:2.1}.hero-links{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:24px}.hero-links a{display:inline-flex;padding:9px 18px;border-radius:10px;font-weight:bold}.primary{background:#ffabb7;color:#390e18}.secondary{border:1px solid #ed9eab70}.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.hero-meta span{border:1px solid #f18a9b3b;background:#2a0912bb;color:#f3cbd1;border-radius:8px;padding:3px 10px;font-size:11px}.warning{display:flex;gap:12px;margin:20px 0 0;border:1px solid #6a563a;background:#211c16;border-radius:14px;padding:15px 17px;color:#e4cfab;font-size:12px}.warning strong{color:#ffe1a6}.intro{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.intro article{background:#21151b;border:1px solid var(--border);border-radius:15px;padding:18px}.intro b{display:block;color:#ffe5e8;margin-bottom:5px}.intro p{margin:0;color:var(--muted);font-size:12px}.directory{padding:52px 0}.section-label{color:#ff9bac;letter-spacing:.15em;font:700 10px system-ui;direction:ltr;text-align:right}.directory h2{margin:7px 0;font-size:25px}.subtitle{margin:0 0 20px;color:var(--muted)}.toolbar{display:grid;gap:12px}.search{width:100%;height:50px;border-radius:12px;background:#26171d;color:white;border:1px solid #59343d;padding:0 16px}.filters{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:7px 12px;background:#25181e;color:#e4c4ca;border:1px solid #55323c;border-radius:9px;font-size:12px}.chip[aria-pressed=true]{background:#ffa3b0;color:#330c15;border-color:#ffa3b0}.filter-label{font-size:11px;color:#bc9299;align-self:center}.count{color:#c5a0a5;font-size:12px;margin:18px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{display:flex;flex-direction:column;min-width:0;padding:20px;border:1px solid #57343d;border-radius:16px;background:linear-gradient(155deg,#2a1921,#201419);transition:border-color .2s,transform .2s}.card:hover{border-color:#e07183;transform:translateY(-2px)}.card-top{display:flex;gap:12px;align-items:center}.icon{width:43px;height:43px;display:grid;place-items:center;background:#512533;color:#ffc2cc;border:1px solid #894354;border-radius:12px;font:800 14px system-ui;flex:none}.title{direction:ltr;text-align:left;min-width:0}.title h3{margin:0;font:700 16px/1.5 system-ui;overflow-wrap:anywhere}.domain{font:11px/1.4 system-ui;color:#c6a0a8;overflow-wrap:anywhere}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0 10px}.tag{border-radius:7px;padding:2px 8px;font-size:11px;background:#4a2430;color:#ffc1cb;border:1px solid #75404c}.tag.active{color:#a3e9d1;background:#16382e;border-color:#285c4b}.tag.conditional{color:#f9d391;background:#3a301f;border-color:#685634}.tag.inactive{color:#f7b5b7;background:#3b242a;border-color:#734049}.desc{color:#e0cbd0;margin:0 0 14px;line-height:2;flex:1}.details{border-top:1px solid #51343a;padding-top:11px}.details summary{cursor:pointer;color:#ffadba;font-weight:bold;font-size:12px}.details h4{margin:14px 0 4px;font-size:12px;color:#ffe2e6}.details p{white-space:pre-line;margin:0;color:#d0b7bc;line-height:2;overflow-wrap:anywhere;font-size:12px}.foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:15px}.visit{display:inline-flex;background:#ff9dad;color:#3c101a;padding:7px 13px;border-radius:9px;font-size:12px;font-weight:bold}.visit:hover{background:#ffc3cb}.number{margin-inline-start:auto;color:#ad8991;font:11px system-ui}.empty{grid-column:1/-1;text-align:center;padding:45px;color:var(--muted)}.security{background:#22161b;border:1px solid var(--border);padding:20px;border-radius:15px;margin-bottom:40px;color:#d9c0c5}.security h2{font-size:17px;color:#fff2f2;margin:0 0 8px}.security p{margin:0}.footer{border-top:1px solid var(--border);padding:25px 0 40px;color:#bd999f;font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.footer a{color:#ffb5c0}@media(max-width:700px){.wrap{width:calc(100% - 30px)}.hero{margin-top:18px;padding:32px 23px}.hero:after{font-size:95px;left:5%;top:18%;opacity:.4}.hero h1{font-size:clamp(27px,7vw,37px)}.intro{grid-template-columns:1fr;gap:8px}.intro article{padding:12px 15px}.grid{grid-template-columns:1fr}.directory{padding:37px 0}.card{padding:17px}.header{height:65px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="دایرکتوری دوزبانه‌ی سرویس‌های سرور، هاست، دیتابیس، مرورگر ابری، ساب‌دامنه و پروکسی؛ با وضعیت، محدودیت‌ها و راهکارهای عملی.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ServerBook · Matrix Team">
+<meta property="og:title" content="سروربوک | دایرکتوری سرویس‌های ابری Matrix Team">
+<meta property="og:description" content="دایرکتوری دوزبانه‌ی سرویس‌های سرور، هاست، دیتابیس، مرورگر ابری، ساب‌دامنه و پروکسی؛ با وضعیت، محدودیت‌ها و راهکارهای عملی.">
+<meta property="og:url" content="https://matrixteam.cv/server-directory/">
+<link rel="canonical" href="https://matrixteam.cv/server-directory/">
+<title>سروربوک | دایرکتوری سرویس‌های ابری Matrix Team</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Vazirmatn-latin-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{
+  font-family:"Vazirmatn";
+  src:url("assets/fonts/Vazirmatn-latin-arabic.woff2") format("woff2");
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
+:root{
+  color-scheme:dark;
+  --bg:#08090b;
+  --panel:#111317;
+  --panel-soft:#15181d;
+  --border:rgba(255,255,255,.09);
+  --border-strong:rgba(255,255,255,.16);
+  --text:#f5f2f2;
+  --text-soft:#d3cccd;
+  --muted:#9c9497;
+  --accent:#d51f34;
+  --accent-hover:#e22b41;
+  --accent-text:#ff6b78;
+  --accent-soft:rgba(213,31,52,.13);
+  --amber:#f4c06a;
+  --amber-bg:rgba(244,192,106,.08);
+  --amber-border:rgba(244,192,106,.3);
+  --amber-text:#f1ddbd;
+  --green:#6ee7bf;
+  --radius:16px;
+  --shadow:0 24px 60px rgba(0,0,0,.32);
+  --font:"Vazirmatn",Tahoma,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+[hidden]{display:none!important}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(900px 420px at 82% -8%,rgba(213,31,52,.18),transparent 64%),
+    radial-gradient(640px 360px at 0 10%,rgba(213,31,52,.05),transparent 62%),
+    var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  font-size:14px;
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.45;
+  background-image:linear-gradient(rgba(255,255,255,.026) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.026) 1px,transparent 1px);
+  background-size:58px 58px;
+  mask-image:linear-gradient(to bottom,#000,transparent 82%);
+  -webkit-mask-image:linear-gradient(to bottom,#000,transparent 82%);
+}
+::selection{background:rgba(213,31,52,.55);color:#fff}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+img,svg{display:block}
+:where(a,button,input,summary):focus-visible{
+  outline:2px solid #ffe1e4;
+  outline-offset:3px;
+  box-shadow:0 0 0 5px rgba(213,31,52,.32);
+}
+.wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+.skip-link{
+  position:fixed;
+  inset-inline-start:16px;
+  top:-70px;
+  z-index:50;
+  padding:9px 15px;
+  border-radius:10px;
+  background:#fff;
+  color:#111;
+  font-weight:700;
+  font-size:12px;
+  transition:top .2s ease;
+}
+.skip-link:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-/* Clean black and red theme */
-:root{--bg:#080808;--panel:#111113;--border:#2d2d30;--muted:#a8a8ad}
-body{background:#080808;color:#f5f5f5}.header{background:#0a0a0aec;border-bottom:1px solid #27272a}.brand small{color:#a4a0a2}.mark{background:#240e11;border-color:#6d2029;color:#ff5261}.nav{background:#141416;border-color:#303033;color:#e5e5e7}.nav:hover{border-color:#e53948;color:#fff}
-a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline-color:#ff5966}
-.hero{background:radial-gradient(ellipse at 7% 55%,#d5172e30,transparent 40%),linear-gradient(125deg,#100b0c,#1a0c0f 62%,#3b1017);border-color:#6c252d;box-shadow:0 24px 70px #0009}.hero:after{color:#ff3c4f1a}.eyebrow,.section-label{color:#ff5966}.hero h1 span{color:#ff4656}.hero p{color:#d1c9ca}.primary,.visit{background:#db2638;color:#fff;box-shadow:0 5px 20px #ad142940}.primary:hover,.visit:hover{background:#f03a4b;color:#fff}.secondary{border-color:#634045;color:#f3e8e9}.secondary:hover{border-color:#ed5260}.hero-meta span{background:#100d0ed9;border-color:#593138;color:#d8c3c5}
-.intro article,.security{background:#111113;border-color:#2d2d30}.intro b,.security h2{color:#f3f3f4}.intro p,.security{color:#b2b2b7}.subtitle,.count,.filter-label{color:#aaa9ad}.search{background:#111113;border-color:#343438;color:#f6f6f6}.search:focus{border-color:#d73242}.search::placeholder{color:#818187}.chip{background:#141416;border-color:#303033;color:#c8c8ca}.chip:hover{border-color:#b73846}.chip[aria-pressed=true]{background:#ce2739;border-color:#ce2739;color:white}.card{background:#121214;border-color:#2e2e31;box-shadow:0 12px 28px #0003}.card:hover{border-color:#a02f3c}.icon{background:#281114;border-color:#67303a;color:#ff7a85}.title h3{color:#f6f6f7}.domain,.number{color:#9e9ea4}.tag{background:#2b1418;border-color:#66313a;color:#ffadb5}.desc{color:#d0d0d2}.details{border-color:#2d2d30}.details summary,.footer a{color:#ff6b78}.details h4{color:#efeff0}.details p{color:#b3b3b7}.footer{border-color:#29292c;color:#99999e}
+/* Header */
+.header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(8,9,11,.88);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.head{display:flex;align-items:center;gap:12px;min-height:74px}
+.mark{
+  width:42px;
+  height:42px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  color:var(--accent-text);
+  background:linear-gradient(145deg,#2c1116,#1a0c0f);
+  border:1px solid #6d222c;
+  box-shadow:0 0 22px rgba(213,31,52,.14);
+  transform:rotate(-6deg);
+  transition:transform .2s ease,border-color .2s ease;
+}
+.mark:hover{transform:rotate(0);border-color:#b53343}
+.mark svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8}
+.brand{display:flex;flex-direction:column;min-width:0;line-height:1.35;text-align:start}
+.brand strong{font-size:17px;font-weight:800;color:#fff;letter-spacing:-.01em;white-space:nowrap}
+.brand small{
+  display:block;
+  margin-top:2px;
+  color:#a99da0;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.12em;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.header-actions{margin-inline-start:auto;display:flex;align-items:center;gap:10px;flex:none}
+.nav-link{
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  padding:7px 12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#111317;
+  color:#e7e0e1;
+  font-size:11.5px;
+  font-weight:600;
+  white-space:nowrap;
+  transition:border-color .2s ease,color .2s ease,background .2s ease;
+}
+.nav-link:hover{border-color:rgba(255,107,120,.5);color:#fff;background:#15181d}
+.lang-switch{
+  display:flex;
+  gap:2px;
+  padding:3px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#0f1115;
+}
+.lang-switch button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:30px;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  padding:5px 10px;
+  border-radius:7px;
+  font-size:11px;
+  font-weight:700;
+  line-height:1.5;
+  letter-spacing:.04em;
+  transition:background .2s ease,color .2s ease;
+}
+.lang-switch button:hover{color:#fff}
+.lang-switch button[aria-pressed=true]{background:var(--accent);color:#fff;box-shadow:0 3px 12px rgba(213,31,52,.36)}
 
+/* Hero */
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  margin-top:24px;
+  padding:clamp(32px,5.6vw,64px);
+  border:1px solid #5b2b33;
+  border-radius:26px;
+  background:
+    radial-gradient(circle at 84% 24%,rgba(213,31,52,.26),transparent 34%),
+    radial-gradient(circle at 8% 100%,rgba(213,31,52,.08),transparent 32%),
+    linear-gradient(125deg,#191013 0%,#120e12 52%,#0b0c10 100%);
+  box-shadow:var(--shadow);
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset-inline:12%;
+  top:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,107,120,.6),transparent);
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset-inline-end:-90px;
+  top:-120px;
+  width:320px;
+  height:320px;
+  border-radius:50%;
+  border:1px solid rgba(255,107,120,.08);
+  box-shadow:0 0 0 44px rgba(255,107,120,.025),0 0 0 88px rgba(255,107,120,.018);
+  pointer-events:none;
+  z-index:-1;
+}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(250px,.68fr);gap:36px;align-items:center}
+.hero-content{min-width:0}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:5px 11px;
+  border-radius:999px;
+  border:1px solid rgba(213,31,52,.3);
+  background:rgba(213,31,52,.1);
+  color:#ffb3ba;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.09em;
+  line-height:1.6;
+}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-text);box-shadow:0 0 10px var(--accent-text);flex:none}
+.hero h1{
+  margin:16px 0 14px;
+  max-width:720px;
+  color:#fff;
+  font-size:clamp(31px,4.6vw,53px);
+  font-weight:800;
+  line-height:1.5;
+  letter-spacing:-.03em;
+  text-wrap:balance;
+}
+.hero h1 em{display:inline;font-style:normal;color:var(--accent-text);text-shadow:0 0 26px rgba(255,64,87,.25)}
+.hero-desc{margin:0;max-width:625px;color:#cdc5c7;font-size:14.5px;line-height:2.05}
+.hero-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:25px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:44px;
+  padding:9px 18px;
+  border-radius:11px;
+  border:1px solid transparent;
+  font-size:12.5px;
+  font-weight:700;
+  transition:transform .2s ease,background .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease;
+}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 26px rgba(213,31,52,.28)}
+.btn-primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 14px 30px rgba(213,31,52,.34)}
+.btn-secondary{border-color:var(--border-strong);background:rgba(255,255,255,.025);color:#f0e9ea}
+.btn-secondary:hover{border-color:rgba(255,107,120,.55);background:var(--accent-soft);color:#fff;transform:translateY(-2px)}
+.hero-stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin-top:30px;
+  padding-top:22px;
+  border-top:1px solid var(--border);
+}
+.stat{min-width:0;padding-inline-start:13px;border-inline-start:1px solid var(--border)}
+.stat strong{display:block;color:#fff;font-size:clamp(20px,2.4vw,28px);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:5px;color:var(--muted);font-size:10.5px;line-height:1.6}
+.hero-visual{position:relative;display:grid;place-items:center;min-height:300px;min-width:0}
+.orbit{position:absolute;border:1px solid rgba(255,107,120,.18);border-radius:50%;pointer-events:none}
+.orbit-one{width:min(100%,330px);height:116px;transform:rotate(-19deg)}
+.orbit-two{width:230px;height:76px;transform:rotate(32deg);border-color:rgba(255,255,255,.11)}
+.orbit-dot{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--accent-text);box-shadow:0 0 14px var(--accent-text)}
+.orbit-dot-one{top:31%;inset-inline-start:4%}
+.orbit-dot-two{bottom:28%;inset-inline-end:5%;width:5px;height:5px;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.7)}
+.hero-mark{
+  position:relative;
+  width:112px;
+  height:112px;
+  display:grid;
+  place-items:center;
+  border-radius:31px;
+  border:1px solid rgba(255,107,120,.4);
+  background:linear-gradient(145deg,rgba(128,40,54,.48),rgba(21,13,17,.96) 66%);
+  box-shadow:inset 0 0 28px rgba(255,53,70,.12),0 18px 45px rgba(0,0,0,.45);
+  transform:rotate(-7deg);
+}
+.hero-mark::before{content:"";position:absolute;inset:-9px;border-radius:36px;border:1px solid rgba(255,107,120,.12)}
+.hero-mark svg{width:46px;height:46px;fill:none;stroke:#ff7b86;stroke-width:1.5;transform:rotate(7deg);filter:drop-shadow(0 0 9px rgba(255,64,87,.5))}
+.float-chip{
+  position:absolute;
+  padding:5px 10px;
+  border-radius:999px;
+  border:1px solid #5b2a32;
+  background:#1a1114;
+  color:#ffd2d7;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.1em;
+  line-height:1.5;
+  direction:ltr;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.chip-a{top:28px;inset-inline-start:5%}
+.chip-b{bottom:48px;inset-inline-end:4%}
+.visual-caption{position:absolute;bottom:6px;inset-inline:0;text-align:center;color:#7f7074;font-size:8px;letter-spacing:.18em;direction:ltr}
 
-:root{--bg:#08090b;--panel:#101114;--border:rgba(177,161,163,.16);--muted:#939094}body{position:relative;background:#08090b;color:#f1eeee}body:before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;opacity:.45;background-image:linear-gradient(#a88d900a 1px,transparent 1px),linear-gradient(90deg,#a88d900a 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}.wrap{width:min(1120px,calc(100% - 48px))}.header{background:#08090bee;border-bottom:0;height:80px}.nav{border-color:#423235;background:#151214;color:#eee}.mark{transform:rotate(-7deg);border-radius:11px;box-shadow:0 0 18px #ff344c16}.brand small{font-family:monospace;letter-spacing:.13em}
-.hero{min-height:415px;display:flex;align-items:center;margin-top:8px;padding:65px 68px 70px;background:radial-gradient(circle at 20% 48%,#b320352e,transparent 27%),radial-gradient(circle at 86% 15%,#9d252c20,transparent 34%),linear-gradient(115deg,#1b1013,#120e12 48%,#0b0c10);border:1px solid #71505566;border-radius:21px;box-shadow:0 25px 80px #0005}.hero:after{display:none}.hero-content{max-width:590px;width:60%;margin-left:auto}.hero h1{font-size:clamp(34px,4.3vw,51px);line-height:1.5;letter-spacing:-.04em}.hero h1 span{color:#ff5361;text-shadow:0 0 22px #ff405733}.hero p{font-size:13px;color:#aaa5a7}.eyebrow{font-size:10px;color:#ff6874}.primary{background:#ee3348;color:#fff;box-shadow:0 7px 25px #e427381e}.hero-meta{gap:6px}.hero-meta span{border:0;background:transparent;color:#a99296;padding:2px 0 2px 12px}.hero-meta span+span:before{content:'·';color:#e93d50;margin-left:10px}
-.hero-visual{position:absolute;left:10%;top:50%;transform:translateY(-50%);width:270px;height:220px;display:grid;place-items:center}.orbit{position:absolute;border:1px solid #d689932d;border-radius:50%}.orbit-one{width:280px;height:100px;transform:rotate(-21deg)}.orbit-two{width:215px;height:64px;transform:rotate(33deg)}.orbit-dot{position:absolute;width:6px;height:6px;background:#ff5361;border-radius:50%;left:39px;top:43px;box-shadow:0 0 13px #ff5361}.hero-mark{width:108px;height:108px;display:grid;place-items:center;position:relative;border:1px solid #f8637759;border-radius:31px;background:linear-gradient(145deg,#812a393f,#170f13 62%);box-shadow:inset 0 0 25px #ff35461a,0 12px 35px #0005;transform:rotate(-8deg)}.hero-mark:before{content:"";position:absolute;inset:-8px;border:1px solid #f653661c;border-radius:34px}.hero-mark svg{width:45px;height:45px;fill:none;stroke:#ff6170;stroke-width:1.5;transform:rotate(8deg);filter:drop-shadow(0 0 8px #ff40577a)}.visual-label{position:absolute;bottom:7px;left:29px;color:#887176;font:8px monospace;letter-spacing:.2em;direction:ltr}.hero-caption{position:absolute;bottom:22px;left:27px;right:27px;display:flex;justify-content:space-between;color:#867579;font:8px monospace;letter-spacing:.14em;direction:ltr}
-.warning{border-color:#685038;background:#201b17}.intro article{background:linear-gradient(145deg,#191417,#0e0e11);border-color:#68505455;border-radius:13px}.intro b{color:#eae4e5}.directory{padding-top:78px}.section-label{font-family:monospace;letter-spacing:.15em;color:#a28e92}.directory h2{font-size:25px}.search,.chip{background:#111114;border-color:#57484a88}.chip[aria-pressed=true]{background:#e13347;border-color:#e13347}.card{background:linear-gradient(145deg,#1b171a,#101013);border-color:#68505477;border-radius:13px;box-shadow:none}.card:hover{transform:translateY(-4px);border-color:#e7455877}.icon{background:#e72c411c;border-color:#ea4f603d;color:#ff6d79}.visit{background:#df3043}.security{background:#121113;border-color:#68505455}.footer{border-color:#68505455}
-@media(max-width:940px){.hero-visual{display:none}.hero-content{width:100%;max-width:none}.hero{padding:50px 40px 64px}}
-@media(max-width:800px){.wrap{width:min(100% - 30px,620px)}.hero{padding:38px 25px 60px;min-height:0}.hero-content{width:100%;max-width:none}.hero-visual{display:none}.hero h1{font-size:clamp(27px,7.5vw,40px)}.hero-caption{bottom:17px;left:20px;right:20px}.directory{padding-top:48px}}
-@media(max-width:420px){.head{gap:8px}.mark{width:36px;height:36px;border-radius:10px}.brand{min-width:0}.brand small{font-size:8px;letter-spacing:.04em}.nav{padding:6px 9px;font-size:11px}}
+/* Warning */
+.warning{
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  margin-top:18px;
+  padding:16px 18px;
+  border:1px solid var(--amber-border);
+  border-radius:15px;
+  background:linear-gradient(135deg,var(--amber-bg),rgba(244,192,106,.035));
+  color:var(--amber-text);
+  font-size:12.5px;
+  line-height:1.9;
+}
+.warning-icon{width:20px;height:20px;flex:none;margin-top:4px;color:var(--amber)}
+.warning-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.warning strong{display:block;margin-bottom:2px;color:#ffe0a6;font-size:12.5px;font-weight:700}
+.warning p{margin:0}
 
-</style></head><body id="top"><header class="header"><div class="wrap head"><a href="#top" class="mark" aria-label="خانه"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h7M11 17.5h7"/></svg></a><a href="#top" class="brand">سروربوک<small>SERVERBOOK · CLOUD DIRECTORY</small></a><a class="nav" href="#directory">مشاهده فهرست ↓</a></div></header>
-<main class="wrap"><section class="hero"><div class="hero-visual" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit-dot"></span><div class="hero-mark"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h7M11 17.5h7"/></svg></div><span class="visual-label">SERVERS · CONNECTED</span></div><div class="hero-content"><div class="eyebrow">A CURATED CLOUD DIRECTORY</div><h1>سرویس ابری مناسبِ <span>پروژه‌ات</span> رو پیدا کن.</h1><p>یک راهنمای جست‌وجوپذیر برای مرور سرورها، هاست‌ها و ابزارهای ابری معرفی‌شده در فایل؛ با جزئیات، محدودیت‌ها و نکات هر سرویس، همه در یک جا.</p><div class="hero-links"><a class="primary" href="#directory">کاوش سرویس‌ها ↙</a><a class="secondary" href="#safety">نکات امنیتی</a></div><div class="hero-meta"><span>۵۱ مدخل</span><span>۷ گروه</span><span>جست‌وجو و فیلتر</span></div></div><div class="hero-caption" aria-hidden="true"><span>01</span><span>DISCOVER · BUILD · CONNECT</span></div></section>
-<aside class="warning"><div>⚠️ <strong>پیش از انتخاب:</strong> اطلاعات و وضعیت‌ها از فایل ارسالی نقل شده‌اند و مستقلاً تأیید نشده‌اند. رایگان بودن، ظرفیت، قیمت، مدت و شرایط ممکن است تغییر کرده باشند. برچسب «فعال» تضمین سلامت یا در دسترس بودن نیست. قبل از ثبت‌نام یا پرداخت، شرایط رسمی سرویس را بررسی کنید.</div></aside>
-<section class="intro" aria-label="آشنایی با فهرست"><article><b>۰۱ · جست‌وجو کن</b><p>با نام، قابلیت یا بخشی از توضیحات سرویس دلخواه را پیدا کن.</p></article><article><b>۰۲ · مقایسه کن</b><p>فیلترها و بخش جزئیات، محدودیت‌ها و نکات هر مدخل را نشان می‌دهند.</p></article><article><b>۰۳ · آگاهانه انتخاب کن</b><p>قبل از ساخت حساب، اعتبار، هزینه و مجوز استفاده را در منبع اصلی بررسی کن.</p></article></section>
-<section class="directory" id="directory"><div class="section-label">EXPLORE THE DIRECTORY</div><h2>فهرست سرویس‌های ابری</h2><p class="subtitle">از VPS و هاست تا دیتابیس، مرورگر ابری، دامنه و پروکسی؛ همه مدخل‌ها الزاماً سرور نیستند.</p><div class="toolbar"><input class="search" type="search" id="search" placeholder="جست‌وجو در نام، امکانات یا محدودیت‌ها…" aria-label="جست‌وجو در فهرست" autocomplete="off"><div class="filters" id="groups" role="group" aria-label="گروه‌بندی"></div><div class="filters" id="statuses" role="group" aria-label="فیلتر وضعیت"></div></div><p class="count" id="count" aria-live="polite"></p><div class="grid" id="grid"></div></section>
-<section id="safety" class="security"><h2>امنیت و مسئولیت استفاده</h2><p>سرویس‌های رایگان هم ممکن است هزینه، محدودیت یا خطر امنیتی داشته باشند؛ اطلاعات محرمانه را بدون بررسی اعتماد و مجوز سرویس وارد نکنید. فایل ارسالی درباره یک اسکریپت جعلی منتسب به Daytona هشدار داده است؛ این ادعا مستقلاً تأیید نشده، اما هرگز اسکریپت ناشناس را بدون بررسی اجرا نکنید. دستورها و راهکارهای این فهرست نقل‌شده‌اند و لزوماً بررسی، امن یا مطابق مقررات سرویس نیستند. فقط از روش‌های مجاز و مستند استفاده کنید.</p></section></main><footer class="footer"><div class="wrap footer-inner"><span>سروربوک · راهنمای مستقل منابع ابری</span><span>اطلاعات بر اساس فایل ارسالی؛ بدون تضمین صحت یا پایداری</span><a href="https://github.com/matrixteam403-hash/server-directory" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
+/* Steps */
+.intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.intro article{
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  padding:18px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:linear-gradient(145deg,rgba(24,21,25,.72),rgba(12,13,17,.78));
+  transition:border-color .2s ease,transform .2s ease;
+}
+.intro article:hover{border-color:rgba(255,107,120,.28);transform:translateY(-2px)}
+.step-num{
+  width:34px;
+  height:34px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  border:1px solid rgba(213,31,52,.28);
+  background:var(--accent-soft);
+  color:#ff96a0;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.06em;
+  direction:ltr;
+}
+.intro h3{margin:0 0 4px;color:#f4f0f1;font-size:13.5px;font-weight:700;line-height:1.6}
+.intro p{margin:0;color:var(--muted);font-size:11.5px;line-height:1.85}
+
+/* Directory */
+.directory{padding:66px 0 54px}
+.section-label{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--accent-text);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  line-height:1.6;
+}
+.section-label::before{content:"";width:18px;height:1px;background:var(--accent);flex:none}
+.directory h2, .security h2{margin:8px 0 8px;color:#fff;font-size:clamp(22px,2.8vw,30px);font-weight:800;line-height:1.4;letter-spacing:-.02em}
+.subtitle{margin:0;max-width:720px;color:var(--muted);font-size:13px;line-height:1.9}
+.toolbar{
+  display:grid;
+  gap:14px;
+  margin-top:24px;
+  padding:16px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:linear-gradient(145deg,rgba(20,22,27,.9),rgba(12,13,17,.9));
+  box-shadow:0 14px 40px rgba(0,0,0,.16);
+}
+.search-wrap{position:relative}
+.search-icon{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none;fill:none;stroke:currentColor;stroke-width:1.8}
+.search{
+  width:100%;
+  height:52px;
+  padding-inline:46px 44px;
+  border-radius:13px;
+  border:1px solid var(--border-strong);
+  background:#0c0e12;
+  color:var(--text);
+  font-size:13px;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.search::placeholder{color:#8d8588;opacity:1}
+.search:hover{border-color:rgba(255,255,255,.24)}
+.search:focus{border-color:var(--accent-text);outline:none;box-shadow:0 0 0 4px rgba(213,31,52,.2)}
+.search:focus-visible{outline:2px solid #ffe1e4;outline-offset:2px}
+.search:not(:placeholder-shown)+.search-hint{display:none}
+.search-hint{
+  position:absolute;
+  inset-inline-end:14px;
+  top:50%;
+  transform:translateY(-50%);
+  min-width:23px;
+  height:23px;
+  display:grid;
+  place-items:center;
+  border-radius:6px;
+  border:1px solid var(--border);
+  background:#15181d;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:600;
+  line-height:1;
+  pointer-events:none;
+}
+.filter-row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.filter-label{color:var(--muted);font-size:11px;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:34px;
+  padding:5px 11px;
+  border-radius:9px;
+  border:1px solid var(--border);
+  background:#14171c;
+  color:#d6d0d1;
+  font-size:11.5px;
+  font-weight:600;
+  line-height:1.6;
+  transition:border-color .2s ease,color .2s ease,background .2s ease;
+}
+.chip:hover{border-color:rgba(255,107,120,.5);color:#fff}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip-count{
+  min-width:20px;
+  padding:0 4px;
+  border-radius:5px;
+  background:rgba(255,255,255,.055);
+  color:var(--muted);
+  font-size:10px;
+  font-weight:700;
+  line-height:1.7;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+.chip[aria-pressed=true] .chip-count{background:rgba(0,0,0,.2);color:#fff}
+.results-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 13px}
+.count{margin:0;color:var(--muted);font-size:12px}
+.count b{color:#e9e3e4;font-weight:700}
+.reset{
+  min-height:34px;
+  padding:5px 12px;
+  border-radius:9px;
+  border:1px solid var(--border-strong);
+  background:transparent;
+  color:#ffb3ba;
+  font-size:11px;
+  font-weight:600;
+  transition:border-color .2s ease,color .2s ease,background .2s ease;
+}
+.reset:hover{border-color:var(--accent-text);background:var(--accent-soft);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.card{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  padding:19px;
+  border:1px solid rgba(255,255,255,.095);
+  border-radius:15px;
+  background:linear-gradient(145deg,#18161a 0%,#101114 100%);
+  transition:border-color .22s ease,transform .22s ease,box-shadow .22s ease;
+}
+@media (hover:hover){
+  .card:hover{border-color:rgba(255,107,120,.42);transform:translateY(-3px);box-shadow:0 18px 36px rgba(0,0,0,.26)}
+}
+.card:focus-within{border-color:rgba(255,107,120,.42)}
+.card-top{display:flex;align-items:center;gap:12px;min-width:0}
+.icon{
+  width:44px;
+  height:44px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  border:1px solid rgba(255,107,120,.24);
+  background:linear-gradient(145deg,rgba(213,31,52,.16),rgba(213,31,52,.05));
+  color:#ff8a95;
+  font-size:12.5px;
+  font-weight:800;
+  letter-spacing:.03em;
+  direction:ltr;
+}
+.title{min-width:0;flex:1}
+.title h3{margin:0;color:#fff;font-size:15.5px;font-weight:700;line-height:1.48;overflow-wrap:anywhere}
+.domain{display:block;margin-top:2px;color:#9d9598;font-size:10.5px;line-height:1.55;overflow-wrap:anywhere;direction:ltr;text-align:start}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 11px}
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:2px 8px;
+  border-radius:7px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.035);
+  color:#d8d1d2;
+  font-size:10.5px;
+  font-weight:600;
+  line-height:1.75;
+}
+.tag.status-active{color:#8ceccb;background:rgba(52,211,153,.08);border-color:rgba(110,231,191,.24)}
+.tag.status-conditional{color:#f6cd88;background:rgba(244,192,106,.08);border-color:rgba(244,192,106,.24)}
+.tag.status-inactive{color:#f4a5ae;background:rgba(213,31,52,.09);border-color:rgba(255,107,120,.24)}
+.tag.status-active::before,.tag.status-conditional::before,.tag.status-inactive::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
+.desc{flex:1;margin:0 0 15px;color:var(--text-soft);font-size:12.5px;line-height:1.95;overflow-wrap:anywhere}
+.details{border-top:1px solid var(--border);padding-top:12px}
+.details summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:2px 0;
+  border-radius:6px;
+  color:var(--accent-text);
+  font-size:12px;
+  font-weight:700;
+  line-height:1.7;
+  list-style:none;
+  cursor:pointer;
+}
+.details summary::-webkit-details-marker{display:none}
+.details summary:hover{color:#ffb0b8}
+.details summary svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s ease}
+.details[open] summary svg{transform:rotate(180deg)}
+.details-body{padding-top:3px}
+.details h4{margin:14px 0 3px;color:#f2eef0;font-size:11px;font-weight:700;line-height:1.7}
+.details p{margin:0;white-space:pre-line;color:#bdb6b8;font-size:11.5px;line-height:1.95;overflow-wrap:anywhere}
+.foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}
+.visit{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:38px;
+  padding:6px 13px;
+  border-radius:9px;
+  background:var(--accent);
+  color:#fff;
+  font-size:11.5px;
+  font-weight:700;
+  line-height:1.6;
+  box-shadow:0 6px 18px rgba(213,31,52,.2);
+  transition:background .2s ease,transform .2s ease;
+}
+.visit:hover{background:var(--accent-hover);transform:translateY(-1px)}
+.visit span{font-size:12px;line-height:1}
+.number{margin-inline-start:auto;color:#9a9295;font-size:10.5px;letter-spacing:.05em;direction:ltr;font-variant-numeric:tabular-nums}
+.empty{
+  grid-column:1/-1;
+  padding:52px 20px;
+  text-align:center;
+  border:1px dashed var(--border-strong);
+  border-radius:16px;
+  background:rgba(255,255,255,.018);
+}
+.empty svg{width:40px;height:40px;margin:0 auto 12px;color:var(--accent-text);fill:none;stroke:currentColor;stroke-width:1.5}
+.empty h3{margin:0 0 5px;color:#fff;font-size:15px;font-weight:700}
+.empty p{margin:0 auto 16px;max-width:410px;color:var(--muted);font-size:12px}
+.empty .reset{min-height:38px}
+
+/* Safety */
+.security{
+  margin-bottom:48px;
+  padding:clamp(22px,3vw,34px);
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:
+    radial-gradient(circle at 10% 0,rgba(213,31,52,.09),transparent 38%),
+    linear-gradient(145deg,#121115,#0c0d11);
+}
+.security-head{max-width:760px}
+.security-lead{margin:0;color:var(--muted);font-size:12.5px;line-height:1.95}
+.safety-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.safety-grid article{padding:16px;border:1px solid var(--border);border-radius:13px;background:rgba(255,255,255,.022)}
+.safety-grid h3{margin:0 0 6px;color:#f3eff0;font-size:12.5px;font-weight:700;line-height:1.65}
+.safety-grid p{margin:0;color:#b9b2b4;font-size:11.5px;line-height:1.9;overflow-wrap:anywhere}
+.safety-note{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--border);color:var(--muted);font-size:11.5px;line-height:1.8}
+
+/* Footer */
+.footer{border-top:1px solid var(--border);background:rgba(8,9,11,.55);padding:30px 0 36px;color:var(--muted);font-size:11.5px}
+.footer-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:26px;flex-wrap:wrap}
+.footer-brand{max-width:520px}
+.footer-brand strong{display:block;margin-bottom:6px;color:#fff;font-size:14.5px;font-weight:700}
+.footer-brand p{margin:0;line-height:1.9}
+.footer-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px}
+.footer-links a{padding:4px 0;color:#d1cacc;transition:color .2s ease}
+.footer-links a:hover{color:var(--accent-text)}
+
+/* English typography */
+html[lang=en] .hero h1{line-height:1.16;letter-spacing:-.035em}
+html[lang=en] .directory h2,html[lang=en] .security h2{line-height:1.25}
+html[lang=en] .desc{line-height:1.68}
+html[lang=en] .details p{line-height:1.72}
+html[lang=en] .intro p{line-height:1.68}
+
+@media(max-width:940px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .hero-content{max-width:none}
+  .safety-grid{grid-template-columns:1fr}
+}
+@media(max-width:800px){
+  .wrap{width:min(100% - 30px,620px)}
+  .hero h1{font-size:clamp(27px,7.2vw,40px)}
+  .intro{grid-template-columns:1fr;gap:10px}
+  .intro article{padding:15px}
+  .grid{grid-template-columns:1fr}
+  .directory{padding:46px 0 42px}
+  .toolbar{margin-top:20px}
+}
+@media(max-width:640px){
+  html{scroll-padding-top:80px}
+  .head{min-height:64px;gap:9px}
+  .mark{width:36px;height:36px;border-radius:10px}
+  .mark svg{width:20px;height:20px}
+  .brand strong{font-size:15.5px}
+  .brand small{font-size:8px;letter-spacing:.06em}
+  .nav-link{display:none}
+  .header-actions{gap:6px}
+  .lang-switch{padding:2px}
+  .lang-switch button{min-height:34px;padding:4px 8px;font-size:10.5px}
+  .hero{margin-top:16px;padding:30px 22px 28px;border-radius:20px}
+  .hero-desc{font-size:13px}
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;margin-top:26px;padding-top:19px}
+  .stat strong{font-size:22px}
+  .hero-links{gap:8px}
+  .btn{min-height:42px;padding:8px 15px}
+  .warning{padding:14px 14px;font-size:12px}
+  .directory{padding:38px 0 36px}
+  .toolbar{padding:12px;border-radius:15px}
+  .search{height:48px;font-size:12.5px}
+  .search-hint{display:none}
+  .card{padding:16px}
+  .results-bar{margin:15px 0 11px}
+  .security{padding:20px 17px;border-radius:16px;margin-bottom:36px}
+  .footer{padding:25px 0 30px}
+  .footer-links{gap:4px 13px}
+}
+@media(max-width:420px){
+  .wrap{width:calc(100% - 26px)}
+  .brand strong{font-size:14.5px}
+  .brand small{font-size:7px;letter-spacing:.03em}
+  .lang-switch button{padding:4px 7px;font-size:10px}
+  .hero{padding:26px 17px 24px}
+  .hero h1{font-size:clamp(25px,8vw,32px)}
+  .hero-stats{gap:13px 10px}
+  .stat{padding-inline-start:10px}
+  .stat span{font-size:9.5px}
+  .toolbar{padding:10px;gap:12px}
+  .chip{padding:5px 9px;font-size:11px}
+  .card{padding:15px}
+  .details summary{font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#directory" data-i18n="skip">رفتن به فهرست سرویس‌ها</a>
+<header class="header">
+  <div class="wrap head">
+    <a href="#top" class="mark" aria-label="ServerBook" data-i18n-aria="brandLabel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h7M11 17.5h7"/></svg>
+    </a>
+    <a href="#top" class="brand">
+      <strong data-i18n="brandName">سروربوک</strong>
+      <small>MATRIX TEAM · SERVER DIRECTORY</small>
+    </a>
+    <div class="header-actions">
+      <a class="nav-link" href="#directory" data-i18n="navDirectory">مشاهده فهرست</a>
+      <div class="lang-switch" role="group" aria-label="انتخاب زبان" data-i18n-aria="langLabel">
+        <button type="button" data-lang="fa" aria-pressed="true" aria-label="فارسی" lang="fa">FA</button>
+        <button type="button" data-lang="en" aria-pressed="false" aria-label="English" lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="eyebrow" data-i18n="heroEyebrow">فهرست منتخب سرویس‌های ابری</div>
+        <h1 id="hero-title"><span data-i18n="heroLead">سرویس ابری مناسب پروژه‌ات را</span> <em data-i18n="heroAccent">آگاهانه‌تر انتخاب کن.</em></h1>
+        <p class="hero-desc" data-i18n="heroDesc">همه‌ی سرویس‌های فهرست، از VPS و هاست تا دیتابیس، مرورگر ابری، ساب‌دامنه و پروکسی، یک‌جا در دسترس‌اند؛ وضعیت، محدودیت‌ها و راهکارهای عملی هر مدخل را مقایسه کن و انتخاب را ساده‌تر کن.</p>
+        <div class="hero-links">
+          <a class="btn btn-primary" href="#directory"><span data-i18n="heroBrowse">مرور سرویس‌ها</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
+          <a class="btn btn-secondary" href="#safety" data-i18n="heroSafety">نکات امنیتی</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong data-stat="total">—</strong><span data-i18n="statTotal">سرویس در فهرست</span></div>
+          <div class="stat"><strong data-stat="active">—</strong><span data-i18n="statActive">فعال طبق منبع</span></div>
+          <div class="stat"><strong data-stat="conditional">—</strong><span data-i18n="statConditional">مشروط طبق منبع</span></div>
+          <div class="stat"><strong data-stat="groups">—</strong><span data-i18n="statGroups">گروه اصلی</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <span class="orbit orbit-one"></span>
+        <span class="orbit orbit-two"></span>
+        <span class="orbit-dot orbit-dot-one"></span>
+        <span class="orbit-dot orbit-dot-two"></span>
+        <div class="hero-mark">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h7M11 17.5h7"/></svg>
+        </div>
+        <span class="float-chip chip-a">FA / EN</span>
+        <span class="float-chip chip-b">24 / 7</span>
+        <span class="visual-caption">MATRIX TEAM · CLOUD INDEX</span>
+      </div>
+    </div>
+  </section>
+
+  <aside class="warning" role="note" aria-labelledby="warning-title">
+    <span class="warning-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4 3.5 19h17L12 4Z"/><path d="M12 9.5v4.5M12 16.8h.01"/></svg></span>
+    <div>
+      <strong id="warning-title" data-i18n="warnTitle">پیش از انتخاب بخوانید</strong>
+      <p data-i18n="warnText">اطلاعات و وضعیت‌ها از فایل ارسالی نقل شده‌اند و مستقلاً تأیید نشده‌اند. رایگان بودن، ظرفیت، قیمت، مدت و شرایط سرویس‌ها ممکن است تغییر کرده باشد و برچسب «فعال» تضمین سلامت یا در دسترس بودن نیست. پیش از ثبت‌نام یا پرداخت، شرایط رسمی سرویس را بررسی کنید.</p>
+    </div>
+  </aside>
+
+  <section class="intro" aria-label="روش استفاده از فهرست" data-i18n-aria="stepsLabel">
+    <article>
+      <span class="step-num" aria-hidden="true">01</span>
+      <div><h3 data-i18n="step1Title">بگرد و پیدا کن</h3><p data-i18n="step1Text">با نام سرویس، کاربرد یا بخشی از توضیحات جست‌وجو کن و با گروه و وضعیت، فهرست را دقیق‌تر کن.</p></div>
+    </article>
+    <article>
+      <span class="step-num" aria-hidden="true">02</span>
+      <div><h3 data-i18n="step2Title">مقایسه کن</h3><p data-i18n="step2Text">بخش محدودیت‌ها و راهکارها را باز کن تا هزینه‌ها، سقف‌ها و نکات هر سرویس را کنار هم ببینی.</p></div>
+    </article>
+    <article>
+      <span class="step-num" aria-hidden="true">03</span>
+      <div><h3 data-i18n="step3Title">با چشم باز انتخاب کن</h3><p data-i18n="step3Text">پیش از ثبت‌نام یا پرداخت، شرایط رسمی، مجوز استفاده و امنیت سرویس را در منبع اصلی بررسی کن.</p></div>
+    </article>
+  </section>
+
+  <section class="directory" id="directory" aria-labelledby="directory-title">
+    <div class="section-label" data-i18n="dirLabel">کاوش در فهرست</div>
+    <h2 id="directory-title" data-i18n="dirTitle">فهرست سرویس‌های ابری</h2>
+    <p class="subtitle" data-i18n="dirSubtitle">از سرور و هاست تا دیتابیس، مرورگر ابری، ساب‌دامنه و پروکسی؛ همه‌ی مدخل‌ها الزاماً سرور نیستند.</p>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="search" type="search" id="search" placeholder="جست‌وجو در نام، امکانات یا محدودیت‌ها…" aria-label="جست‌وجو در فهرست سرویس‌ها" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchLabel" autocomplete="off" spellcheck="false">
+        <kbd class="search-hint" aria-hidden="true">/</kbd>
+      </div>
+      <div class="filter-row">
+        <div class="filters" id="groups" role="group" aria-label="فیلتر بر اساس گروه" data-i18n-aria="filterGroups"></div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label" data-i18n="filterStatusLabel">وضعیت طبق منبع:</span>
+        <div class="filters" id="statuses" role="group" aria-label="فیلتر بر اساس وضعیت" data-i18n-aria="filterStatus"></div>
+      </div>
+    </div>
+    <div class="results-bar">
+      <p class="count" id="count" aria-live="polite"></p>
+      <button class="reset" id="reset" type="button" hidden data-i18n="resetFilters">حذف فیلترها</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="security" id="safety" aria-labelledby="safety-title">
+    <div class="security-head">
+      <div class="section-label" data-i18n="safetyLabel">استفاده مسئولانه</div>
+      <h2 id="safety-title" data-i18n="safetyTitle">امنیت و مسئولیت استفاده</h2>
+      <p class="security-lead" data-i18n="safetyLead">سرویس رایگان به معنی بی‌خطر یا بی‌هزینه نیست. پیش از ورود اطلاعات حساس یا اجرای دستورها، شرایط و مجوز سرویس را بررسی کن.</p>
+    </div>
+    <div class="safety-grid">
+      <article><h3 data-i18n="safety1Title">اطلاعات را خودت بررسی کن</h3><p data-i18n="safety1Text">وضعیت‌ها، قیمت‌ها و ظرفیت‌ها از فایل ارسالی نقل شده‌اند و ممکن است تغییر کرده باشند. برچسب «فعال» تضمین در دسترس بودن یا سلامت سرویس نیست.</p></article>
+      <article><h3 data-i18n="safety2Title">اسکریپت ناشناس اجرا نکن</h3><p data-i18n="safety2Text">منبع فایل درباره‌ی اسکریپت جعلی منتسب به Daytona با مسیر dxdgame/DAYTONA-VPS1/main/install.sh هشدار داده است؛ این اسکریپت مخفیانه sshx را اجرا می‌کند و دسترسی Root را در اختیار دیگران می‌گذارد. هرگز آن را اجرا نکن و فقط از منابع رسمی استفاده کن.</p></article>
+      <article><h3 data-i18n="safety3Title">مرزهای مالی و قانونی را بشناس</h3><p data-i18n="safety3Text">فقط از روش‌های مجاز و مستند استفاده کن. پیش از ثبت کارت یا پرداخت، هزینه‌ها، شرایط استفاده و قوانین سرویس‌دهنده را بخوان و برای حساب‌های آزمایشی از اطلاعات حساس استفاده نکن.</p></article>
+    </div>
+    <p class="safety-note" data-i18n="safetyNote">این فهرست جای بررسی مستندات رسمی هر سرویس را نمی‌گیرد.</p>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <strong data-i18n="brandName">سروربوک</strong>
+      <p data-i18n="footerDesc">راهنمای دوزبانه‌ی Matrix Team برای مقایسه‌ی سرویس‌های ابری؛ برگرفته از منبع ارسالی و بدون تضمین صحت یا پایداری.</p>
+    </div>
+    <nav class="footer-links" aria-label="پیوندهای پانویس" data-i18n-aria="footerNavLabel">
+      <a href="#directory" data-i18n="footerDirectory">فهرست سرویس‌ها</a>
+      <a href="#safety" data-i18n="footerSafety">امنیت و مسئولیت</a>
+      <a href="#top" data-i18n="footerTop">بازگشت به بالا ↑</a>
+      <a href="https://github.com/matrixteam403-hash/server-directory" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </div>
+</footer>
 <script>
 const DATA=__DATA__;
-const GROUPS=[['all','همه گروه‌ها'],[1,'سرور و هاست'],[2,'مشروط و محدود'],[3,'منقضی یا غیرفعال'],[4,'دیتابیس و فضای ابری'],[5,'مرورگر ابری'],[6,'ساب‌دامنه'],[7,'پروکسی و اشتراک']];
-const STATUS=[['all','همه وضعیت‌ها'],['active','فعال در فایل'],['conditional','مشروط در فایل'],['inactive','غیرفعال در فایل']];
-const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>String(s).toLowerCase().replace(/[\u064A\u0649]/g,'ی').replace(/\u0643/g,'ک').replace(/\u0629/g,'ه').replace(/[\u0623\u0625\u0622]/g,'ا').replace(/[\u200c\u200d\u200e\u200f\u0640]/g,'').replace(/\s+/g,' ').trim();
-const groupLabel=k=>(GROUPS.find(g=>String(g[0])===String(k))||['',''])[1];
-const statusLabel=k=>(STATUS.find(s=>s[0]===k)||['',''])[1];
-const SEARCH=DATA.map(x=>norm([x.name,x.url,x.description,x.limits,x.solutions,groupLabel(x.group),statusLabel(x.status)].join(' ')));
-let group='all',status='all',query='',queryTight='';
-function setPressed(sel,attr,val){document.querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attr]===String(val))))}
-function filters(){$('#groups').innerHTML=GROUPS.map(([k,v])=>`<button type="button" class="chip" data-group="${k}" aria-pressed="${String(k)===String(group)}">${v}</button>`).join('');$('#statuses').innerHTML='<span class="filter-label">وضعیت طبق فایل:</span>'+STATUS.map(([k,v])=>`<button type="button" class="chip" data-status="${k}" aria-pressed="${k===status}">${v}</button>`).join('')}
-function render(){const result=DATA.filter((x,i)=>(group==='all'||x.group===Number(group))&&(status==='all'||x.status===status)&&(!query||SEARCH[i].includes(query)||(queryTight&&SEARCH[i].replace(/ /g,'').includes(queryTight))));$('#count').textContent=`${result.length.toLocaleString('fa-IR')} مورد از ${DATA.length.toLocaleString('fa-IR')} مدخل نمایش داده می‌شود`;$('#grid').innerHTML=result.length?result.map(x=>{let url='';try{let u=new URL(x.url);if(['http:','https:'].includes(u.protocol))url=u.href}catch(e){}let domain='';try{domain=new URL(url).hostname}catch(e){}return `<article class="card"><div class="card-top"><span class="icon" aria-hidden="true">${esc(x.name.slice(0,2).toUpperCase())}</span><div class="title"><h3>${esc(x.name)}</h3><span class="domain">${esc(domain)}</span></div></div><div class="tags"><span class="tag">${esc(groupLabel(x.group))}</span><span class="tag ${esc(x.status)}">${esc(statusLabel(x.status))}</span></div><p class="desc">${esc(x.description)}</p><details class="details"><summary>محدودیت‌ها و نکات نقل‌شده</summary><h4>محدودیت‌ها</h4><p>${esc(x.limits)}</p><h4>راهکارهای ذکرشده در فایل</h4><p>${esc(x.solutions)}</p></details><div class="foot">${url?`<a class="visit" href="${esc(url)}" target="_blank" rel="noopener noreferrer">صفحه سرویس ↗</a>`:''}<span class="number">#${String(x.id).padStart(2,'0')}</span></div></article>`}).join(''):'<div class="empty">موردی پیدا نشد؛ عبارت یا فیلتر دیگری امتحان کن.</div>'}
-$('#groups').addEventListener('click',e=>{let b=e.target.closest('[data-group]');if(!b)return;group=b.dataset.group;setPressed('[data-group]','group',group);render()});$('#statuses').addEventListener('click',e=>{let b=e.target.closest('[data-status]');if(!b)return;status=b.dataset.status;setPressed('[data-status]','status',status);render()});$('#search').addEventListener('input',e=>{query=norm(e.target.value);queryTight=query.replace(/ /g,'');render()});filters();render();
-</script></body></html>
+const GROUPS=[
+  {id:1,fa:'سرور و هاست',en:'Servers & Hosting'},
+  {id:2,fa:'مشروط و محدود',en:'Conditional & Limited'},
+  {id:3,fa:'منقضی یا غیرفعال',en:'Expired or Inactive'},
+  {id:4,fa:'دیتابیس و فضای ابری',en:'Databases & Cloud Storage'},
+  {id:5,fa:'مرورگر ابری',en:'Cloud Browsers'},
+  {id:6,fa:'ساب‌دامنه',en:'Subdomains'},
+  {id:7,fa:'پروکسی و اشتراک',en:'Proxies & Subscriptions'}
+];
+const STATUSES=['active','conditional','inactive'];
+const I18N={
+  fa:{
+    dir:'rtl',
+    pageTitle:'سروربوک | دایرکتوری سرویس‌های ابری Matrix Team',
+    pageDescription:'دایرکتوری دوزبانه‌ی سرویس‌های سرور، هاست، دیتابیس، مرورگر ابری، ساب‌دامنه و پروکسی؛ با وضعیت، محدودیت‌ها و راهکارهای عملی.',
+    brandLabel:'سروربوک — بازگشت به بالا',
+    brandName:'سروربوک',
+    navDirectory:'مشاهده فهرست',
+    langLabel:'انتخاب زبان',
+    skip:'رفتن به فهرست سرویس‌ها',
+    heroEyebrow:'فهرست منتخب سرویس‌های ابری',
+    heroLead:'سرویس ابری مناسب پروژه‌ات را',
+    heroAccent:'آگاهانه‌تر انتخاب کن.',
+    heroDesc:'همه‌ی سرویس‌های فهرست، از VPS و هاست تا دیتابیس، مرورگر ابری، ساب‌دامنه و پروکسی، یک‌جا در دسترس‌اند؛ وضعیت، محدودیت‌ها و راهکارهای عملی هر مدخل را مقایسه کن و انتخاب را ساده‌تر کن.',
+    heroBrowse:'مرور سرویس‌ها',
+    heroSafety:'نکات امنیتی',
+    statTotal:'سرویس در فهرست',
+    statActive:'فعال طبق منبع',
+    statConditional:'مشروط طبق منبع',
+    statGroups:'گروه اصلی',
+    warnTitle:'پیش از انتخاب بخوانید',
+    warnText:'اطلاعات و وضعیت‌ها از فایل ارسالی نقل شده‌اند و مستقلاً تأیید نشده‌اند. رایگان بودن، ظرفیت، قیمت، مدت و شرایط سرویس‌ها ممکن است تغییر کرده باشد و برچسب «فعال» تضمین سلامت یا در دسترس بودن نیست. پیش از ثبت‌نام یا پرداخت، شرایط رسمی سرویس را بررسی کنید.',
+    stepsLabel:'روش استفاده از فهرست',
+    step1Title:'بگرد و پیدا کن',
+    step1Text:'با نام سرویس، کاربرد یا بخشی از توضیحات جست‌وجو کن و با گروه و وضعیت، فهرست را دقیق‌تر کن.',
+    step2Title:'مقایسه کن',
+    step2Text:'بخش محدودیت‌ها و راهکارها را باز کن تا هزینه‌ها، سقف‌ها و نکات هر سرویس را کنار هم ببینی.',
+    step3Title:'با چشم باز انتخاب کن',
+    step3Text:'پیش از ثبت‌نام یا پرداخت، شرایط رسمی، مجوز استفاده و امنیت سرویس را در منبع اصلی بررسی کن.',
+    dirLabel:'کاوش در فهرست',
+    dirTitle:'فهرست سرویس‌های ابری',
+    dirSubtitle:'از سرور و هاست تا دیتابیس، مرورگر ابری، ساب‌دامنه و پروکسی؛ همه‌ی مدخل‌ها الزاماً سرور نیستند.',
+    searchPlaceholder:'جست‌وجو در نام، امکانات یا محدودیت‌ها…',
+    searchLabel:'جست‌وجو در فهرست سرویس‌ها',
+    filterGroups:'فیلتر بر اساس گروه',
+    filterStatus:'فیلتر بر اساس وضعیت',
+    filterStatusLabel:'وضعیت:',
+    allGroups:'همه گروه‌ها',
+    allStatuses:'همه وضعیت‌ها',
+    resetFilters:'حذف فیلترها',
+    detailsSummary:'محدودیت‌ها و راهکارها',
+    limitsTitle:'محدودیت‌ها',
+    solutionsTitle:'راهکارهای ذکرشده',
+    visitService:'مشاهده سرویس',
+    emptyTitle:'نتیجه‌ای پیدا نشد',
+    emptyText:'عبارت جست‌وجو یا فیلترها را تغییر بده و دوباره امتحان کن.',
+    safetyLabel:'استفاده مسئولانه',
+    safetyTitle:'امنیت و مسئولیت استفاده',
+    safetyLead:'سرویس رایگان به معنی بی‌خطر یا بی‌هزینه نیست. پیش از ورود اطلاعات حساس یا اجرای دستورها، شرایط و مجوز سرویس را بررسی کن.',
+    safety1Title:'اطلاعات را خودت بررسی کن',
+    safety1Text:'وضعیت‌ها، قیمت‌ها و ظرفیت‌ها از فایل ارسالی نقل شده‌اند و ممکن است تغییر کرده باشند. برچسب «فعال» تضمین در دسترس بودن یا سلامت سرویس نیست.',
+    safety2Title:'اسکریپت ناشناس اجرا نکن',
+    safety2Text:'منبع فایل درباره‌ی اسکریپت جعلی منتسب به Daytona با مسیر dxdgame/DAYTONA-VPS1/main/install.sh هشدار داده است؛ این اسکریپت مخفیانه sshx را اجرا می‌کند و دسترسی Root را در اختیار دیگران می‌گذارد. هرگز آن را اجرا نکن و فقط از منابع رسمی استفاده کن.',
+    safety3Title:'مرزهای مالی و قانونی را بشناس',
+    safety3Text:'فقط از روش‌های مجاز و مستند استفاده کن. پیش از ثبت کارت یا پرداخت، هزینه‌ها، شرایط استفاده و قوانین سرویس‌دهنده را بخوان و برای حساب‌های آزمایشی از اطلاعات حساس استفاده نکن.',
+    safetyNote:'این فهرست جای بررسی مستندات رسمی هر سرویس را نمی‌گیرد.',
+    footerDesc:'راهنمای دوزبانه‌ی Matrix Team برای مقایسه‌ی سرویس‌های ابری؛ برگرفته از منبع ارسالی و بدون تضمین صحت یا پایداری.',
+    footerDirectory:'فهرست سرویس‌ها',
+    footerSafety:'امنیت و مسئولیت',
+    footerTop:'بازگشت به بالا ↑',
+    footerNavLabel:'پیوندهای پانویس'
+  },
+  en:{
+    dir:'ltr',
+    pageTitle:'ServerBook | Matrix Team Cloud Services Directory',
+    pageDescription:'A bilingual directory of servers, hosting, databases, cloud browsers, subdomains, and proxies, with source status, limits, and practical workarounds.',
+    brandLabel:'ServerBook — back to top',
+    brandName:'ServerBook',
+    navDirectory:'Browse directory',
+    langLabel:'Choose language',
+    skip:'Skip to services',
+    heroEyebrow:'CURATED CLOUD DIRECTORY',
+    heroLead:'Find the right cloud service for your project',
+    heroAccent:'with confidence.',
+    heroDesc:'Every service in one place, from VPS and hosting to databases, cloud browsers, subdomains, and proxies. Compare each entry\'s status, limits, and practical workarounds to make a clearer choice.',
+    heroBrowse:'Explore services',
+    heroSafety:'Safety notes',
+    statTotal:'services listed',
+    statActive:'active per source',
+    statConditional:'conditional per source',
+    statGroups:'categories',
+    warnTitle:'Read before you choose',
+    warnText:'Details and statuses come from the supplied source and have not been independently verified. Free offers, capacity, pricing, duration, and terms may have changed, and an \'Active\' label is not a guarantee of safety or availability. Check the official terms before you sign up or pay.',
+    stepsLabel:'How to use this directory',
+    step1Title:'Search and filter',
+    step1Text:'Search by service name, use case, or a phrase from the description, then narrow the list by category and status.',
+    step2Title:'Compare the details',
+    step2Text:'Open the limits and workarounds section to compare costs, caps, and notes for each service side by side.',
+    step3Title:'Verify before you commit',
+    step3Text:'Before signing up or paying, check the official terms, permitted use, and security of the service at its source.',
+    dirLabel:'EXPLORE THE DIRECTORY',
+    dirTitle:'Cloud services directory',
+    dirSubtitle:'From servers and hosting to databases, cloud browsers, subdomains, and proxies. Not every entry is a server.',
+    searchPlaceholder:'Search names, features, or limits…',
+    searchLabel:'Search the service directory',
+    filterGroups:'Filter by category',
+    filterStatus:'Filter by status',
+    filterStatusLabel:'Status:',
+    allGroups:'All categories',
+    allStatuses:'All statuses',
+    resetFilters:'Clear filters',
+    detailsSummary:'Limits & workarounds',
+    limitsTitle:'Limits',
+    solutionsTitle:'Suggested workarounds',
+    visitService:'Visit service',
+    emptyTitle:'No services found',
+    emptyText:'Adjust your search or filters and try again.',
+    safetyLabel:'USE RESPONSIBLY',
+    safetyTitle:'Safety and responsible use',
+    safetyLead:'Free does not mean safe or cost-free. Before you share sensitive data or run commands, check the service\'s terms and permissions.',
+    safety1Title:'Verify the details yourself',
+    safety1Text:'Statuses, prices, and capacity come from the supplied source and may have changed. An \'Active\' label does not guarantee availability or safety.',
+    safety2Title:'Never run unknown scripts',
+    safety2Text:'The source warns about a fake Daytona script at dxdgame/DAYTONA-VPS1/main/install.sh. It secretly runs sshx and hands Root access to an attacker. Never run it; use official sources only.',
+    safety3Title:'Know the financial and legal limits',
+    safety3Text:'Use only documented, permitted methods. Before entering card details or paying, read the fees, terms of use, and provider rules, and keep sensitive data out of trial accounts.',
+    safetyNote:'This directory does not replace each service\'s official documentation.',
+    footerDesc:'Matrix Team\'s bilingual guide for comparing cloud services, based on the supplied source with no guarantee of accuracy or uptime.',
+    footerDirectory:'Directory',
+    footerSafety:'Safety',
+    footerTop:'Back to top ↑',
+    footerNavLabel:'Footer links'
+  }
+};
+const STATUS_LABELS={
+  fa:{active:'فعال طبق منبع',conditional:'مشروط طبق منبع',inactive:'غیرفعال طبق منبع'},
+  en:{active:'Active in source',conditional:'Conditional in source',inactive:'Inactive in source'}
+};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u064A\u0649]/g,'ی').replace(/\u0643/g,'ک').replace(/\u0629/g,'ه').replace(/[\u0623\u0625\u0622]/g,'ا').replace(/[\u200c\u200d\u200e\u200f\u0640\u064B-\u065F\u0670]/g,'').replace(/\s+/g,' ').trim();
+const locale=()=>lang==='fa'?'fa-IR':'en-US';
+const fmt=n=>Number(n).toLocaleString(locale());
+const localized=x=>{
+  if(lang==='fa')return x;
+  const en=x.en||{};
+  return {name:en.name||x.name,description:en.description||x.description,limits:en.limits||x.limits,solutions:en.solutions||x.solutions};
+};
+const groupLabel=id=>{const g=GROUPS.find(item=>item.id===Number(id));return g?g[lang]:''};
+const statusLabel=s=>(STATUS_LABELS[lang]&&STATUS_LABELS[lang][s])||s;
+const searchEl=$('#search'),gridEl=$('#grid'),groupsEl=$('#groups'),statusesEl=$('#statuses'),countEl=$('#count'),resetEl=$('#reset');
+let lang='fa',group='all',status='all',query='';
+const openIds=new Set();
+let searchIndex=[];
+
+function buildIndex(){
+  searchIndex=DATA.map(x=>{
+    const t=localized(x);
+    return norm([x.name,t.name,x.url,t.description,t.limits,t.solutions,groupLabel(x.group),statusLabel(x.status)].join(' '));
+  });
+}
+function matches(index){
+  if(!query)return true;
+  if(index.includes(query))return true;
+  const tight=query.replace(/ /g,'');
+  if(tight&&index.replace(/ /g,'').includes(tight))return true;
+  return query.split(' ').every(token=>index.includes(token));
+}
+function countText(shown,total){
+  return lang==='fa'
+    ?`<b>${fmt(shown)}</b> سرویس از <b>${fmt(total)}</b> سرویس نمایش داده می‌شود`
+    :`Showing <b>${fmt(shown)}</b> of <b>${fmt(total)}</b> services`;
+}
+function totalForGroup(id){return id==='all'?DATA.length:DATA.filter(x=>x.group===Number(id)).length}
+function totalForStatus(value){return value==='all'?DATA.length:DATA.filter(x=>x.status===value).length}
+
+function renderFilters(){
+  const t=I18N[lang];
+  const groupButtons=[{id:'all',label:t.allGroups},...GROUPS.map(g=>({id:g.id,label:g[lang]}))];
+  groupsEl.innerHTML=groupButtons.map(item=>`<button type="button" class="chip" data-group="${item.id}" aria-pressed="${String(group)===String(item.id)}"><span>${esc(item.label)}</span><span class="chip-count">${fmt(totalForGroup(item.id))}</span></button>`).join('');
+  const statusButtons=[{id:'all',label:t.allStatuses},...STATUSES.map(value=>({id:value,label:statusLabel(value)}))];
+  statusesEl.innerHTML=statusButtons.map(item=>`<button type="button" class="chip" data-status="${item.id}" aria-pressed="${status===item.id}"><span>${esc(item.label)}</span><span class="chip-count">${fmt(totalForStatus(item.id))}</span></button>`).join('');
+}
+function syncFilters(){
+  groupsEl.querySelectorAll('[data-group]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.group===String(group))));
+  statusesEl.querySelectorAll('[data-status]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.status===status)));
+}
+function safeUrl(raw){
+  try{
+    const u=new URL(raw);
+    if(!['http:','https:'].includes(u.protocol))return null;
+    return {href:u.href,domain:u.hostname.replace(/^www\./,'')};
+  }catch(e){return null}
+}
+function renderCard(x){
+  const t=I18N[lang],text=localized(x),url=safeUrl(x.url);
+  const monogram=text.name.replace(/[^\p{L}\p{N}]/gu,'').slice(0,2).toUpperCase()||'#'+x.id;
+  const visitAria=lang==='fa'?`باز کردن سایت ${text.name} در زبانه جدید`:`Open ${text.name} in a new tab`;
+  return `<article class="card" data-id="${x.id}">
+    <div class="card-top">
+      <span class="icon" aria-hidden="true">${esc(monogram)}</span>
+      <div class="title"><h3 dir="auto">${esc(text.name)}</h3>${url?`<span class="domain">${esc(url.domain)}</span>`:''}</div>
+    </div>
+    <div class="tags"><span class="tag">${esc(groupLabel(x.group))}</span><span class="tag status-${esc(x.status)}">${esc(statusLabel(x.status))}</span></div>
+    <p class="desc">${esc(text.description)}</p>
+    <details class="details" data-id="${x.id}"${openIds.has(x.id)?' open':''}>
+      <summary><span>${esc(t.detailsSummary)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="details-body"><h4>${esc(t.limitsTitle)}</h4><p>${esc(text.limits)}</p><h4>${esc(t.solutionsTitle)}</h4><p>${esc(text.solutions)}</p></div>
+    </details>
+    <div class="foot">${url?`<a class="visit" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(visitAria)}">${esc(t.visitService)} <span aria-hidden="true">↗</span></a>`:''}<span class="number">#${String(x.id).padStart(2,'0')}</span></div>
+  </article>`;
+}
+function render(){
+  const t=I18N[lang];
+  const result=DATA.filter((x,i)=>(group==='all'||x.group===Number(group))&&(status==='all'||x.status===status)&&matches(searchIndex[i]||''));
+  countEl.innerHTML=countText(result.length,DATA.length);
+  resetEl.hidden=!(group!=='all'||status!=='all'||query);
+  gridEl.innerHTML=result.length?result.map(renderCard).join(''):`<div class="empty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg><h3>${esc(t.emptyTitle)}</h3><p>${esc(t.emptyText)}</p><button class="reset" type="button" data-reset>${esc(t.resetFilters)}</button></div>`;
+}
+function updateStats(){
+  const values={total:DATA.length,active:DATA.filter(x=>x.status==='active').length,conditional:DATA.filter(x=>x.status==='conditional').length,groups:new Set(DATA.map(x=>x.group)).size};
+  document.querySelectorAll('[data-stat]').forEach(el=>{el.textContent=fmt(values[el.dataset.stat]||0)});
+}
+function applyLanguage(){
+  const t=I18N[lang];
+  document.documentElement.lang=lang;
+  document.documentElement.dir=t.dir;
+  document.title=t.pageTitle;
+  const metaDesc=document.querySelector('meta[name="description"]');
+  if(metaDesc)metaDesc.content=t.pageDescription;
+  const ogTitle=document.querySelector('meta[property="og:title"]');
+  if(ogTitle)ogTitle.content=t.pageTitle;
+  const ogDesc=document.querySelector('meta[property="og:description"]');
+  if(ogDesc)ogDesc.content=t.pageDescription;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(key in t)el.textContent=t[key]});
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{const key=el.dataset.i18nPlaceholder;if(key in t)el.placeholder=t[key]});
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{const key=el.dataset.i18nAria;if(key in t)el.setAttribute('aria-label',t[key])});
+  document.querySelectorAll('[data-lang]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.lang===lang)));
+}
+function setLanguage(next,persist=true){
+  lang=next==='en'?'en':'fa';
+  applyLanguage();
+  buildIndex();
+  renderFilters();
+  updateStats();
+  render();
+  if(persist){try{localStorage.setItem('serverbook-lang',lang)}catch(e){}}
+}
+function resetAll(){
+  group='all';status='all';query='';searchEl.value='';
+  syncFilters();render();searchEl.focus();
+}
+
+groupsEl.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-group]');if(!btn)return;
+  group=btn.dataset.group;syncFilters();render();
+});
+statusesEl.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-status]');if(!btn)return;
+  status=btn.dataset.status;syncFilters();render();
+});
+searchEl.addEventListener('input',e=>{query=norm(e.target.value);render()});
+resetEl.addEventListener('click',resetAll);
+gridEl.addEventListener('click',e=>{if(e.target.closest('[data-reset]'))resetAll()});
+gridEl.addEventListener('toggle',e=>{
+  const details=e.target.closest&&e.target.closest('details[data-id]');if(!details)return;
+  const id=Number(details.dataset.id);
+  if(details.open)openIds.add(id);else openIds.delete(id);
+},true);
+document.querySelectorAll('[data-lang]').forEach(btn=>btn.addEventListener('click',()=>{
+  if(btn.dataset.lang!==lang)setLanguage(btn.dataset.lang);
+}));
+document.addEventListener('keydown',e=>{
+  if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey)return;
+  const tag=(e.target.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea'||e.target.isContentEditable)return;
+  e.preventDefault();searchEl.focus();
+});
+let savedLang='fa';
+try{const saved=localStorage.getItem('serverbook-lang');if(saved==='fa'||saved==='en')savedLang=saved}catch(e){}
+setLanguage(savedLang,false);
+</script>
+</body>
+</html>
