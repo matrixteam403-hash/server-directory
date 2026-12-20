@@ -10,7 +10,20 @@
 <meta property="og:title" content="سروربوک | دایرکتوری سرویس‌های ابری Matrix Team">
 <meta property="og:description" content="دایرکتوری دوزبانه‌ی سرویس‌های سرور، هاست، دیتابیس، مرورگر ابری، ساب‌دامنه و پروکسی؛ با وضعیت، محدودیت‌ها و راهکارهای عملی.">
 <meta property="og:url" content="https://matrixteam.cv/server-directory/">
+<meta property="og:image" content="https://matrixteam.cv/server-directory/screenshot.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="700">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="سروربوک | دایرکتوری سرویس‌های ابری Matrix Team">
+<meta name="twitter:description" content="دایرکتوری دوزبانه‌ی سرویس‌های سرور، هاست، دیتابیس، مرورگر ابری، ساب‌دامنه و پروکسی؛ با وضعیت، محدودیت‌ها و راهکارهای عملی.">
+<meta name="twitter:image" content="https://matrixteam.cv/server-directory/screenshot.png">
 <link rel="canonical" href="https://matrixteam.cv/server-directory/">
+<link rel="alternate" hreflang="fa-IR" href="https://matrixteam.cv/server-directory/">
+<link rel="alternate" hreflang="en" href="https://matrixteam.cv/server-directory/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://matrixteam.cv/server-directory/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ServerBook","alternateName":"سروربوک","url":"https://matrixteam.cv/server-directory/","inLanguage":["fa-IR","en"],"description":"دایرکتوری دوزبانه‌ی سرویس‌های ابری Matrix Team","publisher":{"@type":"Organization","name":"Matrix Team","url":"https://matrixteam.cv/"}}</script>
 <title>سروربوک | دایرکتوری سرویس‌های ابری Matrix Team</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Vazirmatn-latin-arabic.woff2" as="font" type="font/woff2" crossorigin>
@@ -128,7 +141,7 @@ img,svg{display:block}
 }
 .mark:hover{transform:rotate(0);border-color:#b53343}
 .mark svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8}
-.brand{display:flex;flex-direction:column;min-width:0;line-height:1.35;text-align:start}
+.brand{display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:42px;line-height:1.35;text-align:start}
 .brand strong{font-size:17px;font-weight:800;color:#fff;letter-spacing:-.01em;white-space:nowrap}
 .brand small{
   display:block;
@@ -169,7 +182,7 @@ img,svg{display:block}
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  min-height:30px;
+  min-height:32px;
   border:0;
   background:transparent;
   color:var(--muted);
@@ -583,7 +596,8 @@ img,svg{display:block}
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  padding:2px 0;
+  min-height:32px;
+  padding:4px 0;
   border-radius:6px;
   color:var(--accent-text);
   font-size:12px;
@@ -599,6 +613,8 @@ img,svg{display:block}
 .details-body{padding-top:3px}
 .details h4{margin:14px 0 3px;color:#f2eef0;font-size:11px;font-weight:700;line-height:1.7}
 .details p{margin:0;white-space:pre-line;color:#bdb6b8;font-size:11.5px;line-height:1.95;overflow-wrap:anywhere}
+.details p a{color:var(--accent-text);text-decoration:underline;text-underline-offset:2px}
+.details p a:hover{color:#ffb0b8}
 .foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}
 .visit{
   display:inline-flex;
@@ -631,6 +647,37 @@ img,svg{display:block}
 .empty h3{margin:0 0 5px;color:#fff;font-size:15px;font-weight:700}
 .empty p{margin:0 auto 16px;max-width:410px;color:var(--muted);font-size:12px}
 .empty .reset{min-height:38px}
+.no-script{margin:18px 0 0;padding:14px 16px;border:1px dashed var(--border-strong);border-radius:12px;color:var(--text-soft);font-size:12.5px}
+.active-filters{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 13px}
+.active-filter{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  max-width:100%;
+  padding:3px 4px 3px 10px;
+  border-radius:8px;
+  border:1px solid rgba(255,107,120,.28);
+  background:var(--accent-soft);
+  color:#f1e9ea;
+  font-size:11px;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+.active-filter-key{color:var(--accent-text);font-weight:700;flex:none}
+.active-filter-x{
+  width:26px;
+  height:26px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border:0;
+  border-radius:6px;
+  background:transparent;
+  color:#ffb3ba;
+  transition:background .2s ease,color .2s ease;
+}
+.active-filter-x:hover{background:rgba(255,107,120,.18);color:#fff}
+.active-filter-x svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 
 /* Safety */
 .security{
@@ -657,7 +704,7 @@ img,svg{display:block}
 .footer-brand strong{display:block;margin-bottom:6px;color:#fff;font-size:14.5px;font-weight:700}
 .footer-brand p{margin:0;line-height:1.9}
 .footer-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px}
-.footer-links a{padding:4px 0;color:#d1cacc;transition:color .2s ease}
+.footer-links a{display:inline-flex;align-items:center;min-height:32px;padding:4px 0;color:#d1cacc;transition:color .2s ease}
 .footer-links a:hover{color:var(--accent-text)}
 
 /* English typography */
@@ -844,7 +891,9 @@ html[lang=en] .intro p{line-height:1.68}
       <p class="count" id="count" aria-live="polite"></p>
       <button class="reset" id="reset" type="button" hidden data-i18n="resetFilters">حذف فیلترها</button>
     </div>
+    <div class="active-filters" id="active-filters" hidden></div>
     <div class="grid" id="grid"></div>
+    <noscript><p class="no-script" data-i18n="noScript">برای دیدن فهرست سرویس‌ها، جاوااسکریپت مرورگر را روشن کنید.</p></noscript>
   </section>
 
   <section class="security" id="safety" aria-labelledby="safety-title">
@@ -931,6 +980,12 @@ const I18N={
     allGroups:'همه گروه‌ها',
     allStatuses:'همه وضعیت‌ها',
     resetFilters:'حذف فیلترها',
+    activeSearch:'جست‌وجو:',
+    activeGroup:'گروه:',
+    activeStatus:'وضعیت:',
+    clearGroup:'پاک کردن فیلتر گروه',
+    clearStatus:'پاک کردن فیلتر وضعیت',
+    noScript:'برای دیدن فهرست سرویس‌ها، جاوااسکریپت مرورگر را روشن کنید.',
     detailsSummary:'محدودیت‌ها و راهکارها',
     limitsTitle:'محدودیت‌ها',
     solutionsTitle:'راهکارهای ذکرشده',
@@ -996,6 +1051,12 @@ const I18N={
     allGroups:'All categories',
     allStatuses:'All statuses',
     resetFilters:'Clear filters',
+    activeSearch:'Search:',
+    activeGroup:'Category:',
+    activeStatus:'Status:',
+    clearGroup:'Clear category filter',
+    clearStatus:'Clear status filter',
+    noScript:'Turn on JavaScript in your browser to see the service list.',
     detailsSummary:'Limits & workarounds',
     limitsTitle:'Limits',
     solutionsTitle:'Suggested workarounds',
@@ -1029,22 +1090,21 @@ const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/
 const locale=()=>lang==='fa'?'fa-IR':'en-US';
 const fmt=n=>Number(n).toLocaleString(locale());
 const localized=x=>{
-  if(lang==='fa')return x;
+  if(lang==='fa')return {name:x.name,description:x.description,limits:x.limits,solutions:x.solutions};
   const en=x.en||{};
   return {name:en.name||x.name,description:en.description||x.description,limits:en.limits||x.limits,solutions:en.solutions||x.solutions};
 };
 const groupLabel=id=>{const g=GROUPS.find(item=>item.id===Number(id));return g?g[lang]:''};
 const statusLabel=s=>(STATUS_LABELS[lang]&&STATUS_LABELS[lang][s])||s;
-const searchEl=$('#search'),gridEl=$('#grid'),groupsEl=$('#groups'),statusesEl=$('#statuses'),countEl=$('#count'),resetEl=$('#reset'),clearEl=$('#search-clear');
+const searchEl=$('#search'),gridEl=$('#grid'),groupsEl=$('#groups'),statusesEl=$('#statuses'),countEl=$('#count'),resetEl=$('#reset'),clearEl=$('#search-clear'),activeEl=$('#active-filters');
 let lang='fa',group='all',status='all',query='';
 const openIds=new Set();
 let searchIndex=[];
 
 function buildIndex(){
   searchIndex=DATA.map(x=>{
-    const t=localized(x);
-    const en=x.en||{};
-    return norm([x.name,t.name,en.name,x.url,x.description,t.description,en.description,x.limits,t.limits,en.limits,x.solutions,t.solutions,en.solutions,groupLabel(x.group),GROUPS.find(g=>g.id===x.group)&&GROUPS.find(g=>g.id===x.group).fa,GROUPS.find(g=>g.id===x.group)&&GROUPS.find(g=>g.id===x.group).en,statusLabel(x.status),STATUS_LABELS.fa[x.status],STATUS_LABELS.en[x.status]].join(' '));
+    const g=GROUPS.find(item=>item.id===x.group);
+    return norm([x.name,x.en&&x.en.name,x.url,x.description,x.en&&x.en.description,x.limits,x.en&&x.en.limits,x.solutions,x.en&&x.en.solutions,g&&g.fa,g&&g.en,STATUS_LABELS.fa[x.status],STATUS_LABELS.en[x.status]].join(' '));
   });
 }
 function matches(index){
@@ -1059,15 +1119,22 @@ function countText(shown,total){
     ?`<b>${fmt(shown)}</b> سرویس از <b>${fmt(total)}</b> سرویس نمایش داده می‌شود`
     :`Showing <b>${fmt(shown)}</b> of <b>${fmt(total)}</b> services`;
 }
-function totalForGroup(id){return id==='all'?DATA.length:DATA.filter(x=>x.group===Number(id)).length}
-function totalForStatus(value){return value==='all'?DATA.length:DATA.filter(x=>x.status===value).length}
+function countWith(patch){
+  const g=patch.group!==undefined?patch.group:group;
+  const s=patch.status!==undefined?patch.status:status;
+  return DATA.filter((x,i)=>(g==='all'||x.group===Number(g))&&(s==='all'||x.status===s)&&matches(searchIndex[i]||'')).length;
+}
 
 function renderFilters(){
   const t=I18N[lang];
   const groupButtons=[{id:'all',label:t.allGroups},...GROUPS.map(g=>({id:g.id,label:g[lang]}))];
-  groupsEl.innerHTML=groupButtons.map(item=>`<button type="button" class="chip" data-group="${item.id}" aria-pressed="${String(group)===String(item.id)}"><span>${esc(item.label)}</span><span class="chip-count">${fmt(totalForGroup(item.id))}</span></button>`).join('');
+  groupsEl.innerHTML=groupButtons.map(item=>`<button type="button" class="chip" data-group="${item.id}" aria-pressed="${String(group)===String(item.id)}"><span>${esc(item.label)}</span><span class="chip-count">${fmt(countWith({group:item.id}))}</span></button>`).join('');
   const statusButtons=[{id:'all',label:t.allStatuses},...STATUSES.map(value=>({id:value,label:statusLabel(value)}))];
-  statusesEl.innerHTML=statusButtons.map(item=>`<button type="button" class="chip" data-status="${item.id}" aria-pressed="${status===item.id}"><span>${esc(item.label)}</span><span class="chip-count">${fmt(totalForStatus(item.id))}</span></button>`).join('');
+  statusesEl.innerHTML=statusButtons.map(item=>`<button type="button" class="chip" data-status="${item.id}" aria-pressed="${status===item.id}"><span>${esc(item.label)}</span><span class="chip-count">${fmt(countWith({status:item.id}))}</span></button>`).join('');
+}
+function updateChipCounts(){
+  groupsEl.querySelectorAll('[data-group] .chip-count').forEach(el=>{el.textContent=fmt(countWith({group:el.parentElement.dataset.group}))});
+  statusesEl.querySelectorAll('[data-status] .chip-count').forEach(el=>{el.textContent=fmt(countWith({status:el.parentElement.dataset.status}))});
 }
 function syncFilters(){
   groupsEl.querySelectorAll('[data-group]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.group===String(group))));
@@ -1080,6 +1147,12 @@ function safeUrl(raw){
     return {href:u.href,domain:u.hostname.replace(/^www\./,'')};
   }catch(e){return null}
 }
+const linkify=s=>esc(s).replace(/(https?:\/\/[^\s<]+)/g,url=>{
+  const trail=url.match(/[)\].,،؛;:!؟?]+$/);
+  const tail=trail?trail[0]:'';
+  const clean=tail?url.slice(0,-tail.length):url;
+  return `<a href="${clean.replace(/"/g,'%22')}" target="_blank" rel="noopener noreferrer">${clean}</a>${tail}`;
+});
 function renderCard(x){
   const t=I18N[lang],text=localized(x),url=safeUrl(x.url);
   const monogram=text.name.replace(/[^\p{L}\p{N}]/gu,'').slice(0,2).toUpperCase()||'#'+x.id;
@@ -1093,7 +1166,7 @@ function renderCard(x){
     <p class="desc">${esc(text.description)}</p>
     <details class="details" data-id="${x.id}"${openIds.has(x.id)?' open':''}>
       <summary><span>${esc(t.detailsSummary)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <div class="details-body"><h4>${esc(t.limitsTitle)}</h4><p>${esc(text.limits)}</p><h4>${esc(t.solutionsTitle)}</h4><p>${esc(text.solutions)}</p></div>
+      <div class="details-body"><h4>${esc(t.limitsTitle)}</h4><p>${linkify(text.limits)}</p><h4>${esc(t.solutionsTitle)}</h4><p>${linkify(text.solutions)}</p></div>
     </details>
     <div class="foot">${url?`<a class="visit" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(visitAria)}">${esc(t.visitService)} <span aria-hidden="true">↗</span></a>`:''}<span class="number">#${String(x.id).padStart(2,'0')}</span></div>
   </article>`;
@@ -1102,8 +1175,44 @@ function render(){
   const t=I18N[lang];
   const result=DATA.filter((x,i)=>(group==='all'||x.group===Number(group))&&(status==='all'||x.status===status)&&matches(searchIndex[i]||''));
   countEl.innerHTML=countText(result.length,DATA.length);
-  resetEl.hidden=!(group!=='all'||status!=='all'||query);
-  gridEl.innerHTML=result.length?result.map(renderCard).join(''):`<div class="empty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg><h3>${esc(t.emptyTitle)}</h3><p>${esc(t.emptyText)}</p><button class="reset" type="button" data-reset>${esc(t.resetFilters)}</button></div>`;
+  const hasFilter=group!=='all'||status!=='all'||!!query;
+  resetEl.hidden=!hasFilter;
+  if(activeEl){
+    const parts=[];
+    if(query)parts.push(`<span class="active-filter"><span class="active-filter-key">${esc(t.activeSearch)}</span> ${esc((searchEl.value||'').trim())}<button type="button" class="active-filter-x" data-clear="search" aria-label="${esc(t.clearSearch)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`);
+    if(group!=='all')parts.push(`<span class="active-filter"><span class="active-filter-key">${esc(t.activeGroup)}</span> ${esc(groupLabel(group))}<button type="button" class="active-filter-x" data-clear="group" aria-label="${esc(t.clearGroup)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`);
+    if(status!=='all')parts.push(`<span class="active-filter"><span class="active-filter-key">${esc(t.activeStatus)}</span> ${esc(statusLabel(status))}<button type="button" class="active-filter-x" data-clear="status" aria-label="${esc(t.clearStatus)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`);
+    activeEl.innerHTML=parts.join('');
+    activeEl.hidden=!parts.length;
+  }
+  syncUrl();
+  clearTimeout(render.timer);
+  render.timer=setTimeout(()=>{
+    gridEl.innerHTML=result.length?result.map(renderCard).join(''):`<div class="empty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg><h3>${esc(t.emptyTitle)}</h3><p>${esc(t.emptyText)}</p><button class="reset" type="button" data-reset>${esc(t.resetFilters)}</button></div>`;
+  },0);
+}
+function syncUrl(){
+  try{
+    const params=new URLSearchParams();
+    if(query)params.set('q',(searchEl.value||'').trim());
+    if(group!=='all')params.set('group',String(group));
+    if(status!=='all')params.set('status',status);
+    const qs=params.toString();
+    history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);
+  }catch(e){}
+}
+function readUrl(){
+  try{
+    const params=new URLSearchParams(location.search);
+    const q=params.get('q');
+    if(q){searchEl.value=q;query=norm(q)}
+    const g=params.get('group');
+    if(g&&GROUPS.some(item=>String(item.id)===g))group=g;
+    const s=params.get('status');
+    if(s&&STATUSES.includes(s))status=s;
+    const l=params.get('lang');
+    if((l==='fa'||l==='en')&&l!==savedLang)savedLang=l;
+  }catch(e){}
 }
 function updateStats(){
   const values={total:DATA.length,active:DATA.filter(x=>x.status==='active').length,conditional:DATA.filter(x=>x.status==='conditional').length,groups:new Set(DATA.map(x=>x.group)).size};
@@ -1120,6 +1229,12 @@ function applyLanguage(){
   if(ogTitle)ogTitle.content=t.pageTitle;
   const ogDesc=document.querySelector('meta[property="og:description"]');
   if(ogDesc)ogDesc.content=t.pageDescription;
+  const ogLocale=document.querySelector('meta[property="og:locale"]');
+  if(ogLocale)ogLocale.content=lang==='fa'?'fa_IR':'en_US';
+  document.querySelectorAll('meta[name="twitter:title"]').forEach(el=>{el.content=t.pageTitle});
+  document.querySelectorAll('meta[name="twitter:description"]').forEach(el=>{el.content=t.pageDescription});
+  const ld=document.querySelector('script[type="application/ld+json"]');
+  if(ld){try{const j=JSON.parse(ld.textContent);j.description=t.pageDescription;j.inLanguage=lang==='fa'?'fa-IR':'en';ld.textContent=JSON.stringify(j)}catch(e){}}
   document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(key in t)el.textContent=t[key]});
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{const key=el.dataset.i18nPlaceholder;if(key in t)el.placeholder=t[key]});
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>{const key=el.dataset.i18nAria;if(key in t)el.setAttribute('aria-label',t[key])});
@@ -1144,14 +1259,25 @@ function resetAll(){
 
 groupsEl.addEventListener('click',e=>{
   const btn=e.target.closest('[data-group]');if(!btn)return;
-  group=btn.dataset.group;syncFilters();render();
+  group=group===btn.dataset.group&&btn.dataset.group!=='all'?'all':btn.dataset.group;syncFilters();updateChipCounts();render();
 });
 statusesEl.addEventListener('click',e=>{
   const btn=e.target.closest('[data-status]');if(!btn)return;
-  status=btn.dataset.status;syncFilters();render();
+  status=status===btn.dataset.status&&btn.dataset.status!=='all'?'all':btn.dataset.status;syncFilters();updateChipCounts();render();
 });
-searchEl.addEventListener('input',e=>{query=norm(e.target.value);syncClear();render()});
-if(clearEl)clearEl.addEventListener('click',()=>{searchEl.value='';query='';syncClear();render();searchEl.focus()});
+searchEl.addEventListener('input',e=>{query=norm(e.target.value);syncClear();updateChipCounts();render()});
+searchEl.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(searchEl.value){e.preventDefault();searchEl.value='';query='';syncClear();updateChipCounts();render()}
+});
+if(clearEl)clearEl.addEventListener('click',()=>{searchEl.value='';query='';syncClear();updateChipCounts();render();searchEl.focus()});
+if(activeEl)activeEl.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-clear]');if(!btn)return;
+  if(btn.dataset.clear==='search'){searchEl.value='';query='';syncClear();searchEl.focus()}
+  else if(btn.dataset.clear==='group'){group='all';const chip=groupsEl.querySelector('[data-group="all"]');if(chip)chip.focus()}
+  else {status='all';const chip=statusesEl.querySelector('[data-status="all"]');if(chip)chip.focus()}
+  syncFilters();updateChipCounts();render();
+});
 resetEl.addEventListener('click',resetAll);
 gridEl.addEventListener('click',e=>{if(e.target.closest('[data-reset]'))resetAll()});
 gridEl.addEventListener('toggle',e=>{
@@ -1168,8 +1294,13 @@ document.addEventListener('keydown',e=>{
   if(tag==='input'||tag==='textarea'||e.target.isContentEditable)return;
   e.preventDefault();searchEl.focus();
 });
+window.addEventListener('popstate',()=>{
+  group='all';status='all';query='';searchEl.value='';
+  readUrl();syncFilters();syncClear();updateChipCounts();render();
+});
 let savedLang='fa';
 try{const saved=localStorage.getItem('serverbook-lang');if(saved==='fa'||saved==='en')savedLang=saved}catch(e){}
+readUrl();
 setLanguage(savedLang,false);
 </script>
 </body>
