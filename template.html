@@ -1489,6 +1489,10 @@ function render(){
   syncFavFilter();
   },0);
 }
+let urlStateKey=null;
+function currentUrlKey(){
+  return JSON.stringify([query,(searchEl.value||'').trim(),group,status,sortBy,favOnly]);
+}
 function syncUrl(){
   try{
     const params=new URLSearchParams();
@@ -1496,8 +1500,13 @@ function syncUrl(){
     if(group!=='all')params.set('group',String(group));
     if(status!=='all')params.set('status',status);
     if(sortBy!=='default')params.set('sort',sortBy);
+    if(favOnly)params.set('fav','1');
     const qs=params.toString();
-    history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);
+    const href=location.pathname+(qs?'?'+qs:'')+location.hash;
+    const key=currentUrlKey();
+    if(urlStateKey!==null&&key!==urlStateKey)history.pushState({sb:1},'',href);
+    else history.replaceState({sb:1},'',href);
+    urlStateKey=key;
   }catch(e){}
 }
 function readUrl(){
@@ -1513,6 +1522,7 @@ function readUrl(){
     if(so&&SORTS.includes(so))sortBy=so;
     const l=params.get('lang');
     if((l==='fa'||l==='en')&&l!==savedLang)savedLang=l;
+    if(params.get('fav')==='1')favOnly=true;
   }catch(e){}
 }
 function updateStats(){
@@ -1697,7 +1707,9 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('popstate',()=>{
   group='all';status='all';query='';sortBy='default';favOnly=false;searchEl.value='';
-  readUrl();if(sortEl)sortEl.value=sortBy;syncFilters();syncClear();updateChipCounts();renderAnimated(render);
+  readUrl();if(sortEl)sortEl.value=sortBy;syncFilters();syncClear();updateChipCounts();
+  urlStateKey=currentUrlKey();
+  renderAnimated(render);
 });
 const toTop=$('#to-top');
 if(toTop){
@@ -1724,6 +1736,8 @@ if(toTop){
 let savedLang='fa';
 try{const saved=localStorage.getItem('serverbook-lang');if(saved==='fa'||saved==='en')savedLang=saved}catch(e){}
 readUrl();
+try{history.replaceState({sb:1},'',location.href)}catch(e){}
+urlStateKey=currentUrlKey();
 setLanguage(savedLang,false);
 if(sortEl)sortEl.value=sortBy;
 focusService(); // deep link on load: open the card from #svc-N
