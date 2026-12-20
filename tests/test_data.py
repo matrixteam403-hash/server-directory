@@ -85,7 +85,7 @@ class Tests(unittest.TestCase):
         self.assertIn("if(so&&SORTS.includes(so))sortBy=so;", self.index)
         values = re.findall(r'<option value="([^"]+)" data-i18n="sort', self.index)
         self.assertEqual(values, ["default", "name", "status", "group"])
-        self.assertIn("status:0,conditional:1,inactive:2", self.index.replace(" ", ""))
+        self.assertIn("active:0,conditional:1,inactive:2", self.index.replace(" ", ""))
 
     def test_page_shell_and_assets(self):
         self.assertTrue(self.index.lstrip().lower().startswith("<!doctype html>"))
