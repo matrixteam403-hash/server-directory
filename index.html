@@ -814,6 +814,22 @@ html[lang=en] .intro p{line-height:1.68}
   html{scroll-behavior:auto!important}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+@media(forced-colors:active){
+  .chip[aria-pressed=true],.btn-primary{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}
+  .chip[aria-pressed=true] .chip-count{background:transparent;color:HighlightText}
+}
+@media print{
+  .header,.skip-link,.visual,.hero-tags,.hero-links,.hero-stats,.toolbar,.active-filters,.results-bar .reset,.footer{display:none!important}
+  body{background:#fff!important;color:#000!important}
+  .wrap{width:100%!important}
+  .hero,.card,.guide,.intro article,.panel{border:1px solid #777!important;box-shadow:none!important;background:#fff!important;color:#000!important;break-inside:avoid}
+  .grid{grid-template-columns:1fr 1fr!important;gap:8px!important}
+  details{display:block}
+  details>[hidden],details:not([open]) .details-body{display:block!important}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:9px;color:#444;word-break:break-all}
+  .hero h1 em{color:#000!important}
+  h1{font-size:24px!important}
+}
 </style>
 </head>
 <body id="top">
@@ -826,7 +842,7 @@ html[lang=en] .intro p{line-height:1.68}
       </span>
       <span class="brand-text">
         <strong data-i18n="brandName">سروربوک</strong>
-        <small>MATRIX TEAM · SERVER DIRECTORY</small>
+        <small lang="en" dir="ltr">MATRIX TEAM · SERVER DIRECTORY</small>
       </span>
     </a>
     <div class="header-actions">
@@ -884,7 +900,8 @@ html[lang=en] .intro p{line-height:1.68}
     </div>
   </aside>
 
-  <section class="intro" aria-label="روش استفاده از فهرست" data-i18n-aria="stepsLabel">
+  <section class="intro" aria-labelledby="steps-title">
+    <h2 class="sr-only" id="steps-title" data-i18n="stepsLabel">روش استفاده از فهرست</h2>
     <article>
       <span class="step-num" aria-hidden="true">01</span>
       <div><h3 data-i18n="step1Title">بگرد و پیدا کن</h3><p data-i18n="step1Text">با نام سرویس، کاربرد یا بخشی از توضیحات جست‌وجو کن و با گروه و وضعیت، فهرست را دقیق‌تر کن.</p></div>
