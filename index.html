@@ -526,6 +526,21 @@ img,svg{display:block}
   transition:border-color .2s ease,color .2s ease,background .2s ease;
 }
 .reset:hover{border-color:var(--accent-text);background:var(--accent-soft);color:#fff}
+.share{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:5px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#d8d1d2;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;transition:border-color .2s ease,color .2s ease,background .2s ease}
+.share svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.share:hover{border-color:var(--accent-text);background:var(--accent-soft);color:#fff}
+.share.copied{border-color:rgba(110,231,191,.45);color:#8ceccb}
+.chip-fav{gap:6px;margin-inline-start:auto}
+.chip-fav svg{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.chip-fav[aria-pressed="true"]{border-color:rgba(244,192,106,.45);background:rgba(244,192,106,.12);color:#f6cd88}
+.chip-fav[aria-pressed="true"] svg{fill:currentColor}
+.fav-btn{display:inline-flex;align-items:center;justify-content:center;min-width:24px;min-height:24px;padding:0;border:0;border-radius:6px;background:none;color:#8d8587;cursor:pointer;transition:color .18s ease,transform .18s ease}
+.fav-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.fav-btn:hover{color:#f6cd88}
+.fav-btn.on{color:#f6cd88}
+.fav-btn.on svg{fill:currentColor}
+.fav-btn:active{transform:scale(.88)}
+@media(pointer:coarse){.fav-btn{min-width:44px;min-height:44px}}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .card{
   position:relative;
@@ -617,8 +632,12 @@ img,svg{display:block}
 .details p a{padding-block:4px;margin-block:-4px}
 .details h4{margin:14px 0 3px;color:#f2eef0;font-size:11px;font-weight:700;line-height:1.7}
 .details p{margin:0;white-space:pre-line;color:#bdb6b8;font-size:11.5px;line-height:1.95;overflow-wrap:anywhere}
-.details p a{color:var(--accent-text);text-decoration:underline;text-underline-offset:2px}
-.details p a:hover{color:#ffb0b8}
+.details p a,.points a{color:var(--accent-text);text-decoration:underline;text-underline-offset:2px}
+.details p a:hover,.points a:hover{color:#ffb0b8}
+.points{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;color:#bdb6b8;font-size:11.5px;line-height:1.85;overflow-wrap:anywhere}
+.points li{position:relative;padding-inline-start:15px}
+.points li::before{content:"";position:absolute;inset-inline-start:3px;top:.74em;width:4px;height:4px;border-radius:50%;background:var(--accent-text);opacity:.75}
+.points a{padding-block:4px;margin-block:-4px}
 .foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px}
 .visit{
   display:inline-flex;
@@ -973,6 +992,7 @@ html[dir=rtl] .sort{padding:5px 10px 5px 28px;background-position:left 8px cente
       <div class="filter-row">
         <span class="filter-label" data-i18n="filterStatusLabel">وضعیت طبق منبع:</span>
         <div class="filters" id="statuses" role="group" aria-label="فیلتر بر اساس وضعیت" data-i18n-aria="filterStatus"></div>
+        <button class="chip chip-fav" id="fav-chip" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 17.3-6.2 3.6 1.6-7-5.4-4.7 7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg><span data-i18n="favsChip">نشان‌شده‌ها</span><span class="chip-count"></span></button>
       </div>
     </div>
     <div class="results-bar">
@@ -986,6 +1006,7 @@ html[dir=rtl] .sort{padding:5px 10px 5px 28px;background-position:left 8px cente
             <option value="group" data-i18n="sortGroup">گروه</option>
           </select>
         </label>
+        <button class="share" id="share" type="button" data-i18n-aria="shareView" aria-label="اشتراک‌گذاری این نما"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span class="share-text" data-i18n="shareView">اشتراک‌گذاری</span></button>
         <button class="reset" id="reset" type="button" hidden data-i18n="resetFilters">حذف فیلترها</button>
       </div>
     </div>
@@ -1105,6 +1126,15 @@ const I18N={
     allGroups:'همه گروه‌ها',
     allStatuses:'همه وضعیت‌ها',
     resetFilters:'حذف فیلترها',
+    shareView:'اشتراک‌گذاری این نما',
+    shareCopied:'لینک کپی شد',
+    favsChip:'نشان‌شده‌ها',
+    favAdd:'نشان‌گذاری',
+    favRemove:'حذف نشان',
+    activeFavs:'نشان‌شده:',
+    clearFavs:'پاک کردن فیلتر نشان‌شده‌ها',
+    emptyFavsTitle:'هنوز چیزی نشان نکرده‌ای',
+    emptyFavsText:'با ستاره‌ی روی هر کارت، سرویس دلخواهت را نشان کن تا بعداً سریع پیدایش کنی.',
     activeSearch:'جست‌وجو:',
     activeGroup:'گروه:',
     activeStatus:'وضعیت:',
@@ -1191,6 +1221,15 @@ const I18N={
     allGroups:'All categories',
     allStatuses:'All statuses',
     resetFilters:'Clear filters',
+    shareView:'Share this view',
+    shareCopied:'Link copied',
+    favsChip:'Starred',
+    favAdd:'Star',
+    favRemove:'Remove star',
+    activeFavs:'Starred:',
+    clearFavs:'Clear starred filter',
+    emptyFavsTitle:'Nothing starred yet',
+    emptyFavsText:'Tap the star on a card to keep that service handy.',
     activeSearch:'Search:',
     activeGroup:'Category:',
     activeStatus:'Status:',
@@ -1238,7 +1277,12 @@ const localized=x=>{
 const groupLabel=id=>{const g=GROUPS.find(item=>item.id===Number(id));return g?g[lang]:''};
 const statusLabel=s=>(STATUS_LABELS[lang]&&STATUS_LABELS[lang][s])||s;
 const searchEl=$('#search'),gridEl=$('#grid'),groupsEl=$('#groups'),statusesEl=$('#statuses'),countEl=$('#count'),resetEl=$('#reset'),clearEl=$('#search-clear'),activeEl=$('#active-filters');
-let lang='fa',group='all',status='all',query='',sortBy='default';
+let lang='fa',group='all',status='all',query='',sortBy='default',favOnly=false;
+const FAV_KEY='serverbook-favs';
+const favIds=new Set();
+try{JSON.parse(localStorage.getItem(FAV_KEY)||'[]').forEach(id=>{if(DATA.some(x=>x.id===Number(id)))favIds.add(Number(id))})}catch(e){}
+function saveFavs(){try{localStorage.setItem(FAV_KEY,JSON.stringify([...favIds]))}catch(e){}}
+const FAV_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 17.3-6.2 3.6 1.6-7-5.4-4.7 7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>';
 const SORTS=['default','name','status','group'];
 const STATUS_RANK={active:0,conditional:1,inactive:2};
 function sorted(items){
@@ -1248,12 +1292,15 @@ function sorted(items){
   else if(sortBy==='group')list.sort((a,b)=>a.group-b.group||STATUS_RANK[a.status]-STATUS_RANK[b.status]||a.id-b.id);
   return list;
 }
-let lastRenderKey='';
+let lastRenderKey='',vtRunning=false;
 function renderAnimated(fn){
   const key=JSON.stringify([group,status,query,sortBy,lang]);
-  if(key===lastRenderKey||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches||!document.startViewTransition){fn();return}
+  if(key===lastRenderKey||vtRunning||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches||!document.startViewTransition){fn();return}
   lastRenderKey=key;
-  document.startViewTransition(fn);
+  vtRunning=true;
+  const vt=document.startViewTransition(fn);
+  const done=()=>{vtRunning=false};
+  vt.finished.then(done,done);
 }
 const openIds=new Set();
 let searchIndex=[];
@@ -1293,6 +1340,12 @@ function updateChipCounts(){
   groupsEl.querySelectorAll('[data-group] .chip-count').forEach(el=>{el.textContent=fmt(countWith({group:el.parentElement.dataset.group}))});
   statusesEl.querySelectorAll('[data-status] .chip-count').forEach(el=>{el.textContent=fmt(countWith({status:el.parentElement.dataset.status}))});
 }
+function syncFavFilter(){
+  const chip=$('#fav-chip');if(!chip)return;
+  chip.setAttribute('aria-pressed',String(favOnly));
+  const n=chip.querySelector('.chip-count');
+  if(n)n.textContent=favIds.size?fmt(favIds.size):'';
+}
 function syncFilters(){
   groupsEl.querySelectorAll('[data-group]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.group===String(group))));
   statusesEl.querySelectorAll('[data-status]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.status===status)));
@@ -1319,10 +1372,16 @@ const linkify=s=>esc(s).replace(/(https?:\/\/[^\s<]+)/g,url=>{
   const clean=tail?url.slice(0,-tail.length):url;
   return `<a href="${clean.replace(/"/g,'%22')}" target="_blank" rel="noopener noreferrer">${clean}</a>${tail}`;
 });
+function detailLines(text){
+  const lines=String(text||'').split('\n').map(line=>line.trim().replace(/^[-•*]\s*/,'')).filter(Boolean);
+  return lines.length>1?`<ul class="points">${lines.map(line=>`<li>${linkify(line)}</li>`).join('')}</ul>`:`<p>${linkify(text)}</p>`;
+}
 function renderCard(x){
   const t=I18N[lang],text=localized(x),url=safeUrl(x.url);
   const monogram=text.name.replace(/[^\p{L}\p{N}]/gu,'').slice(0,2).toUpperCase()||'#'+x.id;
   const visitAria=lang==='fa'?`باز کردن سایت ${text.name} در زبانه جدید`:`Open ${text.name} in a new tab`;
+  const favOn=favIds.has(x.id);
+  const favAria=`${favOn?t.favRemove:t.favAdd}: ${text.name}`;
   return `<article class="card" data-id="${x.id}" id="svc-${x.id}">
     <div class="card-top">
       <span class="icon" aria-hidden="true">${esc(monogram)}</span>
@@ -1332,35 +1391,37 @@ function renderCard(x){
     <p class="desc">${highlight(text.description)}</p>
     <details class="details" data-id="${x.id}"${openIds.has(x.id)?' open':''}>
       <summary><span>${esc(t.detailsSummary)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <div class="details-body"><h4>${esc(t.limitsTitle)}</h4><p>${linkify(text.limits)}</p><h4>${esc(t.solutionsTitle)}</h4><p>${linkify(text.solutions)}</p></div>
+      <div class="details-body"><h4>${esc(t.limitsTitle)}</h4>${detailLines(text.limits)}<h4>${esc(t.solutionsTitle)}</h4>${detailLines(text.solutions)}</div>
     </details>
-    <div class="foot">${url?`<a class="visit" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(visitAria)}">${esc(t.visitService)} <span aria-hidden="true">↗</span></a>`:''}<button class="copy-link" type="button" data-copy-link="${x.id}" aria-label="${esc(t.copyLink)}" title="${esc(t.copyLink)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span class="copy-link-text" aria-live="polite"></span></button><span class="number">#${String(x.id).padStart(2,'0')}</span></div>
+    <div class="foot">${url?`<a class="visit" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(visitAria)}">${esc(t.visitService)} <span aria-hidden="true">↗</span></a>`:''}<button class="copy-link" type="button" data-copy-link="${x.id}" aria-label="${esc(t.copyLink)}" title="${esc(t.copyLink)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span class="copy-link-text" aria-live="polite"></span></button><button class="fav-btn${favOn?' on':''}" type="button" data-fav="${x.id}" aria-pressed="${favOn}" aria-label="${esc(favAria)}" title="${esc(favAria)}">${FAV_SVG}</button><span class="number">#${String(x.id).padStart(2,'0')}</span></div>
   </article>`;
 }
 function render(){
   const t=I18N[lang];
-  const result=sorted(DATA.filter((x,i)=>(group==='all'||x.group===Number(group))&&(status==='all'||x.status===status)&&matches(searchIndex[i]||'')));
+  const result=sorted(DATA.filter((x,i)=>(!favOnly||favIds.has(x.id))&&(group==='all'||x.group===Number(group))&&(status==='all'||x.status===status)&&matches(searchIndex[i]||'')));
   countEl.innerHTML=countText(result.length,DATA.length);
   if(countEl.textContent!==render.lastCount&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     countEl.classList.remove('bump');void countEl.offsetWidth;countEl.classList.add('bump');
   }
   render.lastCount=countEl.textContent;
-  const hasFilter=group!=='all'||status!=='all'||!!query;
+  const hasFilter=group!=='all'||status!=='all'||!!query||favOnly;
   resetEl.hidden=!hasFilter;
   if(activeEl){
     const parts=[];
     if(query)parts.push(`<span class="active-filter"><span class="active-filter-key">${esc(t.activeSearch)}</span> ${esc((searchEl.value||'').trim())}<button type="button" class="active-filter-x" data-clear="search" aria-label="${esc(t.clearSearch)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`);
     if(group!=='all')parts.push(`<span class="active-filter"><span class="active-filter-key">${esc(t.activeGroup)}</span> ${esc(groupLabel(group))}<button type="button" class="active-filter-x" data-clear="group" aria-label="${esc(t.clearGroup)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`);
     if(status!=='all')parts.push(`<span class="active-filter"><span class="active-filter-key">${esc(t.activeStatus)}</span> ${esc(statusLabel(status))}<button type="button" class="active-filter-x" data-clear="status" aria-label="${esc(t.clearStatus)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`);
+    if(favOnly)parts.push(`<span class="active-filter"><span class="active-filter-key">${esc(t.activeFavs)}</span> ${fmt(favIds.size)}<button type="button" class="active-filter-x" data-clear="favs" aria-label="${esc(t.clearFavs)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`);
     activeEl.innerHTML=parts.join('');
     activeEl.hidden=!parts.length;
   }
-  syncUrl();
+    syncUrl();
   clearTimeout(render.timer);
   render.timer=setTimeout(()=>{
     const animate=!gridEl.classList.contains('settled');
-    gridEl.innerHTML=result.length?result.map(renderCard).join(''):`<div class="empty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg><h3>${esc(t.emptyTitle)}</h3><p>${query?esc(t.emptyQuery(query)):esc(t.emptyText)}</p>${query?`<button class="reset reset-search" type="button" data-clear-empty="search">${esc(t.clearSearch)}</button>`:''}${group!=='all'?`<button class="reset reset-group" type="button" data-clear-empty="group">${esc(t.clearGroup)}</button>`:''}${status!=='all'?`<button class="reset reset-status" type="button" data-clear-empty="status">${esc(t.clearStatus)}</button>`:''}<button class="reset" type="button" data-reset>${esc(t.resetFilters)}</button></div>`;
+    gridEl.innerHTML=result.length?result.map(renderCard).join(''):`<div class="empty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg><h3>${favOnly&&!favIds.size?esc(t.emptyFavsTitle):esc(t.emptyTitle)}</h3><p>${favOnly&&!favIds.size?esc(t.emptyFavsText):query?esc(t.emptyQuery(query)):esc(t.emptyText)}</p>${query?`<button class="reset reset-search" type="button" data-clear-empty="search">${esc(t.clearSearch)}</button>`:''}${group!=='all'?`<button class="reset reset-group" type="button" data-clear-empty="group">${esc(t.clearGroup)}</button>`:''}${status!=='all'?`<button class="reset reset-status" type="button" data-clear-empty="status">${esc(t.clearStatus)}</button>`:''}${favOnly?`<button class="reset reset-favs" type="button" data-clear-empty="favs">${esc(t.clearFavs)}</button>`:''}<button class="reset" type="button" data-reset>${esc(t.resetFilters)}</button></div>`;
     if(animate)requestAnimationFrame(()=>gridEl.classList.add('settled'));
+  syncFavFilter();
   },0);
 }
 function syncUrl(){
@@ -1440,7 +1501,7 @@ function syncClear(){
   if(clearEl)clearEl.hidden=!searchEl.value;
 }
 function resetAll(){
-  group='all';status='all';query='';searchEl.value='';
+  group='all';status='all';query='';favOnly=false;searchEl.value='';
   syncFilters();syncClear();render();searchEl.focus();
 }
 
@@ -1478,12 +1539,39 @@ if(activeEl)activeEl.addEventListener('click',e=>{
   const btn=e.target.closest('[data-clear]');if(!btn)return;
   if(btn.dataset.clear==='search'){searchEl.value='';query='';syncClear();searchEl.focus()}
   else if(btn.dataset.clear==='group'){group='all';const chip=groupsEl.querySelector('[data-group="all"]');if(chip)chip.focus()}
+  else if(btn.dataset.clear==='favs'){favOnly=false;if(favChip)favChip.focus()}
   else {status='all';const chip=statusesEl.querySelector('[data-status="all"]');if(chip)chip.focus()}
   syncFilters();updateChipCounts();render();
 });
 resetEl.addEventListener('click',resetAll);
+const favChip=$('#fav-chip');
+if(favChip)favChip.addEventListener('click',()=>{favOnly=!favOnly;renderAnimated(render)});
+const shareEl=$('#share');
+if(shareEl)shareEl.addEventListener('click',()=>{
+  const href=location.href;
+  const t=I18N[lang];
+  const label=shareEl.querySelector('.share-text');
+  const done=()=>{shareEl.classList.add('copied');if(label)label.textContent=t.shareCopied;clearTimeout(shareEl._timer);shareEl._timer=setTimeout(()=>{shareEl.classList.remove('copied');if(label)label.textContent=t.shareView},1800)};
+  const fallback=()=>{history.replaceState(null,'',href);done()};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(href).then(done,fallback);
+  else fallback();
+});
 gridEl.addEventListener('click',e=>{
   if(e.target.closest('[data-reset]')){resetAll();return}
+  const favBtn=e.target.closest('[data-fav]');
+  if(favBtn){
+    const id=Number(favBtn.dataset.fav);
+    if(favIds.has(id))favIds.delete(id);else favIds.add(id);
+    saveFavs();
+    const on=favIds.has(id),t=I18N[lang];
+    const name=localized(DATA.find(x=>x.id===id)).name;
+    favBtn.classList.toggle('on',on);
+    favBtn.setAttribute('aria-pressed',String(on));
+    const label=`${on?t.favRemove:t.favAdd}: ${name}`;
+    favBtn.setAttribute('aria-label',label);favBtn.setAttribute('title',label);
+    syncFavFilter();
+    return;
+  }
   const copyBtn=e.target.closest('[data-copy-link]');
   if(copyBtn){
     const id=copyBtn.dataset.copyLink;
@@ -1497,6 +1585,7 @@ gridEl.addEventListener('click',e=>{
   const part=e.target.closest('[data-clear-empty]');if(!part)return;
   if(part.dataset.clearEmpty==='search'){searchEl.value='';query='';syncClear()}
   else if(part.dataset.clearEmpty==='group')group='all';
+  else if(part.dataset.clearEmpty==='favs')favOnly=false;
   else status='all';
   syncFilters();updateChipCounts();render();
 });
@@ -1542,7 +1631,7 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();searchEl.focus();
 });
 window.addEventListener('popstate',()=>{
-  group='all';status='all';query='';sortBy='default';searchEl.value='';
+  group='all';status='all';query='';sortBy='default';favOnly=false;searchEl.value='';
   readUrl();if(sortEl)sortEl.value=sortBy;syncFilters();syncClear();updateChipCounts();renderAnimated(render);
 });
 const toTop=$('#to-top');
