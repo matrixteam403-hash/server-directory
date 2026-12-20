@@ -1040,6 +1040,7 @@ const I18N={
     visitService:'مشاهده سرویس',
     emptyTitle:'نتیجه‌ای پیدا نشد',
     emptyText:'عبارت جست‌وجو یا فیلترها را تغییر بده و دوباره امتحان کن.',
+    emptyQuery:q=>`هیچ سرویسی با «${q}» پیدا نشد.`,
     safetyLabel:'استفاده مسئولانه',
     safetyTitle:'امنیت و مسئولیت استفاده',
     safetyLead:'سرویس رایگان به معنی بی‌خطر یا بی‌هزینه نیست. پیش از ورود اطلاعات حساس یا اجرای دستورها، شرایط و مجوز سرویس را بررسی کن.',
@@ -1111,6 +1112,7 @@ const I18N={
     visitService:'Visit service',
     emptyTitle:'No services found',
     emptyText:'Adjust your search or filters and try again.',
+    emptyQuery:q=>`No service matches “${q}”.`,
     safetyLabel:'USE RESPONSIBLY',
     safetyTitle:'Safety and responsible use',
     safetyLead:'Free does not mean safe or cost-free. Before you share sensitive data or run commands, check the service\'s terms and permissions.',
@@ -1237,7 +1239,7 @@ function render(){
   clearTimeout(render.timer);
   render.timer=setTimeout(()=>{
     const animate=!gridEl.classList.contains('settled');
-    gridEl.innerHTML=result.length?result.map(renderCard).join(''):`<div class="empty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg><h3>${esc(t.emptyTitle)}</h3><p>${esc(t.emptyText)}</p><button class="reset" type="button" data-reset>${esc(t.resetFilters)}</button></div>`;
+    gridEl.innerHTML=result.length?result.map(renderCard).join(''):`<div class="empty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg><h3>${esc(t.emptyTitle)}</h3><p>${query?esc(t.emptyQuery(query)):esc(t.emptyText)}</p><button class="reset" type="button" data-reset>${esc(t.resetFilters)}</button></div>`;
     if(animate)requestAnimationFrame(()=>gridEl.classList.add('settled'));
   },0);
 }
