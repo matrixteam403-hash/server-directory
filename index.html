@@ -526,7 +526,7 @@ img,svg{display:block}
   transition:border-color .2s ease,color .2s ease,background .2s ease;
 }
 .reset:hover{border-color:var(--accent-text);background:var(--accent-soft);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .card{
   position:relative;
   display:flex;
@@ -811,6 +811,24 @@ mark.hit:dir(rtl){background:rgba(255,107,120,.28)}
 .intro article{animation:card-in .4s ease backwards}
 .intro article:nth-child(2){animation-delay:.06s}
 .intro article:nth-child(3){animation-delay:.12s}
+.copy-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:24px;min-width:28px;margin-inline-start:auto;padding:3px 7px;border-radius:7px;border:1px solid transparent;background:none;color:var(--muted);font-size:10.5px}
+.copy-link svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(pointer:coarse){.copy-link{min-width:44px;min-height:44px}}
+.copy-link:hover,.copy-link:focus-visible{color:var(--text);border-color:var(--border-strong)}
+.copy-link.copied{color:var(--green)}
+.copy-link-text{color:var(--green);font-size:10px}
+.card.flash{animation:flash-card 1.8s ease}
+@keyframes flash-card{0%,60%{box-shadow:0 0 0 2px var(--accent-text),0 0 24px rgba(255,107,120,.35)}100%{box-shadow:none}}
+.guide-strip{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:10px 12px 10px 16px;border:1px solid var(--border);border-radius:12px;background:var(--panel-soft);color:var(--text-soft);font-size:11.5px}
+.guide-strip[hidden]{display:none}
+.guide-strip ol{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;flex:1;min-width:0}
+.guide-strip li{display:inline-flex;align-items:center;gap:6px}
+.guide-strip svg{width:14px;height:14px;flex:none;fill:none;stroke:var(--accent-text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.guide-close{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:7px;border:1px solid var(--border);background:none;color:var(--muted)}
+.guide-close:hover{color:var(--text);border-color:var(--border-strong)}
+.guide-close svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media(max-width:680px){.guide-strip ol{flex-direction:column;gap:4px}.guide-strip{font-size:11px}.results-bar .results-actions{width:100%;justify-content:space-between}.sort-label{white-space:nowrap}.sort{min-height:30px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.card.flash{animation:none;box-shadow:0 0 0 2px var(--accent-text)!important}}
 .results-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .sort-label{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}
 .sort{appearance:none;min-height:32px;padding:5px 28px 5px 10px;border-radius:8px;border:1px solid var(--border);background:#14171c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a99da0' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center/12px;color:#d6d0d1;font-size:11.5px;font-weight:600;cursor:pointer}
@@ -940,7 +958,7 @@ html[dir=rtl] .sort{padding:5px 10px 5px 28px;background-position:left 8px cente
 
   <section class="directory" id="directory" aria-labelledby="directory-title">
     <div class="section-label" data-i18n="dirLabel">کاوش در فهرست</div>
-    <h2 id="directory-title" data-i18n="dirTitle">فهرست سرویس‌های ابری</h2>
+    <h2 id="directory-title" tabindex="-1" data-i18n="dirTitle">فهرست سرویس‌های ابری</h2>
     <p class="subtitle" data-i18n="dirSubtitle">از سرور و هاست تا دیتابیس، مرورگر ابری، ساب‌دامنه و پروکسی؛ همه‌ی مدخل‌ها الزاماً سرور نیستند.</p>
     <div class="toolbar">
       <div class="search-wrap">
@@ -972,6 +990,15 @@ html[dir=rtl] .sort{padding:5px 10px 5px 28px;background-position:left 8px cente
       </div>
     </div>
     <div class="active-filters" id="active-filters" hidden></div>
+    <aside class="guide-strip" id="guide-strip" aria-label="راهنمای کوتاه" data-i18n-aria="guideLabel" hidden>
+      <ol>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-i18n="guideSearch">جست‌وجو در نام، امکانات و محدودیت‌ها</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-i18n="guideFilter">فیلتر گروه و وضعیت</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h9M8 18h5M3 6l2 2 2-2M3 12l2 2 2-2M3 18l2 2 2-2"/></svg><span data-i18n="guideSort">مرتب‌سازی و اشتراک‌گذاری</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span data-i18n="guideDetails">باز کردن محدودیت‌ها و راهکارها</span></li>
+      </ol>
+      <button class="guide-close" type="button" id="guide-close" aria-label="بستن راهنما" data-i18n-aria="guideDismiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </aside>
     <div class="grid" id="grid"></div>
     <noscript><p class="no-script" data-i18n="noScript">برای دیدن فهرست سرویس‌ها، جاوااسکریپت مرورگر را روشن کنید.</p></noscript>
   </section>
@@ -1063,6 +1090,14 @@ const I18N={
     sortStatus:'وضعیت',
     sortGroup:'گروه',
     backToTop:'بازگشت به بالای صفحه',
+    copyLink:'کپی لینک مستقیم این سرویس',
+    linkCopied:'کپی شد',
+    guideSearch:'جست‌وجو در نام، امکانات و محدودیت‌ها',
+    guideFilter:'فیلتر گروه و وضعیت',
+    guideSort:'مرتب‌سازی و اشتراک‌گذاری',
+    guideDetails:'باز کردن محدودیت‌ها و راهکارها',
+    guideDismiss:'بستن راهنما',
+    guideLabel:'راهنمای کوتاه استفاده',
     clearSearch:'پاک کردن جست‌وجو',
     filterGroups:'فیلتر بر اساس گروه',
     filterStatus:'فیلتر بر اساس وضعیت',
@@ -1141,6 +1176,14 @@ const I18N={
     sortStatus:'Status',
     sortGroup:'Group',
     backToTop:'Back to top',
+    copyLink:'Copy a direct link to this service',
+    linkCopied:'Copied',
+    guideSearch:'Search names, features and limits',
+    guideFilter:'Filter by group and status',
+    guideSort:'Sort and share',
+    guideDetails:'Open limits and workarounds',
+    guideDismiss:'Dismiss the guide',
+    guideLabel:'Short usage guide',
     clearSearch:'Clear search',
     filterGroups:'Filter by category',
     filterStatus:'Filter by status',
@@ -1280,7 +1323,7 @@ function renderCard(x){
   const t=I18N[lang],text=localized(x),url=safeUrl(x.url);
   const monogram=text.name.replace(/[^\p{L}\p{N}]/gu,'').slice(0,2).toUpperCase()||'#'+x.id;
   const visitAria=lang==='fa'?`باز کردن سایت ${text.name} در زبانه جدید`:`Open ${text.name} in a new tab`;
-  return `<article class="card" data-id="${x.id}">
+  return `<article class="card" data-id="${x.id}" id="svc-${x.id}">
     <div class="card-top">
       <span class="icon" aria-hidden="true">${esc(monogram)}</span>
       <div class="title"><h3 dir="auto">${highlight(text.name)}</h3>${url?`<span class="domain">${esc(url.domain)}</span>`:''}</div>
@@ -1291,7 +1334,7 @@ function renderCard(x){
       <summary><span>${esc(t.detailsSummary)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="details-body"><h4>${esc(t.limitsTitle)}</h4><p>${linkify(text.limits)}</p><h4>${esc(t.solutionsTitle)}</h4><p>${linkify(text.solutions)}</p></div>
     </details>
-    <div class="foot">${url?`<a class="visit" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(visitAria)}">${esc(t.visitService)} <span aria-hidden="true">↗</span></a>`:''}<span class="number">#${String(x.id).padStart(2,'0')}</span></div>
+    <div class="foot">${url?`<a class="visit" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(visitAria)}">${esc(t.visitService)} <span aria-hidden="true">↗</span></a>`:''}<button class="copy-link" type="button" data-copy-link="${x.id}" aria-label="${esc(t.copyLink)}" title="${esc(t.copyLink)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span class="copy-link-text" aria-live="polite"></span></button><span class="number">#${String(x.id).padStart(2,'0')}</span></div>
   </article>`;
 }
 function render(){
@@ -1411,6 +1454,20 @@ statusesEl.addEventListener('click',e=>{
 });
 const sortEl=$('#sort');
 if(sortEl)sortEl.addEventListener('change',()=>{sortBy=sortEl.value;renderAnimated(render)});
+const guideEl=$('#guide-strip');
+function syncGuide(){
+  if(!guideEl)return;
+  let seen=false;
+  try{seen=localStorage.getItem('serverbook-guide')==='seen'}catch(e){}
+  guideEl.hidden=seen;
+}
+const guideClose=$('#guide-close');
+if(guideClose)guideClose.addEventListener('click',()=>{
+  if(guideEl)guideEl.hidden=true;
+  try{localStorage.setItem('serverbook-guide','seen')}catch(e){}
+  document.querySelector('#directory-title').focus({preventScroll:true});
+});
+syncGuide();
 searchEl.addEventListener('input',e=>{query=norm(e.target.value);syncClear();updateChipCounts();render()});
 searchEl.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
@@ -1427,19 +1484,54 @@ if(activeEl)activeEl.addEventListener('click',e=>{
 resetEl.addEventListener('click',resetAll);
 gridEl.addEventListener('click',e=>{
   if(e.target.closest('[data-reset]')){resetAll();return}
+  const copyBtn=e.target.closest('[data-copy-link]');
+  if(copyBtn){
+    const id=copyBtn.dataset.copyLink;
+    const href=location.origin+location.pathname+location.search+`#svc-${id}`;
+    const label=copyBtn.querySelector('.copy-link-text');
+    const done=()=>{if(label){label.textContent=I18N[lang].linkCopied;setTimeout(()=>{label.textContent=''},1600)}copyBtn.classList.add('copied');setTimeout(()=>copyBtn.classList.remove('copied'),1600)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(href).then(done,()=>{});
+    else{history.replaceState(null,'',`#svc-${id}`);done()}
+    return;
+  }
   const part=e.target.closest('[data-clear-empty]');if(!part)return;
   if(part.dataset.clearEmpty==='search'){searchEl.value='';query='';syncClear()}
   else if(part.dataset.clearEmpty==='group')group='all';
   else status='all';
   syncFilters();updateChipCounts();render();
 });
+function focusService(){
+  const m=(location.hash||'').match(/^#svc-(\d+)$/);
+  if(!m)return false;
+  const id=Number(m[1]);
+  if(!DATA.some(x=>x.id===id))return false;
+  openIds.add(id);
+  group='all';status='all';query='';searchEl.value='';
+  syncFilters();syncClear();updateChipCounts();render();
+  setTimeout(()=>{
+    const card=document.getElementById('svc-'+id);
+    if(!card)return;
+    const details=card.querySelector('details');
+    if(details&&!details.open){details.open=true;openIds.add(id)}
+    card.scrollIntoView({block:'center'});
+    const btn=card.querySelector('.copy-link')||card;
+    card.classList.add('flash');
+    setTimeout(()=>card.classList.remove('flash'),1800);
+    btn.focus({preventScroll:true});
+  },120);
+  return true;
+}
+window.addEventListener('hashchange',()=>{focusService()});
 gridEl.addEventListener('toggle',e=>{
   const details=e.target.closest&&e.target.closest('details[data-id]');if(!details)return;
   const id=Number(details.dataset.id);
   if(details.open)openIds.add(id);else openIds.delete(id);
 },true);
 document.querySelectorAll('[data-lang]').forEach(btn=>btn.addEventListener('click',()=>{
-  if(btn.dataset.lang!==lang)setLanguage(btn.dataset.lang);
+if(btn.dataset.lang!==lang){
+  if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(()=>setLanguage(btn.dataset.lang));
+  else setLanguage(btn.dataset.lang);
+}
 }));
 document.addEventListener('keydown',e=>{
   const tag=(e.target.tagName||'').toLowerCase();
@@ -1480,6 +1572,7 @@ try{const saved=localStorage.getItem('serverbook-lang');if(saved==='fa'||saved==
 readUrl();
 setLanguage(savedLang,false);
 if(sortEl)sortEl.value=sortBy;
+focusService(); // deep link on load: open the card from #svc-N
 if(document.fonts&&document.fonts.add&&typeof FontFace!=='undefined'){
   try{
     const face=new FontFace('Vazirmatn',"url('assets/fonts/Vazirmatn-latin-arabic.woff2') format('woff2')",{weight:'100 900',display:'swap'});
