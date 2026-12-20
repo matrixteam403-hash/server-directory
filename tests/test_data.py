@@ -103,7 +103,8 @@ class Tests(unittest.TestCase):
     def test_links_and_i18n_keys(self):
         parser = PageParser()
         parser.feed(self.index)
-        self.assertEqual(sorted(parser.lang_buttons), ["en", "fa"])
+        self.assertEqual(sorted(set(parser.lang_buttons)), ["en", "fa"])
+        self.assertEqual(len(parser.lang_buttons), 4)  # header + compare dialog
         for tag, href in parser.hrefs:
             if href.startswith("#"):
                 self.assertIn(href[1:], parser.ids, f"Broken anchor {href}")

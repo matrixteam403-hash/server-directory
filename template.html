@@ -548,6 +548,36 @@ img,svg{display:block}
 .chip-fav .chip-count{transition:min-width .18s ease}
 .security-note{color:#bdb6b8;font-size:11.5px;line-height:1.85;margin:0}
 .visit-in-details{margin-top:12px}
+.compare-btn{margin-top:12px;margin-inline-end:8px}
+.compare{width:min(640px,calc(100vw - 24px));max-height:min(86vh,720px);overflow:auto;padding:0;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:#141317;color:var(--text)}
+.compare::backdrop{background:rgba(6,6,8,.62)}
+.compare-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 6px}
+.compare-head h2{margin:0;font-size:16px;min-width:0;overflow-wrap:anywhere}
+.compare-close{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;border-radius:9px;border:1px solid transparent;background:none;color:var(--muted)}
+.compare-close:hover,.compare-close:focus-visible{color:var(--text);border-color:var(--border-strong)}
+.compare-close svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.compare-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 18px 12px;font-size:12.5px;color:var(--muted)}
+.compare-pick select{flex:1 1 220px;min-width:0}
+.compare-body{padding:0 18px 18px}
+.compare-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.compare-col{min-width:0;padding:12px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.025)}
+.compare-col h3{margin:0 0 2px;font-size:13.5px;overflow-wrap:anywhere}
+.compare-col .domain{display:block;overflow-wrap:anywhere}
+.compare-rows{margin-top:12px;display:grid;gap:10px}
+.compare-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06)}
+.compare-row:first-child{padding-top:0;border-top:0}
+.compare-cell{min-width:0;font-size:12.5px;overflow-wrap:anywhere}
+.compare-cell .k{display:block;margin-bottom:3px;font-size:10.5px;color:var(--muted)}
+.compare-same{color:var(--muted)}
+.compare-diff{border-radius:6px;box-shadow:inset 0 0 0 1px rgba(255,107,120,.45);padding:2px 5px;margin:-2px -5px}
+.compare-cell a{color:var(--accent-text);overflow-wrap:anywhere}
+@media(max-width:520px){
+  .compare{width:calc(100vw - 16px);max-height:92vh}
+  .compare-head,.compare-pick{padding-inline:12px}
+  .compare-body{padding:0 12px 14px}
+  .compare-cols,.compare-row{gap:6px}
+  .compare-col{padding:9px}
+}
 .search-note{margin:0;flex:1 1 100%;order:3;color:#e2b46a;font-size:11px;line-height:1.7}
 @media(prefers-reduced-motion: reduce){.fav-btn svg,.fav-btn.on svg,.chip-fav[aria-pressed="true"] svg{animation:none;transition:none}}
 @media(pointer:coarse){.fav-btn{min-width:44px;min-height:44px}}
@@ -898,7 +928,9 @@ html[dir=rtl] .sort{padding:5px 10px 5px 28px;background-position:left 8px cente
   .hero,.card,.guide,.intro article,.panel{border:1px solid #777!important;box-shadow:none!important;background:#fff!important;color:#000!important;break-inside:avoid}
   .grid{grid-template-columns:1fr 1fr!important;gap:8px!important}
   details{display:block}
-  details>[hidden],details:not([open]) .details-body{display:block!important}
+  details>summary{display:none}
+  details::details-content{content-visibility:visible!important;display:block!important}
+  details:not([open])>.details-body{display:block!important}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:9px;color:#444;word-break:break-all}
   .hero h1 em{color:#000!important}
   h1{font-size:24px!important}
@@ -1010,7 +1042,7 @@ html[dir=rtl] .sort{padding:5px 10px 5px 28px;background-position:left 8px cente
       </div>
     </div>
     <div class="results-bar">
-      <p class="count" id="count" aria-live="polite"></p>
+      <p class="count" id="count" role="status"></p>
       <p class="search-note" id="search-note" aria-live="polite" hidden></p>
       <div class="results-actions">
         <label class="sort-label" for="sort"><span data-i18n="sortLabel">ترتیب:</span>
@@ -1071,6 +1103,21 @@ html[dir=rtl] .sort{padding:5px 10px 5px 28px;background-position:left 8px cente
   <svg class="to-top-ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-track" cx="18" cy="18" r="16"/><circle class="ring-fill" cx="18" cy="18" r="16"/></svg>
   <svg class="to-top-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
 </button>
+<dialog class="compare" id="compare" aria-labelledby="compare-title">
+  <div class="compare-head">
+    <h2 id="compare-title" tabindex="-1"></h2>
+    <button class="compare-close" id="compare-close" type="button" aria-label="بستن" data-i18n-aria="closeCompare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="compare-pick">
+    <label for="compare-select"></label>
+    <select id="compare-select" class="sort"></select>
+    <div class="lang-switch" role="group" aria-label="انتخاب زبان" data-i18n-aria="langLabel">
+      <button type="button" data-lang="fa" aria-pressed="true" aria-label="فارسی" lang="fa">FA</button>
+      <button type="button" data-lang="en" aria-pressed="false" aria-label="English" lang="en">EN</button>
+    </div>
+  </div>
+  <div class="compare-body" id="compare-body"></div>
+</dialog>
 <script>
 const DATA=__DATA__;
 const GROUPS=[
@@ -1129,6 +1176,18 @@ const I18N={
     copyLink:'کپی لینک مستقیم این سرویس',
     linkCopied:'کپی شد',
     linkSelect:'لینک انتخاب شد؛ با Ctrl+C کپی کن',
+    compareBtn:'مقایسه',
+    compareTitle:'مقایسه‌ی سرویس‌ها',
+    comparePick:'سرویس دیگر را برای مقایسه انتخاب کن',
+    compareSame:'یکسان',
+    compareDiff:'متفاوت',
+    compareStatus:'وضعیت',
+    compareGroup:'گروه',
+    compareTags:'برچسب‌ها',
+    compareLinks:'لینک‌ها',
+    compareClose:'بستن مقایسه',
+    closeCompare:'بستن',
+    noTags:'بدون برچسب',
     guideSearch:'جست‌وجو در نام، امکانات و محدودیت‌ها',
     guideFilter:'فیلتر گروه و وضعیت',
     guideSort:'مرتب‌سازی و اشتراک‌گذاری',
@@ -1230,6 +1289,18 @@ const I18N={
     copyLink:'Copy a direct link to this service',
     linkCopied:'Copied',
     linkSelect:'Link selected; press Ctrl+C to copy',
+    compareBtn:'Compare',
+    compareTitle:'Compare services',
+    comparePick:'Choose another service to compare',
+    compareSame:'Same',
+    compareDiff:'Different',
+    compareStatus:'Status',
+    compareGroup:'Group',
+    compareTags:'Tags',
+    compareLinks:'Links',
+    compareClose:'Close comparison',
+    closeCompare:'Close',
+    noTags:'No tags',
     guideSearch:'Search names, features and limits',
     guideFilter:'Filter by group and status',
     guideSort:'Sort and share',
@@ -1452,7 +1523,7 @@ function renderCard(x){
     <p class="desc">${highlight(text.description)}</p>
     <details class="details" data-id="${x.id}"${openIds.has(x.id)?' open':''}>
       <summary><span>${esc(t.detailsSummary)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <div class="details-body"><h4>${esc(t.limitsTitle)}</h4>${detailLines(text.limits)}<h4>${esc(t.solutionsTitle)}</h4>${detailLines(text.solutions)}<h4>${esc(t.securityTitle)}</h4><p class="security-note">${esc(needsAccount(x)?t.securityAccount:t.securityGeneral)}</p>${url?`<a class="visit visit-in-details" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(visitAria)}">${esc(t.visitSite)} <span aria-hidden="true">↗</span></a>`:''}</div>
+      <div class="details-body"><h4>${esc(t.limitsTitle)}</h4>${detailLines(text.limits)}<h4>${esc(t.solutionsTitle)}</h4>${detailLines(text.solutions)}<h4>${esc(t.securityTitle)}</h4><p class="security-note">${esc(needsAccount(x)?t.securityAccount:t.securityGeneral)}</p>${url?`<a class="visit visit-in-details" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(visitAria)}">${esc(t.visitSite)} <span aria-hidden="true">↗</span></a>`:''}<button class="visit compare-btn" type="button" data-compare="${x.id}">${esc(t.compareBtn)}</button></div>
     </details>
     <div class="foot">${url?`<a class="visit" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(visitAria)}">${esc(t.visitService)} <span aria-hidden="true">↗</span></a>`:''}<button class="copy-link" type="button" data-copy-link="${x.id}" aria-label="${esc(t.copyLink)}" title="${esc(t.copyLink)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span class="copy-link-text" aria-live="polite"></span></button><button class="fav-btn${favOn?' on':''}" type="button" data-fav="${x.id}" aria-pressed="${favOn}" aria-label="${esc(favAria)}" title="${esc(favAria)}">${FAV_SVG}</button><span class="number">#${String(x.id).padStart(2,'0')}</span></div>
   </article>`;
@@ -1585,6 +1656,7 @@ function setLanguage(next,persist=true){
   renderFilters();
   updateStats();
   render();
+  if(compareEl&&compareEl.open&&compareA)openCompare(compareA,compareB,{fromUrl:true});
   if(persist){try{localStorage.setItem('serverbook-lang',lang)}catch(e){}}
 }
 function syncClear(){
@@ -1686,7 +1758,7 @@ function focusService(){
   const id=Number(m[1]);
   if(!DATA.some(x=>x.id===id))return false;
   openIds.add(id);
-  group='all';status='all';query='';searchEl.value='';
+  group='all';status='all';query='';favOnly=false;searchEl.value='';
   syncFilters();syncClear();updateChipCounts();render();
   setTimeout(()=>{
     const card=document.getElementById('svc-'+id);
@@ -1701,7 +1773,84 @@ function focusService(){
   },120);
   return true;
 }
-window.addEventListener('hashchange',()=>{focusService()});
+window.addEventListener('hashchange',()=>{
+  const cm=(location.hash||'').match(/^#compare-(\d+)(?:-(\d+))?$/);
+  if(cm){openCompare(Number(cm[1]),cm[2]&&Number(cm[2]),{fromUrl:true});return}
+  focusService();
+  if(compareEl&&compareEl.open&&!/^#svc-\d+$/.test(location.hash||''))compareEl.close()
+});
+const compareEl=$('#compare'),compareBody=$('#compare-body'),compareSelect=$('#compare-select'),compareTitle=$('#compare-title'),compareClose=$('#compare-close');
+let compareA=null,compareB=null;
+function compareUrl(a,b){return `#compare-${a}${b?'-'+b:''}`}
+function comparePairs(){
+  const a=DATA.find(x=>x.id===compareA),b=DATA.find(x=>x.id===compareB);
+  if(!a||!b)return null;
+  const t=I18N[lang],la=localized(a),lb=localized(b);
+  const tags=x=>{const g=groupLabel(x.group),s=statusLabel(x.status);return [g,s]};
+  const rows=[
+    {k:t.compareStatus,va:statusLabel(a.status),vb:statusLabel(b.status),diff:a.status!==b.status},
+    {k:t.compareGroup,va:groupLabel(a.group),vb:groupLabel(b.group),diff:a.group!==b.group},
+    {k:t.compareTags,va:tags(a).join('، '),vb:tags(b).join('، '),diff:tags(a).join('|')!==tags(b).join('|')},
+    {k:t.compareLinks,va:a.url||'',vb:b.url||'',diff:(a.url||'')!==(b.url||''),link:true},
+  ];
+  return {a,b,la,lb,rows,t};
+}
+function renderCompare(){
+  if(!compareEl)return;
+  const pair=comparePairs();
+  if(!pair){compareBody.innerHTML='';return}
+  const {a,b,la,lb,rows,t}=pair;
+  const esc2=esc;
+  const cell=(v,k,diff,link)=>{
+    const body=link&&v?`<a href="${esc2(v)}" target="_blank" rel="noopener noreferrer">${esc2(v)}</a>`:(v?esc2(v):`<span class="compare-same">${esc2(t.noTags)}</span>`);
+    return `<div class="compare-cell"><span class="k">${esc2(k+(diff?' · '+t.compareDiff:' · '+t.compareSame))}</span><span class="${diff?'compare-diff':''}">${body}</span></div>`;
+  };
+  compareBody.innerHTML=`<div class="compare-cols">
+    <div class="compare-col"><h3>${esc2(la.name)}</h3><span class="domain">${esc2(a.url||'')}</span></div>
+    <div class="compare-col"><h3>${esc2(lb.name)}</h3><span class="domain">${esc2(b.url||'')}</span></div>
+  </div>
+  <div class="compare-rows">${rows.map(r=>`<div class="compare-row">${cell(r.va,r.k,r.diff,r.link)}${cell(r.vb,r.k,r.diff,r.link)}</div>`).join('')}</div>`;
+}
+function syncCompareUrl(){
+  if(!compareEl||!compareEl.open||!compareA)return;
+  const href=compareUrl(compareA,compareB);
+  if(location.hash!==href)history.replaceState(history.state,'',location.pathname+location.search+href);
+  urlStateKey=currentUrlKey();
+}
+function openCompare(a,b,opts={}){
+  if(!compareEl)return false;
+  compareA=Number(a);
+  const others=DATA.filter(x=>x.id!==compareA);
+  compareB=b&&Number(b)!==compareA&&DATA.some(x=>x.id===Number(b))?Number(b):(others[0]&&others[0].id);
+  const t=I18N[lang];
+  compareTitle.textContent=t.compareTitle;
+  const pick=compareEl.querySelector('.compare-pick label');
+  if(pick)pick.textContent=t.comparePick;
+  compareSelect.innerHTML=others.map(x=>`<option value="${x.id}"${x.id===compareB?' selected':''}>${esc(localized(x).name)}</option>`).join('');
+  renderCompare();
+  if(!compareEl.open)compareEl.showModal();
+  if(!opts.fromUrl)syncCompareUrl();
+  compareTitle.focus({preventScroll:true});
+  return true;
+}
+if(compareEl){
+  compareEl.addEventListener('click',e=>{if(e.target===compareEl)compareEl.close()});
+  compareSelect.addEventListener('change',()=>{compareB=Number(compareSelect.value);renderCompare();syncCompareUrl()});
+  compareClose.addEventListener('click',()=>compareEl.close());
+  compareEl.addEventListener('close',()=>{
+    compareA=null;compareB=null;
+    const m=(location.hash||'').match(/^#svc-(\d+)$/);
+    if(location.hash.startsWith('#compare-'))history.replaceState(history.state,'',location.pathname+location.search+(m?'#svc-'+m[1]:''));
+    urlStateKey=currentUrlKey();
+  });
+}
+gridEl.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-compare]');
+  if(!btn)return;
+  const id=Number(btn.dataset.compare);
+  const other=DATA.find(x=>x.id!==id);
+  openCompare(id,other&&other.id);
+});
 gridEl.addEventListener('toggle',e=>{
   const details=e.target.closest&&e.target.closest('details[data-id]');if(!details)return;
   const id=Number(details.dataset.id);
@@ -1757,6 +1906,7 @@ urlStateKey=currentUrlKey();
 setLanguage(savedLang,false);
 if(sortEl)sortEl.value=sortBy;
 focusService(); // deep link on load: open the card from #svc-N
+{const cm=(location.hash||'').match(/^#compare-(\d+)(?:-(\d+))?$/);if(cm)openCompare(Number(cm[1]),cm[2]&&Number(cm[2]),{fromUrl:true});}
 if(document.fonts&&document.fonts.add&&typeof FontFace!=='undefined'){
   try{
     const face=new FontFace('Vazirmatn',"url('assets/fonts/Vazirmatn-latin-arabic.woff2') format('woff2')",{weight:'100 900',display:'swap'});
