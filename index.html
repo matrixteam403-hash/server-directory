@@ -249,7 +249,22 @@ img,svg{display:block}
 }
 .hero h1 em{display:inline;font-style:normal;color:var(--accent-text);text-shadow:0 0 26px rgba(255,64,87,.25)}
 .hero-desc{margin:0;max-width:625px;color:#cdc5c7;font-size:14.5px;line-height:2.05}
-.hero-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:25px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 11px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:rgba(0,0,0,.24);
+  color:#d8d1d2;
+  font-size:10.5px;
+  font-weight:600;
+  line-height:1.6;
+}
+.hero-tag svg{width:13px;height:13px;flex:none;fill:none;stroke:var(--accent-text);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hero-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:22px}
 .btn{
   display:inline-flex;
   align-items:center;
@@ -382,7 +397,7 @@ img,svg{display:block}
   line-height:1.6;
 }
 .section-label::before{content:"";width:18px;height:1px;background:var(--accent);flex:none}
-.directory h2, .security h2{margin:8px 0 8px;color:#fff;font-size:clamp(22px,2.8vw,30px);font-weight:800;line-height:1.4;letter-spacing:-.02em}
+.directory h2, .security h2{margin:8px 0;padding-inline-start:13px;border-inline-start:4px solid var(--accent);color:#fff;font-size:clamp(22px,2.8vw,30px);font-weight:800;line-height:1.4;letter-spacing:-.02em}
 .subtitle{margin:0;max-width:720px;color:var(--muted);font-size:13px;line-height:1.9}
 .toolbar{
   display:grid;
@@ -412,6 +427,24 @@ img,svg{display:block}
 .search:focus{border-color:var(--accent-text);outline:none;box-shadow:0 0 0 4px rgba(213,31,52,.2)}
 .search:focus-visible{outline:2px solid #ffe1e4;outline-offset:2px}
 .search:not(:placeholder-shown)+.search-hint{display:none}
+.search-clear{
+  position:absolute;
+  inset-inline-end:44px;
+  top:50%;
+  transform:translateY(-50%);
+  width:28px;
+  height:28px;
+  display:grid;
+  place-items:center;
+  border:0;
+  border-radius:7px;
+  background:transparent;
+  color:var(--muted);
+  transition:background .2s ease,color .2s ease;
+}
+.search-clear:hover{background:#24272d;color:#fff}
+.search-clear svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.search:has(.search-clear:not([hidden])) .search-hint{display:none}
 .search-hint{
   position:absolute;
   inset-inline-end:14px;
@@ -480,15 +513,28 @@ img,svg{display:block}
 .reset:hover{border-color:var(--accent-text);background:var(--accent-soft);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
 .card{
+  position:relative;
   display:flex;
   flex-direction:column;
   min-width:0;
+  overflow:hidden;
   padding:19px;
   border:1px solid rgba(255,255,255,.095);
   border-radius:15px;
   background:linear-gradient(145deg,#18161a 0%,#101114 100%);
   transition:border-color .22s ease,transform .22s ease,box-shadow .22s ease;
 }
+.card::before{
+  content:"";
+  position:absolute;
+  inset-block:0;
+  inset-inline-start:0;
+  width:3px;
+  background:linear-gradient(to bottom,var(--accent),rgba(213,31,52,0));
+  opacity:.55;
+  transition:opacity .22s ease;
+}
+.card:hover::before, .card:focus-within::before{opacity:1}
 @media (hover:hover){
   .card:hover{border-color:rgba(255,107,120,.42);transform:translateY(-3px);box-shadow:0 18px 36px rgba(0,0,0,.26)}
 }
@@ -574,6 +620,7 @@ img,svg{display:block}
 .number{margin-inline-start:auto;color:#9a9295;font-size:10.5px;letter-spacing:.05em;direction:ltr;font-variant-numeric:tabular-nums}
 .empty{
   grid-column:1/-1;
+  justify-items:center;
   padding:52px 20px;
   text-align:center;
   border:1px dashed var(--border-strong);
@@ -678,6 +725,15 @@ html[lang=en] .intro p{line-height:1.68}
   .card{padding:15px}
   .details summary{font-size:11.5px}
 }
+@media(max-width:360px){
+  .hero h1{font-size:clamp(23px,7.6vw,28px)}
+  .hero-tags{gap:6px}
+  .hero-tag{font-size:10px;padding:4px 9px}
+  .btn{width:100%}
+  .hero-links{gap:6px}
+  .chip{padding:4px 8px;font-size:10.5px}
+  .lang-switch button{padding:4px 6px}
+}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto!important}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -711,6 +767,11 @@ html[lang=en] .intro p{line-height:1.68}
         <div class="eyebrow" data-i18n="heroEyebrow">فهرست منتخب سرویس‌های ابری</div>
         <h1 id="hero-title"><span data-i18n="heroLead">سرویس ابری مناسب پروژه‌ات را</span> <em data-i18n="heroAccent">آگاهانه‌تر انتخاب کن.</em></h1>
         <p class="hero-desc" data-i18n="heroDesc">همه‌ی سرویس‌های فهرست، از VPS و هاست تا دیتابیس، مرورگر ابری، ساب‌دامنه و پروکسی، یک‌جا در دسترس‌اند؛ وضعیت، محدودیت‌ها و راهکارهای عملی هر مدخل را مقایسه کن و انتخاب را ساده‌تر کن.</p>
+        <div class="hero-tags" aria-hidden="true">
+          <span class="hero-tag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-i18n="heroTag1">جست‌وجوی سریع</span></span>
+          <span class="hero-tag"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-i18n="heroTag2">فیلتر گروه و وضعیت</span></span>
+          <span class="hero-tag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i18n="heroTag3">رابط فارسی و انگلیسی</span></span>
+        </div>
         <div class="hero-links">
           <a class="btn btn-primary" href="#directory"><span data-i18n="heroBrowse">مرور سرویس‌ها</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
           <a class="btn btn-secondary" href="#safety" data-i18n="heroSafety">نکات امنیتی</a>
@@ -768,6 +829,7 @@ html[lang=en] .intro p{line-height:1.68}
       <div class="search-wrap">
         <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input class="search" type="search" id="search" placeholder="جست‌وجو در نام، امکانات یا محدودیت‌ها…" aria-label="جست‌وجو در فهرست سرویس‌ها" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchLabel" autocomplete="off" spellcheck="false">
+        <button class="search-clear" id="search-clear" type="button" hidden aria-label="پاک کردن جست‌وجو" data-i18n-aria="clearSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         <kbd class="search-hint" aria-hidden="true">/</kbd>
       </div>
       <div class="filter-row">
@@ -839,6 +901,9 @@ const I18N={
     heroLead:'سرویس ابری مناسب پروژه‌ات را',
     heroAccent:'آگاهانه‌تر انتخاب کن.',
     heroDesc:'همه‌ی سرویس‌های فهرست، از VPS و هاست تا دیتابیس، مرورگر ابری، ساب‌دامنه و پروکسی، یک‌جا در دسترس‌اند؛ وضعیت، محدودیت‌ها و راهکارهای عملی هر مدخل را مقایسه کن و انتخاب را ساده‌تر کن.',
+    heroTag1:'جست‌وجوی سریع',
+    heroTag2:'فیلتر گروه و وضعیت',
+    heroTag3:'رابط فارسی و انگلیسی',
     heroBrowse:'مرور سرویس‌ها',
     heroSafety:'نکات امنیتی',
     statTotal:'سرویس در فهرست',
@@ -859,6 +924,7 @@ const I18N={
     dirSubtitle:'از سرور و هاست تا دیتابیس، مرورگر ابری، ساب‌دامنه و پروکسی؛ همه‌ی مدخل‌ها الزاماً سرور نیستند.',
     searchPlaceholder:'جست‌وجو در نام، امکانات یا محدودیت‌ها…',
     searchLabel:'جست‌وجو در فهرست سرویس‌ها',
+    clearSearch:'پاک کردن جست‌وجو',
     filterGroups:'فیلتر بر اساس گروه',
     filterStatus:'فیلتر بر اساس وضعیت',
     filterStatusLabel:'وضعیت:',
@@ -900,6 +966,9 @@ const I18N={
     heroLead:'Find the right cloud service for your project',
     heroAccent:'with confidence.',
     heroDesc:'Every service in one place, from VPS and hosting to databases, cloud browsers, subdomains, and proxies. Compare each entry\'s status, limits, and practical workarounds to make a clearer choice.',
+    heroTag1:'Fast search',
+    heroTag2:'Category & status filters',
+    heroTag3:'Persian & English UI',
     heroBrowse:'Explore services',
     heroSafety:'Safety notes',
     statTotal:'services listed',
@@ -920,6 +989,7 @@ const I18N={
     dirSubtitle:'From servers and hosting to databases, cloud browsers, subdomains, and proxies. Not every entry is a server.',
     searchPlaceholder:'Search names, features, or limits…',
     searchLabel:'Search the service directory',
+    clearSearch:'Clear search',
     filterGroups:'Filter by category',
     filterStatus:'Filter by status',
     filterStatusLabel:'Status:',
@@ -965,7 +1035,7 @@ const localized=x=>{
 };
 const groupLabel=id=>{const g=GROUPS.find(item=>item.id===Number(id));return g?g[lang]:''};
 const statusLabel=s=>(STATUS_LABELS[lang]&&STATUS_LABELS[lang][s])||s;
-const searchEl=$('#search'),gridEl=$('#grid'),groupsEl=$('#groups'),statusesEl=$('#statuses'),countEl=$('#count'),resetEl=$('#reset');
+const searchEl=$('#search'),gridEl=$('#grid'),groupsEl=$('#groups'),statusesEl=$('#statuses'),countEl=$('#count'),resetEl=$('#reset'),clearEl=$('#search-clear');
 let lang='fa',group='all',status='all',query='';
 const openIds=new Set();
 let searchIndex=[];
@@ -973,7 +1043,8 @@ let searchIndex=[];
 function buildIndex(){
   searchIndex=DATA.map(x=>{
     const t=localized(x);
-    return norm([x.name,t.name,x.url,t.description,t.limits,t.solutions,groupLabel(x.group),statusLabel(x.status)].join(' '));
+    const en=x.en||{};
+    return norm([x.name,t.name,en.name,x.url,x.description,t.description,en.description,x.limits,t.limits,en.limits,x.solutions,t.solutions,en.solutions,groupLabel(x.group),GROUPS.find(g=>g.id===x.group)&&GROUPS.find(g=>g.id===x.group).fa,GROUPS.find(g=>g.id===x.group)&&GROUPS.find(g=>g.id===x.group).en,statusLabel(x.status),STATUS_LABELS.fa[x.status],STATUS_LABELS.en[x.status]].join(' '));
   });
 }
 function matches(index){
@@ -1063,9 +1134,12 @@ function setLanguage(next,persist=true){
   render();
   if(persist){try{localStorage.setItem('serverbook-lang',lang)}catch(e){}}
 }
+function syncClear(){
+  if(clearEl)clearEl.hidden=!searchEl.value;
+}
 function resetAll(){
   group='all';status='all';query='';searchEl.value='';
-  syncFilters();render();searchEl.focus();
+  syncFilters();syncClear();render();searchEl.focus();
 }
 
 groupsEl.addEventListener('click',e=>{
@@ -1076,7 +1150,8 @@ statusesEl.addEventListener('click',e=>{
   const btn=e.target.closest('[data-status]');if(!btn)return;
   status=btn.dataset.status;syncFilters();render();
 });
-searchEl.addEventListener('input',e=>{query=norm(e.target.value);render()});
+searchEl.addEventListener('input',e=>{query=norm(e.target.value);syncClear();render()});
+if(clearEl)clearEl.addEventListener('click',()=>{searchEl.value='';query='';syncClear();render();searchEl.focus()});
 resetEl.addEventListener('click',resetAll);
 gridEl.addEventListener('click',e=>{if(e.target.closest('[data-reset]'))resetAll()});
 gridEl.addEventListener('toggle',e=>{
