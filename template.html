@@ -539,7 +539,17 @@ img,svg{display:block}
 .fav-btn:hover{color:#f6cd88}
 .fav-btn.on{color:#f6cd88}
 .fav-btn.on svg{fill:currentColor}
+.fav-btn svg{transition:transform .24s cubic-bezier(.2,.9,.3,1.5),fill .2s ease}
 .fav-btn:active{transform:scale(.88)}
+.fav-btn.on svg{animation:star-pop .34s ease}
+@keyframes star-pop{0%{transform:scale(.6) rotate(-14deg)}60%{transform:scale(1.22) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
+.chip-fav svg{transition:fill .2s ease,transform .2s ease}
+.chip-fav[aria-pressed="true"] svg{animation:star-pop .34s ease}
+.chip-fav .chip-count{transition:min-width .18s ease}
+.security-note{color:#bdb6b8;font-size:11.5px;line-height:1.85;margin:0}
+.visit-in-details{margin-top:12px}
+.search-note{margin:0;flex:1 1 100%;order:3;color:#e2b46a;font-size:11px;line-height:1.7}
+@media(prefers-reduced-motion: reduce){.fav-btn svg,.fav-btn.on svg,.chip-fav[aria-pressed="true"] svg{animation:none;transition:none}}
 @media(pointer:coarse){.fav-btn{min-width:44px;min-height:44px}}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .card{
@@ -997,6 +1007,7 @@ html[dir=rtl] .sort{padding:5px 10px 5px 28px;background-position:left 8px cente
     </div>
     <div class="results-bar">
       <p class="count" id="count" aria-live="polite"></p>
+      <p class="search-note" id="search-note" aria-live="polite" hidden></p>
       <div class="results-actions">
         <label class="sort-label" for="sort"><span data-i18n="sortLabel">ترتیب:</span>
           <select id="sort" class="sort">
@@ -1135,6 +1146,11 @@ const I18N={
     clearFavs:'پاک کردن فیلتر نشان‌شده‌ها',
     emptyFavsTitle:'هنوز چیزی نشان نکرده‌ای',
     emptyFavsText:'با ستاره‌ی روی هر کارت، سرویس دلخواهت را نشان کن تا بعداً سریع پیدایش کنی.',
+    typoHint:q=>`نتیجه‌ی دقیقی برای «${q}» نبود؛ نزدیک‌ترین نتایج با غلط‌گیری ساده نمایش داده می‌شود.`,
+    visitSite:'باز کردن سایت',
+    securityTitle:'نکته‌ی امنیتی',
+    securityGeneral:'در این سرویس اطلاعات حساس مثل رمز یا کلید را فقط در صفحه‌ی رسمی خودش وارد کنید و لینک را از منبع اصلی باز کنید.',
+    securityAccount:'این سرویس با حساب کاربری یا کلید دسترسی کار می‌کند: رمز و کلید را فقط در صفحه‌ی رسمی وارد کنید، ورود دومرحله‌ای را روشن کنید و کلید را هر جا لازم نیست نگه ندارید.',
     activeSearch:'جست‌وجو:',
     activeGroup:'گروه:',
     activeStatus:'وضعیت:',
@@ -1230,6 +1246,11 @@ const I18N={
     clearFavs:'Clear starred filter',
     emptyFavsTitle:'Nothing starred yet',
     emptyFavsText:'Tap the star on a card to keep that service handy.',
+    typoHint:q=>`No exact match for "${q}"; showing the closest results with simple typo tolerance.`,
+    visitSite:'Open site',
+    securityTitle:'Security note',
+    securityGeneral:'Enter sensitive details such as passwords or keys only on the service\'s official page, and open the link from the original source.',
+    securityAccount:'This service uses an account or access key: enter the password and key only on the official page, turn on two-step login, and do not keep the key where it is not needed.',
     activeSearch:'Search:',
     activeGroup:'Category:',
     activeStatus:'Status:',
@@ -1266,7 +1287,8 @@ const STATUS_LABELS={
 };
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u064A\u0649]/g,'ی').replace(/\u0643/g,'ک').replace(/\u0629/g,'ه').replace(/[\u0623\u0625\u0622]/g,'ا').replace(/[\u200c\u200d\u200e\u200f\u0640\u064B-\u065F\u0670]/g,'').replace(/\s+/g,' ').trim();
+const toLatin=n=>String(n).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-0x06F0)).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x0660));
+const norm=s=>toLatin(String(s)).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u064A\u0649]/g,'ی').replace(/\u0643/g,'ک').replace(/\u0629/g,'ه').replace(/[\u0623\u0625\u0622]/g,'ا').replace(/[\u200c\u200d\u200e\u200f\u0640\u064B-\u065F\u0670]/g,'').replace(/\s+/g,' ').trim();
 const locale=()=>lang==='fa'?'fa-IR':'en-US';
 const fmt=n=>Number(n).toLocaleString(locale());
 const localized=x=>{
@@ -1311,12 +1333,40 @@ function buildIndex(){
     return norm([x.name,x.en&&x.en.name,x.url,x.description,x.en&&x.en.description,x.limits,x.en&&x.en.limits,x.solutions,x.en&&x.en.solutions,g&&g.fa,g&&g.en,STATUS_LABELS.fa[x.status],STATUS_LABELS.en[x.status]].join(' '));
   });
 }
+let typoActive=false;
+function editDistance(a,b){
+  const m=a.length,n=b.length;
+  let pp=null,p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){
+    const cur=[i];
+    for(let j=1;j<=n;j++){
+      const cost=a[i-1]===b[j-1]?0:1;
+      cur[j]=Math.min(p[j]+1,cur[j-1]+1,p[j-1]+cost);
+      if(pp&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])cur[j]=Math.min(cur[j],pp[j-2]+1);
+    }
+    pp=p;p=cur;
+  }
+  return p[n];
+}
+function closeEnough(token,word){
+  if(token.length<3||word.length<3)return false;
+  if(Math.abs(token.length-word.length)>1)return false;
+  return editDistance(token,word)<=1;
+}
+function fuzzyMatch(index){
+  const words=index.split(' ');
+  return query.split(' ').filter(Boolean).every(token=>words.some(w=>closeEnough(token,w)));
+}
 function matches(index){
   if(!query)return true;
   if(index.includes(query))return true;
   const tight=query.replace(/ /g,'');
   if(tight&&index.replace(/ /g,'').includes(tight))return true;
   return query.split(' ').every(token=>index.includes(token));
+}
+function matchesSmart(index){
+  if(matches(index))return true;
+  return fuzzyMatch(index);
 }
 function countText(shown,total){
   return lang==='fa'
@@ -1372,6 +1422,11 @@ const linkify=s=>esc(s).replace(/(https?:\/\/[^\s<]+)/g,url=>{
   const clean=tail?url.slice(0,-tail.length):url;
   return `<a href="${clean.replace(/"/g,'%22')}" target="_blank" rel="noopener noreferrer">${clean}</a>${tail}`;
 });
+function needsAccount(x){
+  const words=['کلید','رمز','اکانت','حساب','ورود','توکن','کاربری','key','password','login','account','token','ssh'];
+  const blob=String([x.limits,x.solutions,x.en&&x.en.limits,x.en&&x.en.solutions].join(' ')).toLowerCase();
+  return words.some(w=>blob.includes(w));
+}
 function detailLines(text){
   const lines=String(text||'').split('\n').map(line=>line.trim().replace(/^[-•*]\s*/,'')).filter(Boolean);
   return lines.length>1?`<ul class="points">${lines.map(line=>`<li>${linkify(line)}</li>`).join('')}</ul>`:`<p>${linkify(text)}</p>`;
@@ -1391,15 +1446,25 @@ function renderCard(x){
     <p class="desc">${highlight(text.description)}</p>
     <details class="details" data-id="${x.id}"${openIds.has(x.id)?' open':''}>
       <summary><span>${esc(t.detailsSummary)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <div class="details-body"><h4>${esc(t.limitsTitle)}</h4>${detailLines(text.limits)}<h4>${esc(t.solutionsTitle)}</h4>${detailLines(text.solutions)}</div>
+      <div class="details-body"><h4>${esc(t.limitsTitle)}</h4>${detailLines(text.limits)}<h4>${esc(t.solutionsTitle)}</h4>${detailLines(text.solutions)}<h4>${esc(t.securityTitle)}</h4><p class="security-note">${esc(needsAccount(x)?t.securityAccount:t.securityGeneral)}</p>${url?`<a class="visit visit-in-details" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(visitAria)}">${esc(t.visitSite)} <span aria-hidden="true">↗</span></a>`:''}</div>
     </details>
     <div class="foot">${url?`<a class="visit" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(visitAria)}">${esc(t.visitService)} <span aria-hidden="true">↗</span></a>`:''}<button class="copy-link" type="button" data-copy-link="${x.id}" aria-label="${esc(t.copyLink)}" title="${esc(t.copyLink)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span class="copy-link-text" aria-live="polite"></span></button><button class="fav-btn${favOn?' on':''}" type="button" data-fav="${x.id}" aria-pressed="${favOn}" aria-label="${esc(favAria)}" title="${esc(favAria)}">${FAV_SVG}</button><span class="number">#${String(x.id).padStart(2,'0')}</span></div>
   </article>`;
 }
 function render(){
   const t=I18N[lang];
-  const result=sorted(DATA.filter((x,i)=>(!favOnly||favIds.has(x.id))&&(group==='all'||x.group===Number(group))&&(status==='all'||x.status===status)&&matches(searchIndex[i]||'')));
+  const pool=DATA.filter(x=>(!favOnly||favIds.has(x.id))&&(group==='all'||x.group===Number(group))&&(status==='all'||x.status===status));
+  const poolIndex=pool.map(x=>searchIndex[DATA.indexOf(x)]||'');
+  let result=pool.filter((x,i)=>matches(poolIndex[i]));
+  typoActive=false;
+  if(!result.length&&query){
+    const fuzzy=pool.filter((x,i)=>fuzzyMatch(poolIndex[i]));
+    if(fuzzy.length){result=fuzzy;typoActive=true}
+  }
+  result=sorted(result);
   countEl.innerHTML=countText(result.length,DATA.length);
+  const hintEl=$('#search-note');
+  if(hintEl){hintEl.hidden=!typoActive;if(typoActive)hintEl.textContent=I18N[lang].typoHint((searchEl.value||'').trim())}
   if(countEl.textContent!==render.lastCount&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     countEl.classList.remove('bump');void countEl.offsetWidth;countEl.classList.add('bump');
   }
