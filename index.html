@@ -550,6 +550,11 @@ img,svg{display:block}
 .security-note{color:#bdb6b8;font-size:11.5px;line-height:1.85;margin:0}
 .visit-in-details{margin-top:12px}
 .compare-btn{margin-top:12px;margin-inline-end:8px}
+.compare-foot{display:inline-flex;align-items:center;justify-content:center;min-width:24px;min-height:24px;padding:0;border:0;border-radius:6px;background:none;color:#8d8587;cursor:pointer;transition:color .18s ease,transform .18s ease}
+.compare-foot svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.compare-foot:hover{color:var(--accent-text)}
+.compare-foot:active{transform:scale(.88)}
+@media(pointer:coarse){.compare-foot{min-width:44px;min-height:44px}}
 .compare{width:min(640px,calc(100vw - 24px));max-height:min(86vh,720px);overflow:auto;padding:0;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:#141317;color:var(--text)}
 .compare::backdrop{background:rgba(6,6,8,.62)}
 @media(prefers-reduced-motion: no-preference){
@@ -1195,6 +1200,7 @@ const I18N={
     linkCopied:'کپی شد',
     linkSelect:'لینک انتخاب شد؛ با Ctrl+C کپی کن',
     compareBtn:'مقایسه',
+    compareCard:'مقایسه با سرویس دیگر',
     compareTitle:'مقایسه‌ی سرویس‌ها',
     comparePick:'سرویس دیگر را برای مقایسه انتخاب کن',
     compareSame:'یکسان',
@@ -1311,6 +1317,7 @@ const I18N={
     linkCopied:'Copied',
     linkSelect:'Link selected; press Ctrl+C to copy',
     compareBtn:'Compare',
+    compareCard:'Compare with another service',
     compareTitle:'Compare services',
     comparePick:'Choose another service to compare',
     compareSame:'Same',
@@ -1553,7 +1560,7 @@ function renderCard(x){
       <summary><span>${esc(t.detailsSummary)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="details-body"><h4>${esc(t.limitsTitle)}</h4>${detailLines(text.limits)}<h4>${esc(t.solutionsTitle)}</h4>${detailLines(text.solutions)}<h4>${esc(t.securityTitle)}</h4><p class="security-note">${esc(needsAccount(x)?t.securityAccount:t.securityGeneral)}</p>${url?`<a class="visit visit-in-details" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(visitAriaSite)}">${esc(t.visitSite)} <span aria-hidden="true">↗</span></a>`:''}<button class="visit compare-btn" type="button" data-compare="${x.id}">${esc(t.compareBtn)}</button></div>
     </details>
-    <div class="foot">${url?`<a class="visit" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(visitAriaService)}">${esc(t.visitService)} <span aria-hidden="true">↗</span></a>`:''}<button class="copy-link" type="button" data-copy-link="${x.id}" aria-label="${esc(t.copyLink)}" title="${esc(t.copyLink)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span class="copy-link-text" aria-live="polite"></span></button><button class="fav-btn${favOn?' on':''}" type="button" data-fav="${x.id}" aria-pressed="${favOn}" aria-label="${esc(favAria)}" title="${esc(favAria)}">${FAV_SVG}</button><span class="number">#${String(x.id).padStart(2,'0')}</span></div>
+    <div class="foot">${url?`<a class="visit" href="${esc(url.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(visitAriaService)}">${esc(t.visitService)} <span aria-hidden="true">↗</span></a>`:''}<button class="compare-foot" type="button" data-compare="${x.id}" aria-label="${esc(t.compareCard)}" title="${esc(t.compareCard)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button><button class="copy-link" type="button" data-copy-link="${x.id}" aria-label="${esc(t.copyLink)}" title="${esc(t.copyLink)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span class="copy-link-text" aria-live="polite"></span></button><button class="fav-btn${favOn?' on':''}" type="button" data-fav="${x.id}" aria-pressed="${favOn}" aria-label="${esc(favAria)}" title="${esc(favAria)}">${FAV_SVG}</button><span class="number">#${String(x.id).padStart(2,'0')}</span></div>
   </article>`;
 }
 function render(){

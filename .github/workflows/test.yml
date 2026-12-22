@@ -8,4 +8,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      # Tests only check consistency of the committed files; without this step a
+      # stale data.json/index.html (source.md, en.json or template.html changed
+      # but scripts/build.py not re-run) would pass CI green.
+      - name: Rebuild published output from sources
+        run: python scripts/build.py
+      - name: Fail if committed output is out of date
+        run: git diff --exit-code
       - run: python -m unittest discover -s tests
