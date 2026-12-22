@@ -441,6 +441,7 @@ img,svg{display:block}
 .search::placeholder{color:#8d8588;opacity:1}
 .search:hover{border-color:rgba(255,255,255,.24)}
 .search:focus{border-color:var(--accent-text);outline:none;box-shadow:0 0 0 3px rgba(213,31,52,.38)}
+.search::-webkit-search-cancel-button,.search::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
 .search:not(:placeholder-shown)+.search-hint{display:none}
 .search-clear{
   position:absolute;
@@ -620,6 +621,7 @@ img,svg{display:block}
   .card:hover{border-color:rgba(255,107,120,.42);transform:translateY(-3px);box-shadow:0 18px 36px rgba(0,0,0,.26)}
 }
 .card:focus-within{border-color:rgba(255,107,120,.42)}
+.card:focus{outline:2px solid var(--accent-text);outline-offset:3px}
 .card-top{display:flex;align-items:center;gap:12px;min-width:0}
 .icon{
   width:44px;
@@ -864,6 +866,7 @@ html[lang=en] .intro p{line-height:1.68}
 @keyframes reveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
 @keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
 .count.bump{animation:bump .3s ease}
+.active-filter,.search-note{animation:reveal .18s ease both}
 mark.hit{background:rgba(255,107,120,.28);color:#fff;border-radius:3px;padding:0 1px}
 mark.hit:dir(rtl){background:rgba(255,107,120,.28)}
 @media(prefers-reduced-motion:reduce){.count.bump{animation:none}}
@@ -1533,7 +1536,7 @@ function renderCard(x){
   const visitAriaService=lang==='fa'?`مشاهده سرویس ${text.name} در زبانه جدید`:`Visit service ${text.name} in a new tab`;
   const favOn=favIds.has(x.id);
   const favAria=`${favOn?t.favRemove:t.favAdd}: ${text.name}`;
-  return `<article class="card" data-id="${x.id}" id="svc-${x.id}">
+  return `<article class="card" data-id="${x.id}" id="svc-${x.id}" tabindex="-1">
     <div class="card-top">
       <span class="icon" aria-hidden="true">${esc(monogram)}</span>
       <div class="title"><h3 dir="auto">${highlight(text.name)}</h3>${url?`<span class="domain">${esc(url.domain)}</span>`:''}</div>
@@ -1666,6 +1669,7 @@ function applyLanguage(){
   document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(key in t)el.textContent=t[key]});
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{const key=el.dataset.i18nPlaceholder;if(key in t)el.placeholder=t[key]});
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>{const key=el.dataset.i18nAria;if(key in t)el.setAttribute('aria-label',t[key])});
+  if(searchEl&&/Mac|iPhone|iPad/i.test((navigator.platform||'')+' '+(navigator.userAgent||'')))searchEl.setAttribute('aria-label',(t.searchLabel||'').replace('Ctrl+K','⌘K'));
   document.querySelectorAll('[data-lang]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.lang===lang)));
 }
 function setLanguage(next,persist=true){
@@ -1785,18 +1789,17 @@ function focusService(){
     const details=card.querySelector('details');
     if(details&&!details.open){details.open=true;openIds.add(id)}
     card.scrollIntoView({block:'center'});
-    const btn=card.querySelector('.copy-link')||card;
     card.classList.add('flash');
     setTimeout(()=>card.classList.remove('flash'),1800);
-    btn.focus({preventScroll:true});
+    card.focus({preventScroll:true});
   },120);
   return true;
 }
 window.addEventListener('hashchange',()=>{
   const cm=(location.hash||'').match(/^#compare-(\d+)(?:-(\d+))?$/);
   if(cm){openCompare(Number(cm[1]),cm[2]&&Number(cm[2]),{fromUrl:true});return}
+  if(compareEl&&compareEl.open)compareEl.close();
   focusService();
-  if(compareEl&&compareEl.open&&!/^#svc-\d+$/.test(location.hash||''))compareEl.close()
 });
 const compareEl=$('#compare'),compareBody=$('#compare-body'),compareSelect=$('#compare-select'),compareTitle=$('#compare-title'),compareClose=$('#compare-close');
 let compareA=null,compareB=null;
@@ -1897,6 +1900,7 @@ if(btn.dataset.lang!==lang){
 document.addEventListener('keydown',e=>{
   const tag=(e.target.tagName||'').toLowerCase();
   const typing=tag==='input'||tag==='textarea'||e.target.isContentEditable;
+  if(compareEl&&compareEl.open)return;
   if(e.key==='k'&&(e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey){e.preventDefault();searchEl.focus();searchEl.select();return}
   if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey)return;
   if(typing)return;
@@ -1930,6 +1934,8 @@ if(toTop){
   });
   onScroll();
 }
+const searchHintEl=document.querySelector('.search-hint');
+if(searchHintEl&&/Mac|iPhone|iPad/i.test((navigator.platform||'')+' '+(navigator.userAgent||'')))searchHintEl.textContent='⌘K';
 let savedLang='fa';
 try{const saved=localStorage.getItem('serverbook-lang');if(saved==='fa'||saved==='en')savedLang=saved}catch(e){}
 readUrl();
