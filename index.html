@@ -1744,7 +1744,14 @@ if(shareEl)shareEl.addEventListener('click',()=>{
   const t=I18N[lang];
   const label=shareEl.querySelector('.share-text');
   const done=()=>{shareEl.classList.add('copied');if(label)label.textContent=t.shareCopied;clearTimeout(shareEl._timer);shareEl._timer=setTimeout(()=>{shareEl.classList.remove('copied');if(label)label.textContent=t.shareView},1800)};
-  const fallback=()=>{history.replaceState(null,'',href);done()};
+  const fallback=()=>{
+    if(!label)return;
+    label.textContent=href;
+    const range=document.createRange();range.selectNodeContents(label);
+    const sel=getSelection();sel.removeAllRanges();sel.addRange(range);
+    clearTimeout(shareEl._timer);
+    shareEl._timer=setTimeout(()=>{label.textContent=I18N[lang].shareView;getSelection().removeAllRanges()},2500);
+  };
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(href).then(done,fallback);
   else fallback();
 });
@@ -1770,9 +1777,16 @@ gridEl.addEventListener('click',e=>{
     const href=location.origin+location.pathname+location.search+`#svc-${id}`;
     const label=copyBtn.querySelector('.copy-link-text');
     const done=()=>{if(label){label.textContent=I18N[lang].linkCopied;setTimeout(()=>{label.textContent=''},1600)}copyBtn.classList.add('copied');setTimeout(()=>copyBtn.classList.remove('copied'),1600)};
-    const select=()=>{if(label)label.textContent=I18N[lang].linkSelect;const range=document.createRange();range.selectNodeContents(label||copyBtn);const sel=getSelection();sel.removeAllRanges();sel.addRange(range)};
+    const select=()=>{
+      if(!label)return;
+      label.textContent=href;
+      const range=document.createRange();range.selectNodeContents(label);
+      const sel=getSelection();sel.removeAllRanges();sel.addRange(range);
+      clearTimeout(copyBtn._st);
+      copyBtn._st=setTimeout(()=>{label.textContent=I18N[lang].linkSelect;getSelection().removeAllRanges()},2500);
+    };
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(href).then(done,select);
-    else{history.replaceState(null,'',`#svc-${id}`);done()}
+    else{history.replaceState(null,'',`#svc-${id}`);select()}
     return;
   }
   const part=e.target.closest('[data-clear-empty]');if(!part)return;
@@ -1789,6 +1803,8 @@ function focusService(){
   if(!DATA.some(x=>x.id===id))return false;
   openIds.add(id);
   group='all';status='all';query='';favOnly=false;searchEl.value='';
+  // reseting filters is part of opening the deep link, not a new state: don't push a history entry
+  urlStateKey=currentUrlKey();
   syncFilters();syncClear();updateChipCounts();render();
   setTimeout(()=>{
     const card=document.getElementById('svc-'+id);
