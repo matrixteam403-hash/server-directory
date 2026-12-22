@@ -1091,7 +1091,7 @@ html[dir=rtl] .sort{padding:5px 10px 5px 28px;background-position:left 8px cente
   <section class="security" id="safety" aria-labelledby="safety-title">
     <div class="security-head">
       <div class="section-label" data-i18n="safetyLabel">استفاده مسئولانه</div>
-      <h2 id="safety-title" data-i18n="safetyTitle">امنیت و مسئولیت استفاده</h2>
+      <h2 id="safety-title" tabindex="-1" data-i18n="safetyTitle">امنیت و مسئولیت استفاده</h2>
       <p class="security-lead" data-i18n="safetyLead">سرویس رایگان به معنی بی‌خطر یا بی‌هزینه نیست. پیش از ورود اطلاعات حساس یا اجرای دستورها، شرایط و مجوز سرویس را بررسی کن.</p>
     </div>
     <div class="safety-grid">
@@ -1636,7 +1636,8 @@ function readUrl(){
     const so=params.get('sort');
     if(so&&SORTS.includes(so))sortBy=so;
     const l=params.get('lang');
-    if((l==='fa'||l==='en')&&l!==savedLang){savedLang=l;try{localStorage.setItem('serverbook-lang',l)}catch(e){}}
+    // ?lang= applies to this view only; the saved preference changes only via the language buttons
+    urlLang=(l==='fa'||l==='en')?l:null;
     if(params.get('fav')==='1')favOnly=true;
   }catch(e){}
 }
@@ -1687,7 +1688,7 @@ function setLanguage(next,persist=true){
   updateStats();
   render();
   if(compareEl&&compareEl.open&&compareA)openCompare(compareA,compareB,{fromUrl:true});
-  if(persist){try{localStorage.setItem('serverbook-lang',lang)}catch(e){}}
+  if(persist){try{localStorage.setItem('serverbook-lang',lang)}catch(e){}savedLang=lang}
 }
 function syncClear(){
   if(clearEl)clearEl.hidden=!searchEl.value;
@@ -1736,6 +1737,16 @@ if(activeEl)activeEl.addEventListener('click',e=>{
   syncFilters();updateChipCounts();render();
 });
 resetEl.addEventListener('click',resetAll);
+// in-page jumps (hero CTA, nav link, skip link): move focus to the section heading so keyboard users don't tab from the top
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a)return;
+  const href=a.getAttribute('href');
+  const id=href&&href.slice(1);
+  if(!id||/^svc-\d+$/.test(id)||/^compare-/.test(id))return;
+  const heading=document.getElementById(id==='directory'?'directory-title':id==='safety'?'safety-title':id);
+  if(heading&&heading!==document.body)setTimeout(()=>heading.focus({preventScroll:true}),60);
+});
 const favChip=$('#fav-chip');
 if(favChip)favChip.addEventListener('click',()=>{favOnly=!favOnly;renderAnimated(render)});
 const shareEl=$('#share');
@@ -1937,7 +1948,7 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('popstate',()=>{
   group='all';status='all';query='';sortBy='default';favOnly=false;searchEl.value='';
-  readUrl();if(sortEl)sortEl.value=sortBy;syncFilters();syncClear();updateChipCounts();
+  readUrl();{const effLang=urlLang||savedLang;if(effLang!==lang)setLanguage(effLang,false)}if(sortEl)sortEl.value=sortBy;syncFilters();syncClear();updateChipCounts();
   urlStateKey=currentUrlKey();
   renderAnimated(render);
   if(/^#svc-\d+$/.test(location.hash))setTimeout(focusService,90);
@@ -1967,11 +1978,12 @@ if(toTop){
 const searchHintEl=document.querySelector('.search-hint');
 if(searchHintEl&&/Mac|iPhone|iPad/i.test((navigator.platform||'')+' '+(navigator.userAgent||'')))searchHintEl.textContent='⌘K';
 let savedLang='fa';
+let urlLang=null;
 try{const saved=localStorage.getItem('serverbook-lang');if(saved==='fa'||saved==='en')savedLang=saved}catch(e){}
 readUrl();
 try{history.replaceState({sb:1},'',location.href)}catch(e){}
 urlStateKey=currentUrlKey();
-setLanguage(savedLang,false);
+setLanguage(urlLang||savedLang,false);
 if(sortEl)sortEl.value=sortBy;
 focusService(); // deep link on load: open the card from #svc-N
 {const cm=(location.hash||'').match(/^#compare-(\d+)(?:-(\d+))?$/);if(cm)openCompare(Number(cm[1]),cm[2]&&Number(cm[2]),{fromUrl:true});}
