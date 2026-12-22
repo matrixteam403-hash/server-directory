@@ -825,7 +825,7 @@ html[lang=en] .intro p{line-height:1.68}
   .warning{padding:14px 14px;font-size:12px}
   .directory{padding:38px 0 36px}
   .toolbar{padding:12px;border-radius:15px}
-  .search{height:48px;font-size:12.5px}
+  .search{height:48px;font-size:16px}
   .search-hint{display:none}
   .card{padding:16px}
   .results-bar{margin:15px 0 11px}
@@ -879,8 +879,11 @@ mark.hit:dir(rtl){background:rgba(255,107,120,.28)}
 .grid:not(.settled) .card:nth-child(5){animation-delay:.12s}
 .grid:not(.settled) .card:nth-child(6){animation-delay:.15s}
 .grid:not(.settled) .card:nth-child(7){animation-delay:.18s}
-.grid:not(.settled) .card:nth-child(8){animation-delay:.21s}
-.grid:not(.settled) .card:nth-child(n+9){animation-delay:.24s}
+  .grid:not(.settled) .card:nth-child(8){animation-delay:.21s}
+  .grid:not(.settled) .card:nth-child(9){animation-delay:.24s}
+  .grid:not(.settled) .card:nth-child(10){animation-delay:.27s}
+  .grid:not(.settled) .card:nth-child(11){animation-delay:.3s}
+  .grid:not(.settled) .card:nth-child(n+12){animation-delay:.33s}
 .grid.leaving .card{animation:card-out .16s ease forwards}
 @keyframes card-out{to{opacity:0;transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.grid.leaving .card{animation:none}}
@@ -1415,7 +1418,7 @@ function sorted(items){
 let lastRenderKey='',vtRunning=false;
 function renderAnimated(fn){
   const key=JSON.stringify([group,status,query,sortBy,lang]);
-  if(key===lastRenderKey||vtRunning||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches||!document.startViewTransition){fn();return}
+  if(key===lastRenderKey||vtRunning||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches||!document.startViewTransition){fn();lastRenderKey=key;return}
   lastRenderKey=key;
   vtRunning=true;
   const vt=document.startViewTransition(fn);
@@ -1803,16 +1806,18 @@ window.addEventListener('hashchange',()=>{
 });
 const compareEl=$('#compare'),compareBody=$('#compare-body'),compareSelect=$('#compare-select'),compareTitle=$('#compare-title'),compareClose=$('#compare-close');
 let compareA=null,compareB=null;
+let preDialogHash='';
 function compareUrl(a,b){return `#compare-${a}${b?'-'+b:''}`}
 function comparePairs(){
   const a=DATA.find(x=>x.id===compareA),b=DATA.find(x=>x.id===compareB);
   if(!a||!b)return null;
   const t=I18N[lang],la=localized(a),lb=localized(b);
   const tags=x=>{const g=groupLabel(x.group),s=statusLabel(x.status);return [g,s]};
+  const tagSep=lang==='fa'?'، ':', ';
   const rows=[
     {k:t.compareStatus,va:statusLabel(a.status),vb:statusLabel(b.status),diff:a.status!==b.status},
     {k:t.compareGroup,va:groupLabel(a.group),vb:groupLabel(b.group),diff:a.group!==b.group},
-    {k:t.compareTags,va:tags(a).join('، '),vb:tags(b).join('، '),diff:tags(a).join('|')!==tags(b).join('|')},
+    {k:t.compareTags,va:tags(a).join(tagSep),vb:tags(b).join(tagSep),diff:tags(a).join('|')!==tags(b).join('|')},
     {k:t.compareLinks,va:a.url||'',vb:b.url||'',diff:(a.url||'')!==(b.url||''),link:true},
   ];
   return {a,b,la,lb,rows,t};
@@ -1841,6 +1846,7 @@ function syncCompareUrl(){
 }
 function openCompare(a,b,opts={}){
   if(!compareEl)return false;
+  if(!compareEl.open)preDialogHash=/^#svc-\d+$/.test(location.hash)?location.hash:'';
   compareA=Number(a);
   const others=DATA.filter(x=>x.id!==compareA);
   compareB=b&&Number(b)!==compareA&&DATA.some(x=>x.id===Number(b))?Number(b):(others[0]&&others[0].id);
@@ -1874,8 +1880,11 @@ if(compareEl){
   }
   compareEl.addEventListener('close',()=>{
     compareA=null;compareB=null;
-    const m=(location.hash||'').match(/^#svc-(\d+)$/);
-    if(location.hash.startsWith('#compare-'))history.replaceState(history.state,'',location.pathname+location.search+(m?'#svc-'+m[1]:''));
+    if(location.hash.startsWith('#compare-')){
+      const restore=preDialogHash;
+      preDialogHash='';
+      history.replaceState(history.state,'',location.pathname+location.search+restore);
+    }
     urlStateKey=currentUrlKey();
   });
 }
@@ -1911,6 +1920,7 @@ window.addEventListener('popstate',()=>{
   readUrl();if(sortEl)sortEl.value=sortBy;syncFilters();syncClear();updateChipCounts();
   urlStateKey=currentUrlKey();
   renderAnimated(render);
+  if(/^#svc-\d+$/.test(location.hash))setTimeout(focusService,90);
 });
 const toTop=$('#to-top');
 if(toTop){
