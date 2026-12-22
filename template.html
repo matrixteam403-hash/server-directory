@@ -939,7 +939,7 @@ html[dir=rtl] .sort{padding:5px 10px 5px 28px;background-position:left 8px cente
   .chip[aria-pressed=true] .chip-count{background:transparent;color:HighlightText}
 }
 @media print{
-  .header,.skip-link,.visual,.hero-tags,.hero-links,.hero-stats,.toolbar,.active-filters,.results-actions,.to-top,.footer,dialog.compare{display:none!important}
+  .header,.skip-link,.visual,.hero-tags,.hero-links,.hero-stats,.toolbar,.active-filters,.results-actions,.guide-strip,.to-top,.footer,dialog.compare{display:none!important}
   body{background:#fff!important;color:#000!important}
   .wrap{width:100%!important}
   .hero,.card,.guide,.intro article,.panel{border:1px solid #777!important;box-shadow:none!important;background:#fff!important;color:#000!important;break-inside:avoid}
@@ -1477,7 +1477,7 @@ function countText(shown,total){
 function countWith(patch){
   const g=patch.group!==undefined?patch.group:group;
   const s=patch.status!==undefined?patch.status:status;
-  return DATA.filter((x,i)=>(g==='all'||x.group===Number(g))&&(s==='all'||x.status===s)&&matches(searchIndex[i]||'')).length;
+  return DATA.filter((x,i)=>(!favOnly||favIds.has(x.id))&&(g==='all'||x.group===Number(g))&&(s==='all'||x.status===s)&&matches(searchIndex[i]||'')).length;
 }
 
 function renderFilters(){
@@ -1510,11 +1510,14 @@ function safeUrl(raw){
 }
 function highlight(raw){
   const safe=esc(raw);
-  const tokens=query.split(' ').filter(Boolean).sort((a,b)=>b.length-a.length);
+  const rawTokens=(searchEl.value||'').split(' ').map(s=>s.trim()).filter(Boolean);
+  const tokens=[...new Set([...rawTokens,...query.split(' ').filter(Boolean)])].sort((a,b)=>b.length-a.length);
   if(!tokens.length)return safe;
-  const pattern=tokens.map(tok=>tok.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+  // between every two characters we allow an optional ZWNJ, so terms like سیستم‌عامل
+  // highlight in text that contains the ZWNJ (search itself matches after norm strips it)
+  const variant=t=>[...t].map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\u200c?');
   try{
-    return safe.replace(new RegExp(`(${pattern})`,'gi'),m=>`<mark class="hit">${m}</mark>`);
+    return safe.replace(new RegExp(`(${tokens.map(variant).join('|')})`,'gi'),m=>`<mark class="hit">${m}</mark>`);
   }catch(e){return safe}
 }
 const linkify=s=>esc(s).replace(/(https?:\/\/[^\s<]+)/g,url=>{
@@ -1571,6 +1574,7 @@ function render(){
     countEl.classList.remove('bump');void countEl.offsetWidth;countEl.classList.add('bump');
   }
   render.lastCount=countEl.textContent;
+  updateChipCounts();
   const hasFilter=group!=='all'||status!=='all'||!!query||favOnly;
   resetEl.hidden=!hasFilter;
   if(activeEl){
@@ -1587,7 +1591,7 @@ function render(){
   clearTimeout(render.outTimer);
   render.timer=setTimeout(()=>{
     const animate=!gridEl.classList.contains('settled');
-    const swap=()=>{gridEl.innerHTML=result.length?result.map(renderCard).join(''):`<div class="empty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg><h3>${favOnly&&!favIds.size?esc(t.emptyFavsTitle):esc(t.emptyTitle)}</h3><p>${favOnly&&!favIds.size?esc(t.emptyFavsText):query?esc(t.emptyQuery(query)):esc(t.emptyText)}</p>${query?`<button class="reset reset-search" type="button" data-clear-empty="search">${esc(t.clearSearch)}</button>`:''}${group!=='all'?`<button class="reset reset-group" type="button" data-clear-empty="group">${esc(t.clearGroup)}</button>`:''}${status!=='all'?`<button class="reset reset-status" type="button" data-clear-empty="status">${esc(t.clearStatus)}</button>`:''}${favOnly?`<button class="reset reset-favs" type="button" data-clear-empty="favs">${esc(t.clearFavs)}</button>`:''}<button class="reset" type="button" data-reset>${esc(t.resetFilters)}</button></div>`;
+    const swap=()=>{gridEl.innerHTML=result.length?result.map(renderCard).join(''):`<div class="empty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg><h3>${favOnly&&!favIds.size?esc(t.emptyFavsTitle):esc(t.emptyTitle)}</h3><p>${favOnly&&!favIds.size?esc(t.emptyFavsText):query?esc(t.emptyQuery((searchEl.value||'').trim()||query)):esc(t.emptyText)}</p>${query?`<button class="reset reset-search" type="button" data-clear-empty="search">${esc(t.clearSearch)}</button>`:''}${group!=='all'?`<button class="reset reset-group" type="button" data-clear-empty="group">${esc(t.clearGroup)}</button>`:''}${status!=='all'?`<button class="reset reset-status" type="button" data-clear-empty="status">${esc(t.clearStatus)}</button>`:''}${favOnly?`<button class="reset reset-favs" type="button" data-clear-empty="favs">${esc(t.clearFavs)}</button>`:''}<button class="reset" type="button" data-reset>${esc(t.resetFilters)}</button></div>`;
     if(animate)requestAnimationFrame(()=>gridEl.classList.add('settled'));
     gridEl.classList.remove('leaving');
   syncFavFilter();
