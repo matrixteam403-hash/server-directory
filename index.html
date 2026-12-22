@@ -1517,8 +1517,12 @@ function safeUrl(raw){
 }
 function highlight(raw){
   const safe=esc(raw);
-  const rawTokens=(searchEl.value||'').split(' ').map(s=>s.trim()).filter(Boolean);
-  const tokens=[...new Set([...rawTokens,...query.split(' ').filter(Boolean)])].sort((a,b)=>b.length-a.length);
+  // highlight on the same normalization the search uses, so terms that match via norm
+  // (ك/ک, ى/ی, آ/ا, ة/ه, diacritics, ZWNJ, Persian digits) are marked in the results too
+  const set=new Set((searchEl.value||'').split(' ').map(s=>s.trim()).filter(Boolean));
+  set.forEach(t=>{try{norm(t).split(' ').filter(Boolean).forEach(w=>set.add(w))}catch(e){}});
+  query.split(' ').filter(Boolean).forEach(w=>set.add(w));
+  const tokens=[...set].sort((a,b)=>b.length-a.length);
   if(!tokens.length)return safe;
   // between every two characters we allow an optional ZWNJ, so terms like سیستم‌عامل
   // highlight in text that contains the ZWNJ (search itself matches after norm strips it)
@@ -1818,12 +1822,19 @@ function focusService(){
   const m=(location.hash||'').match(/^#svc-(\d+)$/);
   if(!m)return false;
   const id=Number(m[1]);
-  if(!DATA.some(x=>x.id===id))return false;
+  const item=DATA.find(x=>x.id===id);
+  if(!item)return false;
   openIds.add(id);
-  group='all';status='all';query='';favOnly=false;searchEl.value='';
-  // reseting filters is part of opening the deep link, not a new state: don't push a history entry
+  // only clear filters when they hide the card; otherwise history jumps over a
+  // #svc-N entry (e.g. Back/Forward after a copy-link fallback) would wipe the active search
+  const visible=(!favOnly||favIds.has(id))&&(group==='all'||item.group===Number(group))&&(status==='all'||item.status===status)&&matches(searchIndex[DATA.indexOf(item)]||'');
+  if(!visible){
+    group='all';status='all';query='';favOnly=false;searchEl.value='';
+    syncFilters();syncClear();updateChipCounts();
+  }
+  // resetting (or keeping) filters is part of opening the deep link, not a new state: don't push a history entry
   urlStateKey=currentUrlKey();
-  syncFilters();syncClear();updateChipCounts();render();
+  render();
   setTimeout(()=>{
     const card=document.getElementById('svc-'+id);
     if(!card)return;
