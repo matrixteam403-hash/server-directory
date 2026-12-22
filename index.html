@@ -1442,6 +1442,7 @@ function buildIndex(){
   });
 }
 let typoActive=false;
+const fuzzyWords=new Set();
 function editDistance(a,b){
   const m=a.length,n=b.length;
   let pp=null,p=Array.from({length:n+1},(_,j)=>j);
@@ -1472,9 +1473,12 @@ function matches(index){
   if(tight&&index.replace(/ /g,'').includes(tight))return true;
   return query.split(' ').every(token=>index.includes(token));
 }
-function matchesSmart(index){
+// what render() actually shows for an item: an exact match, or — when nothing in the
+// pool matches exactly — the typo-tolerant (fuzzy) match, mirroring the grid's fallback
+function shownMatches(index,poolIndex){
+  if(!query)return true;
   if(matches(index))return true;
-  return fuzzyMatch(index);
+  return !poolIndex.some(i=>matches(i))&&fuzzyMatch(index);
 }
 function countText(shown,total){
   return lang==='fa'
@@ -1484,7 +1488,9 @@ function countText(shown,total){
 function countWith(patch){
   const g=patch.group!==undefined?patch.group:group;
   const s=patch.status!==undefined?patch.status:status;
-  return DATA.filter((x,i)=>(!favOnly||favIds.has(x.id))&&(g==='all'||x.group===Number(g))&&(s==='all'||x.status===s)&&matches(searchIndex[i]||'')).length;
+  const pool=DATA.filter(x=>(!favOnly||favIds.has(x.id))&&(g==='all'||x.group===Number(g))&&(s==='all'||x.status===s));
+  const idx=pool.map(x=>searchIndex[DATA.indexOf(x)]||'');
+  return pool.filter((x,i)=>shownMatches(idx[i],idx)).length;
 }
 
 function renderFilters(){
@@ -1522,6 +1528,8 @@ function highlight(raw){
   const set=new Set((searchEl.value||'').split(' ').map(s=>s.trim()).filter(Boolean));
   set.forEach(t=>{try{norm(t).split(' ').filter(Boolean).forEach(w=>set.add(w))}catch(e){}});
   query.split(' ').filter(Boolean).forEach(w=>set.add(w));
+  // typo fallback: mark the words that actually matched, so the user sees why a card appeared
+  if(typoActive)fuzzyWords.forEach(w=>set.add(w));
   const tokens=[...set].sort((a,b)=>b.length-a.length);
   if(!tokens.length)return safe;
   // between every two characters we allow an optional ZWNJ, so terms like سیستم‌عامل
@@ -1572,10 +1580,13 @@ function render(){
   const pool=DATA.filter(x=>(!favOnly||favIds.has(x.id))&&(group==='all'||x.group===Number(group))&&(status==='all'||x.status===status));
   const poolIndex=pool.map(x=>searchIndex[DATA.indexOf(x)]||'');
   let result=pool.filter((x,i)=>matches(poolIndex[i]));
-  typoActive=false;
+  typoActive=false;fuzzyWords.clear();
   if(!result.length&&query){
     const fuzzy=pool.filter((x,i)=>fuzzyMatch(poolIndex[i]));
-    if(fuzzy.length){result=fuzzy;typoActive=true}
+    if(fuzzy.length){result=fuzzy;typoActive=true;
+      const words=poolIndex.join(' ').split(' ');
+      query.split(' ').forEach(tok=>{if(tok.length>=3)words.forEach(w=>{if(closeEnough(tok,w))fuzzyWords.add(w)})});
+    }
   }
   result=sorted(result);
   countEl.innerHTML=countText(result.length,DATA.length);
@@ -1827,7 +1838,9 @@ function focusService(){
   openIds.add(id);
   // only clear filters when they hide the card; otherwise history jumps over a
   // #svc-N entry (e.g. Back/Forward after a copy-link fallback) would wipe the active search
-  const visible=(!favOnly||favIds.has(id))&&(group==='all'||item.group===Number(group))&&(status==='all'||item.status===status)&&matches(searchIndex[DATA.indexOf(item)]||'');
+  const inPool=(!favOnly||favIds.has(id))&&(group==='all'||item.group===Number(group))&&(status==='all'||item.status===status);
+  const poolIdx=inPool?DATA.filter(x=>(!favOnly||favIds.has(x.id))&&(group==='all'||x.group===Number(group))&&(status==='all'||x.status===status)).map(x=>searchIndex[DATA.indexOf(x)]||''):[];
+  const visible=inPool&&shownMatches(searchIndex[DATA.indexOf(item)]||'',poolIdx);
   if(!visible){
     group='all';status='all';query='';favOnly=false;searchEl.value='';
     syncFilters();syncClear();updateChipCounts();
