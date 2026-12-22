@@ -728,6 +728,15 @@ img,svg{display:block}
 .empty h3{margin:0 0 5px;color:#fff;font-size:15px;font-weight:700}
 .empty p{margin:0 auto 16px;max-width:410px;color:var(--muted);font-size:12px}
 .empty .reset{min-height:38px}
+.empty.error{border-color:rgba(255,107,120,.45);background:var(--accent-soft)}
+.skel{display:flex;flex-direction:column;gap:10px;padding:19px;border:1px solid rgba(255,255,255,.08);border-radius:15px;background:linear-gradient(145deg,#18161a 0%,#101114 100%)}
+.skel span{display:block;border-radius:7px;background:rgba(255,255,255,.07)}
+.skel .s-icon{width:44px;height:44px;border-radius:12px}
+.skel .s-line{height:10px}
+.skel .s-60{width:60%}.skel .s-40{width:40%}.skel .s-80{width:80%}
+.skel{animation:skel-pulse 1.3s ease-in-out infinite}
+@keyframes skel-pulse{50%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.skel{animation:none}}
 .no-script{margin:18px 0 0;padding:14px 16px;border:1px dashed var(--border-strong);border-radius:12px;color:var(--text-soft);font-size:12.5px}
 .active-filters{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 13px}
 .active-filter{
@@ -889,7 +898,7 @@ mark.hit:dir(rtl){background:rgba(255,107,120,.28)}
   .grid:not(.settled) .card:nth-child(10){animation-delay:.27s}
   .grid:not(.settled) .card:nth-child(11){animation-delay:.3s}
   .grid:not(.settled) .card:nth-child(n+12){animation-delay:.33s}
-.grid.leaving .card{animation:card-out .16s ease forwards}
+.grid.leaving .card,.grid.leaving .skel{animation:card-out .16s ease forwards}
 @keyframes card-out{to{opacity:0;transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.grid.leaving .card{animation:none}}
 .chip{animation:chip-in .22s ease backwards}
@@ -958,6 +967,7 @@ html[dir=rtl] .sort{padding:5px 10px 5px 28px;background-position:left 8px cente
   h1{font-size:24px!important}
 }
 </style>
+<noscript><style>.grid.loading{display:none}</style></noscript>
 </head>
 <body id="top">
 <a class="skip-link" href="#directory" data-i18n="skip">رفتن به فهرست سرویس‌ها</a>
@@ -1089,7 +1099,12 @@ html[dir=rtl] .sort{padding:5px 10px 5px 28px;background-position:left 8px cente
       </ol>
       <button class="guide-close" type="button" id="guide-close" aria-label="بستن راهنما" data-i18n-aria="guideDismiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </aside>
-    <div class="grid" id="grid"></div>
+    <div class="grid loading" id="grid" aria-busy="true">
+      <div class="skel" aria-hidden="true"><span class="s-icon"></span><span class="s-line s-60"></span><span class="s-line s-40"></span><span class="s-line"></span><span class="s-line s-80"></span></div>
+      <div class="skel" aria-hidden="true"><span class="s-icon"></span><span class="s-line s-60"></span><span class="s-line s-40"></span><span class="s-line"></span><span class="s-line s-80"></span></div>
+      <div class="skel" aria-hidden="true"><span class="s-icon"></span><span class="s-line s-60"></span><span class="s-line s-40"></span><span class="s-line"></span><span class="s-line s-80"></span></div>
+      <div class="skel" aria-hidden="true"><span class="s-icon"></span><span class="s-line s-60"></span><span class="s-line s-40"></span><span class="s-line"></span><span class="s-line s-80"></span></div>
+    </div>
     <noscript><p class="no-script" data-i18n="noScript">برای دیدن فهرست سرویس‌ها، جاوااسکریپت مرورگر را روشن کنید.</p></noscript>
   </section>
 
@@ -1255,6 +1270,9 @@ const I18N={
     emptyTitle:'نتیجه‌ای پیدا نشد',
     emptyText:'عبارت جست‌وجو یا فیلترها را تغییر بده و دوباره امتحان کن.',
     emptyQuery:q=>`هیچ سرویسی با «${q}» پیدا نشد.`,
+    loadErrorTitle:'بارگذاری فهرست ناموفق بود',
+    loadErrorText:'داده‌ی سرویس‌ها بارگذاری نشد یا مرورگر از اجرای این بخش جلوگیری کرد. صفحه را دوباره بارگذاری کن.',
+    retry:'بارگذاری دوباره',
     safetyLabel:'استفاده مسئولانه',
     safetyTitle:'امنیت و مسئولیت استفاده',
     safetyLead:'سرویس رایگان به معنی بی‌خطر یا بی‌هزینه نیست. پیش از ورود اطلاعات حساس یا اجرای دستورها، شرایط و مجوز سرویس را بررسی کن.',
@@ -1372,6 +1390,9 @@ const I18N={
     emptyTitle:'No services found',
     emptyText:'Adjust your search or filters and try again.',
     emptyQuery:q=>`No service matches “${q}”.`,
+    loadErrorTitle:'Could not load the directory',
+    loadErrorText:'The service data did not load, or the browser blocked this part of the page. Reload the page to try again.',
+    retry:'Reload',
     safetyLabel:'USE RESPONSIBLY',
     safetyTitle:'Safety and responsible use',
     safetyLead:'Free does not mean safe or cost-free. Before you share sensitive data or run commands, check the service\'s terms and permissions.',
@@ -1408,6 +1429,19 @@ const groupLabel=id=>{const g=GROUPS.find(item=>item.id===Number(id));return g?g
 const statusLabel=s=>(STATUS_LABELS[lang]&&STATUS_LABELS[lang][s])||s;
 const searchEl=$('#search'),gridEl=$('#grid'),groupsEl=$('#groups'),statusesEl=$('#statuses'),countEl=$('#count'),resetEl=$('#reset'),clearEl=$('#search-clear'),activeEl=$('#active-filters');
 let lang='fa',group='all',status='all',query='',sortBy='default',favOnly=false;
+// if anything breaks before the first render, replace the loading skeleton with a readable error and a retry button
+function showLoadError(){
+  if(!gridEl)return;
+  const t=I18N[lang]||I18N.fa;
+  gridEl.classList.remove('loading','leaving');
+  gridEl.setAttribute('aria-busy','false');
+  gridEl.innerHTML=`<div class="empty error" role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 3.5 19h17L12 4Z"/><path d="M12 9.5v4.5M12 16.8h.01"/></svg><h3>${esc(t.loadErrorTitle)}</h3><p>${esc(t.loadErrorText)}</p><button class="reset" type="button" data-retry>${esc(t.retry)}</button></div>`;
+  const btn=gridEl.querySelector('[data-retry]');
+  if(btn)btn.addEventListener('click',()=>{try{location.reload()}catch(e){}});
+}
+const gridBusy=()=>gridEl&&gridEl.getAttribute('aria-busy')==='true';
+window.addEventListener('error',()=>{if(gridBusy())showLoadError()});
+window.addEventListener('unhandledrejection',()=>{if(gridBusy())showLoadError()});
 const FAV_KEY='serverbook-favs';
 const favIds=new Set();
 try{JSON.parse(localStorage.getItem(FAV_KEY)||'[]').forEach(id=>{if(DATA.some(x=>x.id===Number(id)))favIds.add(Number(id))})}catch(e){}
@@ -1614,6 +1648,7 @@ function render(){
   render.timer=setTimeout(()=>{
     const animate=!gridEl.classList.contains('settled');
     const swap=()=>{gridEl.innerHTML=result.length?result.map(renderCard).join(''):`<div class="empty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg><h3>${favOnly&&!favIds.size?esc(t.emptyFavsTitle):esc(t.emptyTitle)}</h3><p>${favOnly&&!favIds.size?esc(t.emptyFavsText):query?esc(t.emptyQuery((searchEl.value||'').trim()||query)):esc(t.emptyText)}</p>${query?`<button class="reset reset-search" type="button" data-clear-empty="search">${esc(t.clearSearch)}</button>`:''}${group!=='all'?`<button class="reset reset-group" type="button" data-clear-empty="group">${esc(t.clearGroup)}</button>`:''}${status!=='all'?`<button class="reset reset-status" type="button" data-clear-empty="status">${esc(t.clearStatus)}</button>`:''}${favOnly?`<button class="reset reset-favs" type="button" data-clear-empty="favs">${esc(t.clearFavs)}</button>`:''}<button class="reset" type="button" data-reset>${esc(t.resetFilters)}</button></div>`;
+    gridEl.classList.remove('loading');gridEl.setAttribute('aria-busy','false');
     if(animate)requestAnimationFrame(()=>gridEl.classList.add('settled'));
     gridEl.classList.remove('leaving');
   syncFavFilter();
@@ -1626,6 +1661,7 @@ function render(){
   },0);
 }
 let urlStateKey=null;
+let typingSession=false,typingTimer=0,urlReplaceNext=false;
 function currentUrlKey(){
   return JSON.stringify([query,(searchEl.value||'').trim(),group,status,sortBy,favOnly]);
 }
@@ -1641,9 +1677,9 @@ function syncUrl(){
     const qs=params.toString();
     const href=location.pathname+(qs?'?'+qs:'')+location.hash;
     const key=currentUrlKey();
-    if(urlStateKey!==null&&key!==urlStateKey)history.pushState({sb:1},'',href);
+    if(urlStateKey!==null&&key!==urlStateKey&&!urlReplaceNext)history.pushState({sb:1},'',href);
     else history.replaceState({sb:1},'',href);
-    urlStateKey=key;
+    urlStateKey=key;urlReplaceNext=false;
   }catch(e){}
 }
 function readUrl(){
@@ -1744,9 +1780,18 @@ if(guideClose)guideClose.addEventListener('click',()=>{
   document.querySelector('#directory-title').focus({preventScroll:true});
 });
 syncGuide();
-searchEl.addEventListener('input',e=>{query=norm(e.target.value);syncClear();updateChipCounts();render()});
+searchEl.addEventListener('input',e=>{
+  // coalesce one typing burst into one history entry: first keystroke pushes, later ones replace it
+  urlReplaceNext=typingSession;
+  typingSession=true;
+  clearTimeout(typingTimer);
+  typingTimer=setTimeout(()=>{typingSession=false},900);
+  query=norm(e.target.value);syncClear();updateChipCounts();render()
+});
+searchEl.addEventListener('blur',()=>{typingSession=false;clearTimeout(typingTimer)});
 searchEl.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
+  typingSession=false;clearTimeout(typingTimer);
   if(searchEl.value){e.preventDefault();searchEl.value='';query='';syncClear();updateChipCounts();render()}
 });
 if(clearEl)clearEl.addEventListener('click',()=>{searchEl.value='';query='';syncClear();updateChipCounts();render();searchEl.focus()});
@@ -1802,6 +1847,7 @@ gridEl.addEventListener('click',e=>{
     const label=`${on?t.favRemove:t.favAdd}: ${name}`;
     favBtn.setAttribute('aria-label',label);favBtn.setAttribute('title',label);
     syncFavFilter();
+    if(favOnly&&!on){render();const chip=$('#fav-chip');if(chip)chip.focus({preventScroll:true})}
     return;
   }
   const copyBtn=e.target.closest('[data-copy-link]');
@@ -1978,6 +2024,7 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();searchEl.focus();
 });
 window.addEventListener('popstate',()=>{
+  typingSession=false;clearTimeout(typingTimer);
   group='all';status='all';query='';sortBy='default';favOnly=false;searchEl.value='';
   readUrl();{const effLang=urlLang||savedLang;if(effLang!==lang)setLanguage(effLang,false)}if(sortEl)sortEl.value=sortBy;syncFilters();syncClear();updateChipCounts();
   urlStateKey=currentUrlKey();
@@ -2012,6 +2059,7 @@ let savedLang='fa';
 let urlLang=null;
 try{const saved=localStorage.getItem('serverbook-lang');if(saved==='fa'||saved==='en')savedLang=saved}catch(e){}
 readUrl();
+syncClear();
 try{history.replaceState({sb:1},'',location.href)}catch(e){}
 urlStateKey=currentUrlKey();
 setLanguage(urlLang||savedLang,false);
