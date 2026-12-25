@@ -79,6 +79,26 @@ class Tests(unittest.TestCase):
         self.assertEqual(embedded, self.data)
         self.assertNotIn("__DATA__", self.index)
 
+    def test_seo_markup_is_in_template_and_generated_page(self):
+        twitter_site = '<meta name="twitter:site" content="@MatrixTeam403">'
+        self.assertIn(twitter_site, self.template)
+        self.assertIn(twitter_site, self.index)
+
+        json_ld_pattern = r'<script type="application/ld\+json">(.*?)</script>'
+        template_data = [json.loads(block) for block in re.findall(json_ld_pattern, self.template, re.S)]
+        index_data = [json.loads(block) for block in re.findall(json_ld_pattern, self.index, re.S)]
+        self.assertTrue(template_data, "JSON-LD must exist in template.html")
+        self.assertEqual(template_data, index_data)
+        self.assertTrue(all(item["@context"] == "https://schema.org" for item in template_data))
+        self.assertTrue(
+            any(
+                child.get("@type") == "Organization"
+                for item in template_data
+                for child in item.get("@graph", [])
+            ),
+            "Organization structured data must remain present",
+        )
+
     def test_sort_options(self):
         self.assertIn("const SORTS=['default','name','status','group'];", self.index)
         self.assertIn("params.set('sort',sortBy)", self.index)
