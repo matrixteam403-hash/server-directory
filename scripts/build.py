@@ -3,7 +3,7 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-EXPECTED_ENTRIES = 51
+EXPECTED_ENTRIES = 60
 PERSIAN_RE = re.compile(r"[\u0600-\u06FF]")
 
 
