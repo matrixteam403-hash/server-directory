@@ -401,6 +401,54 @@
   },
   {
     "id": 26,
+    "name": "Render Free Web Services",
+    "url": "https://render.com/",
+    "group": 1,
+    "status": "active",
+    "description": "پلتفرم میزبانی مدیریت‌شده برای اپ‌های وب پویا و APIهای کوچک با Node.js، Python، Ruby، Go، Rust، Elixir یا Docker؛ VPS یا ماشین اختصاصی نیست. پلن Free فعلی ۵۱۲ مگابایت RAM و کمتر از یک CPU دارد. مستندات رسمی: https://render.com/docs/free",
+    "limits": "- پس از ۱۵ دقیقه بی‌ترافیکی ورودی HTTP یا WebSocket، سرویس می‌خوابد و بیدارشدن معمولاً حدود یک دقیقه زمان می‌برد؛ هر workspace ماهانه ۷۵۰ ساعت رایگان دارد و ساعت‌ها منتقل نمی‌شوند.\n- فایل‌سیستم موقتی است، persistent disk و SSH ندارد و restart یا استقرار دوباره می‌تواند فایل‌های محلی را پاک کند.\n- از سقف مصرف و شرایط ترافیک پلن رایگان عبور نکنید؛ Render می‌تواند در مصرف غیرعادی سرویس را متوقف کند.",
+    "solutions": "- برای دمو، نمونه‌سازی و پروژه‌های شخصی کم‌ترافیک از آن استفاده کنید؛ برای اجرای دائمی، داده محلی پایدار یا سرویس تولیدی به گزینه مناسب‌تری نیاز است.\n- داده مهم را در ذخیره‌ساز جداگانه نگه دارید و سهم ساعت، انتقال داده و ساخت را در مستندات قیمت‌گذاری بررسی کنید: https://render.com/pricing",
+    "en": {
+      "name": "Render Free Web Services",
+      "description": "Managed hosting for dynamic web apps and small APIs built with Node.js, Python, Ruby, Go, Rust, Elixir, or Docker; it is not a VPS or dedicated machine. The current Free plan has 512 MB RAM and less than one CPU. Official docs: https://render.com/docs/free",
+      "limits": "- After 15 minutes without inbound HTTP or WebSocket traffic, a service spins down; waking it typically takes about one minute. Each workspace gets 750 free instance hours per month, with no rollover.\n- The filesystem is ephemeral; persistent disks and SSH are unavailable, and restarts or redeployments can erase local files.\n- Stay within the free-plan usage and traffic rules; Render may suspend services with unusual traffic.",
+      "solutions": "- Use it for demos, prototypes, and low-traffic hobby projects; continuous operation, durable local data, or production workloads need a more suitable option.\n- Keep important data in a separate datastore and check the official limits for hours, bandwidth, and builds: https://render.com/pricing"
+    }
+  },
+  {
+    "id": 27,
+    "name": "Vercel Hobby",
+    "url": "https://vercel.com/",
+    "group": 1,
+    "status": "active",
+    "description": "میزبانی مدیریت‌شده برای سایت‌های استاتیک، فرانت‌اند و توابع serverless، با سقف‌های ماهانه؛ VPS کامل، دسترسی root یا ماشین همیشه‌روشن نیست. پلن Hobby فقط برای استفاده شخصی یا غیرتجاری است. مستندات رسمی: https://vercel.com/docs/plans/hobby",
+    "limits": "- سهمیه‌ها شامل فراخوانی Function، CPU و انتقال داده است؛ Function حداکثر ۳۰۰ ثانیه اجرا می‌شود و پس از عبور از بیشتر سقف‌ها معمولاً باید تا دوره بعد صبر کرد؛ خرید مصرف اضافه در Hobby ممکن نیست.\n- استفاده تجاری یا تیمی برای این پلن مجاز/مناسب نیست و سرویس دائمی یا پردازش پس‌زمینه ارائه نمی‌کند.\n- شرایط رسمی درباره استفاده از محتوای Hobby برای بهبود محصولات و آموزش مدل‌ها توضیح می‌دهد؛ تنظیمات حساب و سیاست جاری را پیش از بارگذاری داده بررسی کنید.",
+    "solutions": "- برای نمونه‌کار، وبلاگ، فرانت‌اند و APIهای سبک غیرتجاری مناسب است؛ آن را جای VPS یا backend دائمی نگیرید.\n- فهرست سقف‌ها و شرایط استفاده منصفانه را بخوانید و برای تیم یا کسب‌وکار پلن متناسب را بررسی کنید: https://vercel.com/docs/limits/fair-use-guidelines",
+    "en": {
+      "name": "Vercel Hobby",
+      "description": "Managed hosting for static sites, frontends, and serverless functions, with monthly usage caps; it is not a full VPS, root-access machine, or always-on server. The Hobby plan is for personal or non-commercial use only. Official docs: https://vercel.com/docs/plans/hobby",
+      "limits": "- Allowances include Function invocations, CPU, and data transfer; a Function runs for up to 300 seconds. After most included limits are exceeded, users generally must wait for the next period; Hobby cannot purchase extra usage.\n- The plan is not intended for commercial or team use and does not provide a persistent server or background process.\n- Vercel’s terms discuss using Hobby content to improve products and train models; review current account settings and policy before uploading data.",
+      "solutions": "- Use it for portfolios, blogs, frontends, and light non-commercial APIs; do not treat it as a VPS or persistent backend.\n- Review the limits and fair-use rules, and choose an appropriate plan for teams or business use: https://vercel.com/docs/limits/fair-use-guidelines"
+    }
+  },
+  {
+    "id": 28,
+    "name": "Netlify Free Plan",
+    "url": "https://www.netlify.com/",
+    "group": 1,
+    "status": "active",
+    "description": "میزبانی وب با استقرار از Git و CDN، به‌همراه Netlify Functions برای کد سمت سرور و رویدادها در محیط موقتی serverless؛ VPS یا سرویس stateful دائمی نیست. پلن Free جاری ۳۰۰ اعتبار ماهانه دارد. مستندات رسمی: https://www.netlify.com/pricing/",
+    "limits": "- پلن Free سقف سخت ۳۰۰ اعتبار در ماه دارد و شارژ خودکار ندارد؛ با تمام شدن سهمیه، پروژه‌ها تا دوره بعد متوقف می‌شوند. اعتبارهای مصرف‌نشده منتقل نمی‌شوند.\n- Functions بر اساس زمان اجرا و حافظه مصرف اعتبار می‌کنند؛ اجرای آن‌ها موقتی است و برای state دائمی یا اتصال‌های طولانی مناسب نیست.\n- Build هم‌زمان و تعداد پروژه هم محدود است؛ قیمت‌گذاری و مصارف اعتبار ممکن است تغییر کنند.",
+    "solutions": "- برای سایت استاتیک، نمونه‌سازی و API سبک مناسب است؛ مصرف Functions، درخواست‌ها و پهنای‌باند را در داشبورد پایش کنید.\n- برای پردازش طولانی، backend ماندگار یا بار پایدار به سرویس دیگری نیاز دارید؛ جزئیات محاسبه اعتبار را در مستندات رسمی بخوانید: https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/",
+    "en": {
+      "name": "Netlify Free Plan",
+      "description": "Web hosting with Git deployment and CDN, plus Netlify Functions for server-side code and events in an ephemeral serverless runtime; it is not a VPS or persistent stateful service. The current Free plan has 300 monthly credits. Official docs: https://www.netlify.com/pricing/",
+      "limits": "- Free has a hard limit of 300 credits per month and no auto-recharge; projects pause when the limit is reached until the next cycle. Unused credits do not roll over.\n- Functions consume credits based on runtime and memory; execution is ephemeral and is not suitable for persistent state or long-lived connections.\n- Concurrent builds and project count are also limited; credit pricing and usage rules may change.",
+      "solutions": "- Suitable for static sites, prototypes, and light APIs; monitor Function, request, and bandwidth consumption in the dashboard.\n- Long-running work, a persistent backend, or sustained workloads need another service; review the official credit documentation: https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/"
+    }
+  },
+  {
+    "id": 29,
     "name": "Altare",
     "url": "https://console.altare.gg/",
     "group": 2,
@@ -416,7 +464,7 @@
     }
   },
   {
-    "id": 27,
+    "id": 30,
     "name": "Sandbox0",
     "url": "https://sandbox0.ai/",
     "group": 2,
@@ -432,7 +480,7 @@
     }
   },
   {
-    "id": 28,
+    "id": 31,
     "name": "Boxd.sh",
     "url": "https://app.boxd.sh/",
     "group": 2,
@@ -448,7 +496,7 @@
     }
   },
   {
-    "id": 29,
+    "id": 32,
     "name": "Wispbyte",
     "url": "https://wispbyte.com/",
     "group": 2,
@@ -464,7 +512,7 @@
     }
   },
   {
-    "id": 30,
+    "id": 33,
     "name": "Prepare.sh (Hetzner)",
     "url": "https://prepare.sh/",
     "group": 2,
@@ -480,7 +528,7 @@
     }
   },
   {
-    "id": 31,
+    "id": 34,
     "name": "KataBump (OVH فرانسه)",
     "url": "https://katabump.com/",
     "group": 2,
@@ -496,7 +544,7 @@
     }
   },
   {
-    "id": 32,
+    "id": 35,
     "name": "Freestyle.sh",
     "url": "https://dash.freestyle.sh/",
     "group": 2,
@@ -512,7 +560,103 @@
     }
   },
   {
-    "id": 33,
+    "id": 36,
+    "name": "Oracle Cloud Infrastructure Always Free Compute",
+    "url": "https://www.oracle.com/cloud/free/",
+    "group": 2,
+    "status": "conditional",
+    "description": "ماشین مجازی ابری لینوکس با منابع Always Free در منطقه خانگی حساب: تا دو نمونه E2.1.Micro یا سهم ماهانه A1.Flex معادل ۲ OCPU و ۱۲ گیگابایت RAM. ثبت‌نام به احراز هویت و کارت نیاز دارد و ظرفیت همیشه در دسترس نیست. مستندات رسمی: https://docs.oracle.com/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
+    "limits": "- منابع رایگان فقط در home region و تا سقف مشخص قابل ساخت‌اند؛ ممکن است خطای کمبود ظرفیت رخ دهد و Oracle می‌تواند VMهای کم‌مصرف را طبق قواعد idle طی یک بازه ۷روزه reclaim کند.\n- E2.1.Micro دارای یک‌هشتم OCPU و ۱ GB RAM است؛ سهم A1 مجموعاً ۲ OCPU و ۱۲ GB RAM است. فضای Block Volume رایگان نیز سقف دارد.\n- ثبت‌نام معمولاً شماره تلفن و کارت اعتباری یا debit card واجد شرایط برای احراز هویت می‌خواهد؛ اعتبار ۳۰۰ دلاری فقط trial جداگانه ۳۰روزه است، نه سهم Always Free.",
+    "solutions": "- هنگام ساخت، فقط منابع و imageهای دارای برچسب Always Free Eligible را در home region انتخاب کنید و مصرف، IP عمومی، شبکه و سهم دیسک را کنترل کنید.\n- برای SSH کلید امن بسازید؛ اتصال مستقیم اینترنتی به subnet و قواعد شبکه مناسب نیاز دارد. در صورت کمبود ظرفیت بعداً دوباره تلاش کنید و برای داده مهم پشتیبان داشته باشید.",
+    "en": {
+      "name": "Oracle Cloud Infrastructure Always Free Compute",
+      "description": "Linux cloud VMs with Always Free resources in the account home region: up to two E2.1.Micro instances or a monthly A1.Flex allowance equivalent to 2 OCPUs and 12 GB RAM. Signup requires verification and a card, and capacity is not guaranteed. Official docs: https://docs.oracle.com/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
+      "limits": "- Free resources are limited to the home region and stated allowances; capacity errors can occur, and Oracle may reclaim underused VMs under its seven-day idle rules.\n- E2.1.Micro has one-eighth OCPU and 1 GB RAM; the A1 allowance totals 2 OCPUs and 12 GB RAM. Free Block Volume storage is capped.\n- Signup generally requires a phone number and an eligible credit or debit card for identity verification; the $300 credit is a separate 30-day trial, not part of Always Free.",
+      "solutions": "- Select only shapes and images marked Always Free Eligible in the home region and monitor resource, public-IP, network, and storage allowances.\n- Use an SSH key; direct internet access requires suitable subnet and network rules. Retry later if capacity is unavailable and keep backups of important data."
+    }
+  },
+  {
+    "id": 37,
+    "name": "Koyeb Free Instance",
+    "url": "https://www.koyeb.com/",
+    "group": 2,
+    "status": "conditional",
+    "description": "یک نمونه کوچک مدیریت‌شده برای Web Service با ۰٫۱ vCPU، ۵۱۲ مگابایت RAM و ۲ گیگابایت SSD؛ Worker، VPS و دیسک پایدار نیست. برای هر سازمان یک نمونه رایگان در یکی از دو منطقه محدود ارائه می‌شود. مستندات رسمی: https://www.koyeb.com/docs/reference/instances",
+    "limits": "- Free Instance فقط برای Web Service است و پس از یک ساعت بی‌ترافیکی به صفر مقیاس می‌شود؛ Worker، Volume پایدار و مقیاس‌دهی سفارشی ندارد.\n- منطقه به Frankfurt یا Washington, D.C. محدود است و هر سازمان فقط یک نمونه دارد.\n- Koyeb برای اعتبارسنجی حساب کارت می‌خواهد و مستنداتش احتمال پیش‌مجوز ۲۹ دلاری را ذکر می‌کند؛ شرایط پرداخت را پیش از ثبت‌نام بررسی کنید.",
+    "solutions": "- برای نمونه‌سازی، دمو یا سرویس وب کم‌ترافیک استفاده کنید و برای داده پایدار از ذخیره‌ساز مناسب جداگانه کمک بگیرید.\n- برای Worker، چند نمونه، مناطق دیگر یا استفاده تولیدی، پلن‌ها و قیمت جاری را بررسی کنید؛ روی uptime پیوسته حساب نکنید.",
+    "en": {
+      "name": "Koyeb Free Instance",
+      "description": "A small managed Web Service instance with 0.1 vCPU, 512 MB RAM, and 2 GB SSD; it is not a Worker, VPS, or persistent disk. One free instance is available per organization in one of two limited regions. Official docs: https://www.koyeb.com/docs/reference/instances",
+      "limits": "- The Free Instance is only for Web Services and scales to zero after one hour without traffic; Workers, persistent Volumes, and custom scaling are unavailable.\n- Regions are limited to Frankfurt or Washington, D.C., and each organization gets one instance.\n- Koyeb requires a card for account validation and its documentation mentions a possible $29 pre-authorization; review payment terms before signup.",
+      "solutions": "- Use it for prototypes, demos, or low-traffic web services and keep durable data in a separate suitable datastore.\n- Review current plans and pricing for Workers, multiple instances, other regions, or production use; do not rely on continuous uptime."
+    }
+  },
+  {
+    "id": 38,
+    "name": "Northflank Developer Sandbox",
+    "url": "https://northflank.com/",
+    "group": 2,
+    "status": "conditional",
+    "description": "محیط رایگان کانتینری برای نمونه‌سازی، سرویس‌های کوچک و jobها؛ پلن Developer Sandbox تا ۲۰ دلار منابع Cloud ماهانه و یک کلاستر BYOC محدود دارد. افزودن روش پرداخت برای ساخت منابع لازم است و BYOC رایگان نیست. مستندات رسمی: https://northflank.com/pricing",
+    "limits": "- پلن رایگان سهمیه سرویس، job و database/addon دارد، GPU ندارد و اجرای هم‌زمان job محدود است؛ برای production توصیه نشده است.\n- افزودن کارت برای ایجاد resource اجباری است؛ کارت تا زمان استفاده از سرویس پولی شارژ نمی‌شود.\n- منابع BYOC همچنان در حساب cloud provider خود کاربر هزینه دارند؛ دو صفحه رسمی درباره تعداد پروژه اختلاف دارند، بنابراین مقدار دقیق را در داشبورد بررسی کنید.",
+    "solutions": "- برای نمونه‌سازی و اپ کوچک منابع Northflank Cloud را زیر سقف ماهانه نگه دارید. هزینه زیرساخت BYOC را جدا حساب کنید و پیش از ساخت منابع پولی، کارت و بودجه را بررسی کنید.\n- برای production، GPU یا مقیاس بالاتر پلن‌های فعلی و محدودیت‌های رسمی را بخوانید.",
+    "en": {
+      "name": "Northflank Developer Sandbox",
+      "description": "A free container environment for prototypes, small services, and jobs; Developer Sandbox includes up to $20 per month in Cloud resources and one limited BYOC cluster. A payment method is required to create resources, and BYOC is not free. Official docs: https://northflank.com/pricing",
+      "limits": "- The free plan has service, job, and database/addon allowances, no GPU support, and limited concurrent job execution; it is not recommended for production.\n- A card is required to create resources; it is not charged until paid services are used.\n- BYOC infrastructure remains billable by the the user's cloud provider; two official pages conflict on project count, so check the dashboard for the current value.",
+      "solutions": "- Use Northflank Cloud resources within the monthly allowance for prototypes and small apps. Budget separately for BYOC and review card and billing terms before creating paid resources.\n- Check current plans and official quotas for production, GPU, or larger-scale workloads."
+    }
+  },
+  {
+    "id": 39,
+    "name": "Deno Deploy Free Plan",
+    "url": "https://deno.com/deploy",
+    "group": 2,
+    "status": "conditional",
+    "description": "میزبانی serverless/edge برای برنامه‌های JavaScript و TypeScript با API وب، SSR و taskهای زمان‌بندی‌شده؛ VPS یا پردازش دائمی پس‌زمینه نیست. پلن Free سهمیه دارد، اما Deno تعطیلی Deploy را برای آوریل ۲۰۲۷ اعلام کرده است. مستندات رسمی: https://deno.com/deploy/pricing/",
+    "limits": "- سهمیه Free شامل درخواست ورودی، انتقال داده، CPU، حافظه و KV محدود است؛ برنامه پس از بی‌ترافیکی متوقف می‌شود و eviction یا قطع پردازش طولانی ممکن است رخ دهد.\n- دیسک محلی و runtime برای فرایند دائمی نیستند؛ حافظه و اندازه deployment نیز سقف دارد.\n- نکته مهم: Deno اعلام کرده Deploy در آوریل ۲۰۲۷ تعطیل می‌شود و برنامه‌های فعلی فقط تا آن زمان اجرا خواهند شد.",
+    "solutions": "- برای APIها و برنامه‌های وب کوتاه یا قابل‌بازیابی استفاده کنید و سهمیه ماهانه را بررسی کنید. کار دائمی یا طولانی را به صف یا سرویس دیگری بسپارید.\n- برای پروژه تازه، تاریخ تعطیلی اعلام‌شده را در برنامه مهاجرت لحاظ کنید: https://deno.com/blog/cloudflare",
+    "en": {
+      "name": "Deno Deploy Free Plan",
+      "description": "Serverless/edge hosting for JavaScript and TypeScript apps, web APIs, SSR, and scheduled tasks; it is not a VPS or permanent background process. The Free plan has quotas, but Deno has announced that Deploy will shut down in April 2027. Official docs: https://deno.com/deploy/pricing/",
+      "limits": "- The Free plan has capped inbound requests, data transfer, CPU, memory, and KV; apps stop after inactivity, and eviction or interruption of long work can occur.\n- Local disk and runtime are not for permanent processes; memory and deployment size are capped.\n- Important: Deno has announced that Deploy will shut down in April 2027, and existing apps will run only until then.",
+      "solutions": "- Use it for APIs and short or restartable web workloads, and monitor monthly quotas. Move permanent or long-running work to a queue or another service.\n- Account for the announced shutdown in any new project’s migration plan: https://deno.com/blog/cloudflare"
+    }
+  },
+  {
+    "id": 40,
+    "name": "Hugging Face Spaces",
+    "url": "https://huggingface.co/spaces",
+    "group": 2,
+    "status": "conditional",
+    "description": "پلتفرم میزبانی دموهای ML و برنامه‌های Static، Gradio یا Docker؛ CPU Basic حدود ۲ هسته، ۱۶ گیگابایت RAM و ۵۰ گیگابایت دیسک موقتی دارد. Static Space رایگان است و ZeroGPU سهمیه محدود دارد؛ Gradio/Docker محاسباتی ممکن است به پلن پولی نیاز داشته باشد. مستندات رسمی: https://huggingface.co/docs/hub/en/spaces-overview",
+    "limits": "- دیسک پیش‌فرض موقتی است و با توقف یا restart داده‌ها از بین می‌روند؛ CPU Basic پس از بیش از ۴۸ ساعت بی‌فعالیتی می‌خوابد.\n- سخت‌افزار GPU معمولی و منابع ارتقایافته پولی‌اند. ZeroGPU فقط در شرایط واجد شرایطی و با سهمیه روزانه محدود ارائه می‌شود و فقط با Gradio سازگار است.\n- CPU Basic بدون هزینه سخت‌افزار ساعتی است، اما ایجاد Gradio یا Docker محاسباتی برای حساب شخصی ممکن است به پلن پولی نیاز داشته باشد؛ قیمت و شرایط حساب را پیش از ساخت بررسی کنید.",
+    "solutions": "- برای سایت استاتیک، دموهای سبک CPU یا ML و نمونه‌سازی استفاده کنید؛ برای داده ماندگار از Storage Bucket و برای کلیدها از Space Secrets کمک بگیرید.\n- پیش از انتخاب GPU، شرایط ZeroGPU، صف، سهمیه و نرخ سخت‌افزار پولی را از مستندات رسمی بررسی کنید: https://huggingface.co/docs/hub/en/spaces-zerogpu",
+    "en": {
+      "name": "Hugging Face Spaces",
+      "description": "A platform for ML demos and Static, Gradio, or Docker apps; CPU Basic has about 2 vCPUs, 16 GB RAM, and 50 GB of non-persistent disk. Static Spaces are free and ZeroGPU has a limited quota; compute-based Gradio/Docker may require a paid plan. Official docs: https://huggingface.co/docs/hub/en/spaces-overview",
+      "limits": "- The default disk is ephemeral and data is lost when a Space stops or restarts; CPU Basic sleeps after more than 48 hours of inactivity.\n- Standard GPU and upgraded hardware are paid. ZeroGPU is available only to eligible users with a limited daily quota and supports Gradio only.\n- CPU Basic has no hourly hardware fee, but creating compute-based Gradio or Docker Spaces for personal accounts may require a paid plan; check current pricing and account conditions before creating one.",
+      "solutions": "- Use it for static sites, lightweight CPU demos, ML demos, and prototypes; use a Storage Bucket for durable data and Space Secrets for credentials.\n- Check ZeroGPU eligibility, queues, quotas, and paid-hardware prices in the official docs: https://huggingface.co/docs/hub/en/spaces-zerogpu"
+    }
+  },
+  {
+    "id": 41,
+    "name": "Modal Serverless Compute",
+    "url": "https://modal.com/",
+    "group": 2,
+    "status": "conditional",
+    "description": "محاسبات serverless برای Function، API، batch و inference مبتنی بر GPU با مقیاس‌گذاری خودکار؛ سرور عمومی معمولی همیشه‌روشن نیست. پلن Starter اشتراک صفر دلار و ۳۰ دلار اعتبار compute ماهانه دارد، اما افزودن payment method لازم است. مستندات رسمی: https://modal.com/pricing",
+    "limits": "- پس از مصرف اعتبار ممکن است هزینه مصرفی ایجاد شود؛ پرداخت بر اساس زمان استفاده است. GPU نیز به روش پرداخت معتبر نیاز دارد.\n- Function به‌طور پیش‌فرض ۳۰۰ ثانیه اجرا می‌شود و HTTP request در Web Function حداکثر ۱۵۰ ثانیه است؛ اجرای طولانی را باید به Function پس‌زمینه و polling منتقل کرد.\n- توابع معمولاً در نبود درخواست به صفر مقیاس می‌شوند و cold start دارند؛ اعتبار startup/academic فقط با شرایط و پذیرش جداگانه است.",
+    "solutions": "- برای inference، batch، APIهای کم‌تأخیر یا jobهای خودکار از Function و Web Function استفاده کنید و مصرف را با بودجه کنترل کنید.\n- برای کار طولانی از اجرای پس‌زمینه استفاده کنید؛ پیش از GPU یا production، قیمت و محدودیت‌های جاری را بررسی کنید: https://modal.com/docs/guide/billing",
+    "en": {
+      "name": "Modal Serverless Compute",
+      "description": "Serverless compute for Functions, APIs, batch jobs, and GPU inference with autoscaling; it is not a conventional always-on general server. The Starter plan has a $0 subscription and $30 monthly compute credits, but a payment method is required. Official docs: https://modal.com/pricing",
+      "limits": "- Usage charges can apply after included credits are used; billing is based on runtime. GPUs also require a valid payment method.\n- Function execution defaults to 300 seconds and Web Function HTTP requests have a maximum 150-second timeout; long work should use a background Function and polling.\n- Functions generally scale to zero when idle and can have cold starts; startup or academic credits are separate programs with eligibility and approval requirements.",
+      "solutions": "- Use Functions and Web Functions for inference, batch, low-latency APIs, or automated jobs and monitor usage with budget controls.\n- Use background execution for long work; check current pricing and limits before GPU or production use: https://modal.com/docs/guide/billing"
+    }
+  },
+  {
+    "id": 42,
     "name": "BotKeep (طرح هالووین ۳ ماهه)",
     "url": "https://botkeep.cloud/halloween-free",
     "group": 3,
@@ -528,7 +672,7 @@
     }
   },
   {
-    "id": 34,
+    "id": 43,
     "name": "BotKeep (طرح Founder Free)",
     "url": "https://botkeep.cloud/#founder-free",
     "group": 3,
@@ -544,7 +688,7 @@
     }
   },
   {
-    "id": 35,
+    "id": 44,
     "name": "AWS Free Tier (Amazon)",
     "url": "https://aws.amazon.com/free",
     "group": 3,
@@ -560,7 +704,7 @@
     }
   },
   {
-    "id": 36,
+    "id": 45,
     "name": "SurrealDB Cloud (Studio)",
     "url": "https://studio.surrealdb.com/",
     "group": 4,
@@ -576,7 +720,7 @@
     }
   },
   {
-    "id": 37,
+    "id": 46,
     "name": "Upstash (Redis)",
     "url": "https://upstash.com/",
     "group": 4,
@@ -592,7 +736,7 @@
     }
   },
   {
-    "id": 38,
+    "id": 47,
     "name": "pCloud (آفر 500GB)",
     "url": "https://www.pcloud.com/promo.html",
     "group": 4,
@@ -608,7 +752,7 @@
     }
   },
   {
-    "id": 39,
+    "id": 48,
     "name": "Upload.am (آفر 100GB + OpenVPN)",
     "url": "https://upload.am/",
     "group": 4,
@@ -624,7 +768,7 @@
     }
   },
   {
-    "id": 40,
+    "id": 49,
     "name": "Browser-Use Cloud",
     "url": "https://cloud.browser-use.com/",
     "group": 5,
@@ -640,7 +784,7 @@
     }
   },
   {
-    "id": 41,
+    "id": 50,
     "name": "Browsa.io",
     "url": "https://app.browsa.io/",
     "group": 5,
@@ -656,7 +800,7 @@
     }
   },
   {
-    "id": 42,
+    "id": 51,
     "name": "Browser.lol",
     "url": "https://browser.lol/en/create",
     "group": 5,
@@ -672,7 +816,7 @@
     }
   },
   {
-    "id": 43,
+    "id": 52,
     "name": "Notte.cc",
     "url": "https://console.notte.cc/",
     "group": 5,
@@ -688,7 +832,7 @@
     }
   },
   {
-    "id": 44,
+    "id": 53,
     "name": "OnKernel",
     "url": "https://dashboard.onkernel.com/",
     "group": 5,
@@ -704,7 +848,7 @@
     }
   },
   {
-    "id": 45,
+    "id": 54,
     "name": "Yunamo (loc.cc)",
     "url": "https://yunamo.com/",
     "group": 6,
@@ -720,7 +864,7 @@
     }
   },
   {
-    "id": 46,
+    "id": 55,
     "name": "IPv64",
     "url": "https://ipv64.net/",
     "group": 6,
@@ -736,7 +880,7 @@
     }
   },
   {
-    "id": 47,
+    "id": 56,
     "name": "Stackryze",
     "url": "https://domain.stackryze.com/",
     "group": 6,
@@ -752,7 +896,7 @@
     }
   },
   {
-    "id": 48,
+    "id": 57,
     "name": "DNSHE",
     "url": "https://my.dnshe.com/",
     "group": 6,
@@ -768,7 +912,7 @@
     }
   },
   {
-    "id": 49,
+    "id": 58,
     "name": "Indo.domains",
     "url": "https://indo.domains/",
     "group": 6,
@@ -784,7 +928,7 @@
     }
   },
   {
-    "id": 50,
+    "id": 59,
     "name": "Fugui (اشتراک آماده V2Ray)",
     "url": "https://login520.fugui.lol/",
     "group": 7,
@@ -800,7 +944,7 @@
     }
   },
   {
-    "id": 51,
+    "id": 60,
     "name": "TrueProxies (پروکسی آزمایشی)",
     "url": "https://dashboard.trueproxies.com/",
     "group": 7,

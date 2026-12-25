@@ -149,160 +149,214 @@
     "limits": "- Live connection stops after 48 hours and data is deleted.\n- Its API license expires after 90 days.\n- Not suitable for VPN or proxy use; because the method is older, the RDP provider or GitHub may impose restrictions.",
     "solutions": "- After 48 hours, re-run the workflow on GitHub to create a new server.\n- Do not run it on your main GitHub account, and save important files to cloud storage before time runs out."
   },
-  "26": {
+  "29": {
     "name": "Altare",
     "description": "Free permanent 24/7 hosting for Python and Node.js (sign up with a Discord account). Includes 4 GB RAM, 125% CPU, 40 GB storage, and a free Sweden location (plus Netherlands when capacity is available).",
     "limits": "- Blocked features: the site has blocked root or SSH terminal installs (via sshx.io and freeroot) and running the 3x-ui panel. High-resource Netherlands nodes (64 cores / 200 GB RAM) are no longer available; only the standard 4 GB RAM is offered.\n- In the Language section, only Python and Node.js can be enabled.\n- Free server capacity sometimes fills up, and a Discord account is required.",
     "solutions": "- It is still fully usable for 24/7 Telegram bots and Python or Node.js projects with 4 GB RAM and 40 GB storage.\n- If you see a capacity-full message when creating a server, check again in other hours or days (capacity is replenished periodically)."
   },
-  "27": {
+  "30": {
     "name": "Sandbox0",
     "description": "Dedicated VPS / sandbox environment for running AI agents. Includes $5 in free starting credit (exact RAM and CPU specs are not listed).",
     "limits": "- Sign-up asks for bank card details and an address (no charge is made).\n- Not suitable for VPN or proxy use and has no direct SSH.",
     "solutions": "- Use a valid international bank card to activate it.\n- If you do not have an international card, use no-card options such as Runta, Prized, or CreateOS."
   },
-  "28": {
+  "31": {
     "name": "Boxd.sh",
     "description": "Ubuntu Linux virtual private server (VPS) with SSH access and $30 in free starting credit (trial or temporary service).",
     "limits": "- Free capacity fills up very quickly.\n- The Billing section (https://app.boxd.sh/org?tab=billing) requires a bank card for verification.\n- Exact hardware specs and VPN or proxy suitability have not been tested.",
     "solutions": "- Check the site at different hours and days to create a server if free capacity is replenished.\n- Use a valid bank card for the Billing section."
   },
-  "29": {
+  "32": {
     "name": "Wispbyte",
     "description": "Free, unlimited, lightweight 24/7 Python hosting, very suitable for Telegram bots and keep-alive scripts (including keeping InstaBox awake).",
     "limits": "- Free server stock runs out at certain hours.\n- Exact RAM and CPU specs are not announced, there is no SSH, and it is not suitable for VPN use.",
     "solutions": "- If no free server is available, try again a few hours later when capacity frees up.\n- For persistent Telegram bot data, connect it to a free cloud database such as Upstash or SurrealDB."
   },
-  "30": {
+  "33": {
     "name": "Prepare.sh (Hetzner)",
     "description": "Ubuntu virtual server with a root terminal and SSH tunnel from Hetzner's German data center, with a clean IP and very fast internet (exact RAM/CPU specs are not listed).",
     "limits": "- Without identity verification and card registration at https://prepare.sh/verify-account, outbound internet and curl are blocked.\n- Every 2 days all data and servers are completely wiped.\n- It shuts down by default after 1 hour.\n- Unstable for VPN panels (did not work in the initial test).",
     "solutions": "- To enable outbound internet, complete verification at prepare.sh/verify-account with a valid card (no charge).\n- Key tip: after account approval, delete the old server once and create a new one so outbound internet, curl, and SSH work.\n- Because of the 2-day wipe, always keep external backups of your files (GitHub or Google Drive)."
   },
-  "31": {
+  "34": {
     "name": "KataBump (OVH France)",
     "description": "Free permanent 24/7 hosting (no time limit and no invite code) on OVH's French data center, suitable for bots and Node.js, five-protocol V2Ray panels, and personal email hosting.",
     "limits": "- Does not provide port 443 (random ports only), so it does not work for Telegram MTProto proxies.\n- No dedicated internal database.\n- Daily free server capacity fills up quickly.\n- Registration in Google Chrome may hit a captcha error or problem.",
     "solutions": "- For registration errors, use the Brave browser instead of Chrome and change your VPN location.\n- If free capacity is full, come back the next day; stock is replenished every 24 hours.\n- If the V2Ray config does not connect, toggle airplane mode on your phone for 5 seconds a few times so the carrier IP changes."
   },
-  "32": {
+  "35": {
     "name": "Freestyle.sh",
     "description": "Linux virtual private server listed with 8 GB RAM, 4 CPU cores, and 35 GB storage.",
     "limits": "- Sign-up asks some users for a bank card.\n- Some users have had trouble uploading code and projects closing automatically.\n- Ping (ICMP) is blocked and it is not suitable for VPN or proxy use.\n- It is one of the older services in this list, and its free plan policy may change.",
     "solutions": "- Choose the Free plan at sign-up and press Skip; if it asks for a card, try again with an older GitHub account (1 month to 1 year old)."
   },
-  "33": {
+  "42": {
     "name": "BotKeep (3-Month Halloween Plan)",
     "description": "A seasonal Halloween campaign that offered 3 months of free service plus 3 free VPS servers for Telegram bots and VPN panels (Node.js).",
     "limits": "- Crossed out and finished: this campaign has ended completely and its free link is disabled.",
     "solutions": "- There is no way to activate this offer anymore; check the main page https://botkeep.cloud/ for possible future campaigns, or use active alternatives such as Nodaroo, Altare, Wasmer, or InjectCloud."
   },
-  "34": {
+  "43": {
     "name": "BotKeep (Founder Free Plan)",
     "description": "Multilingual free hosting supporting Python, Java, PHP, Node.js, and C++ (tested for running Telegram bots and Node.js-based VPN panels).",
     "limits": "- The official free sign-up deadline was October 15, 2026 at 5 PM and has passed.\n- Free panel capacity ran out in the first days.",
     "solutions": "- You can check the site at different hours to see if the free plan has reopened; otherwise use the active hosts in section 1."
   },
-  "35": {
+  "44": {
     "name": "AWS Free Tier (Amazon)",
     "description": "Amazon's official cloud service (EC2) for Linux and Windows VPS with full SSH and a 6-month free quota (active in the official form, but the no-card method no longer works).",
     "limits": "- The card-free method has been cancelled: Amazon bans accounts created this way even with a real Gmail address.\n- Extremely sensitive to IP (any login from an Iranian IP or a flagged IP causes immediate account closure).\n- The official method requires identity verification and a valid international bank card (outside sanctions).",
     "solutions": "- Only proceed if you have a valid, non-sanctioned card and identity; never log in from an Iranian IP, and use a real email (Gmail or ProtonMail) with a stable, clean IP (such as cloud browsers with Residential IPs). (For SSH on Android, the JuiceSSH app works.)\n- Without a valid card, use no-card alternatives such as Runta or Prized."
   },
-  "36": {
+  "45": {
     "name": "SurrealDB Cloud (Studio)",
     "description": "Online cloud database hosted on Cloudflare infrastructure. Includes 10 GB free storage and 3 million monthly requests (renewable).",
     "limits": "- It is only a cloud database and cannot run code directly or act as a VPS.",
     "solutions": "- Best as a companion for storing Telegram bot user data and backing up agent data so your information survives a free VPS shutting down or being wiped."
   },
-  "37": {
+  "46": {
     "name": "Upstash (Redis)",
     "description": "Serverless cloud Redis database with a free plan, suitable for connecting to Telegram bots and lightweight projects.",
     "limits": "- The free plan has limits on requests and memory size.",
     "solutions": "- Combining it with Cloudflare Workers or Wispbyte is very efficient for quickly storing Telegram bot user state and settings."
   },
-  "38": {
+  "47": {
     "name": "pCloud (500 GB Offer)",
     "description": "Cloud file and photo storage service; offers 500 GB of cloud storage through the promo page with code 3MONTHS500GB.",
     "limits": "- Important duration difference: although some places describe this offer as lifetime, the code name (3MONTHS500GB) shows the promotion is usually for 3 months, and the code may expire.",
     "solutions": "- First sign up at https://www.pcloud.com/ and enter the code on promo.html; before uploading critical files, check the actual plan expiry date in your account panel."
   },
-  "39": {
+  "48": {
     "name": "Upload.am (100 GB + OpenVPN Offer)",
     "description": "Cloud storage service that offered up to 100 GB free storage plus an API Key for bots and an OpenVPN config using voucher code WINNINGPC (in the Billing section).",
     "limits": "- Crossed out and finished: this promotional offer has expired and is no longer active.",
     "solutions": "- There is no way to activate the old voucher; use alternative cloud storage or database services."
   },
-  "40": {
+  "49": {
     "name": "Browser-Use Cloud",
     "description": "Cloud browser with a clean Residential IP and the ability to choose your country. Includes $1 free starting credit and works on Android phones.",
     "limits": "- Starting credit is limited to $1 (good for short tasks and sign-ups).",
     "solutions": "- Unlike Browsa.io, it has no touch or keyboard issues on Android; always close the session when done to save credit."
   },
-  "41": {
+  "50": {
     "name": "Browsa.io",
     "description": "Cloud browser with 100 free credits, options to change the OS and screen size, TLS profiles, and WebRTC leak protection.",
     "limits": "- Touch input does not work on Android phones.",
     "solutions": "- For trouble-free use, open it in a Windows or desktop browser."
   },
-  "42": {
+  "51": {
     "name": "Browser.lol",
     "description": "Cloud Chrome and Firefox browser with a clean US IP, usable on Android and with file uploads from your phone.",
     "limits": "- The free plan provides only 1 active session.",
     "solutions": "- Good for quickly testing IP-sensitive sites and opening suspicious links in an isolated, safe environment."
   },
-  "43": {
+  "52": {
     "name": "Notte.cc",
     "description": "Cloud browser with $10 in free starting credit and Residential IP selection from different countries.",
     "limits": "- Limited to the $10 starting credit.",
     "solutions": "- Close the browser session as soon as you finish so credits are not wasted."
   },
-  "44": {
+  "53": {
     "name": "OnKernel",
     "description": "Cloud browser with $5 in free monthly credit (renewable), a US IP, an automatic CAPTCHA solver, and an API Key for connecting AI agents.",
     "limits": "- Limited to $5 of credit per month.",
     "solutions": "- You can connect it directly to your AI agents with the API Key and run it only when needed."
   },
-  "45": {
+  "54": {
     "name": "Yunamo (loc.cc)",
     "description": "Free 1-year subdomain (with discount code FORFREEDOM), suitable for Cloudflare and server connections.",
     "limits": "- Not all of the site's extensions register on Cloudflare without errors, and the free period is 1 year.",
     "solutions": "- Be sure to choose the loc.cc extension; it registers behind Cloudflare without errors."
   },
-  "46": {
+  "55": {
     "name": "IPv64",
     "description": "Offers 3 free unlimited subdomains on the ipv64.net, ipv64.de, and home64.de extensions.",
     "limits": "- Not all domains and extensions are accepted by Cloudflare.",
     "solutions": "- If you get an error adding it to Cloudflare, try another extension or domain from the site's options."
   },
-  "47": {
+  "56": {
     "name": "Stackryze",
     "description": "Free 1-year subdomain with Cloudflare NameServer support, on the indevs.in, sryze.cc, ryzedns.org, nx.kg, and ryzn.pro extensions.",
     "limits": "- Free period is 1 year, and a GitHub account is required.",
     "solutions": "- Use a secondary GitHub account to sign up and set the NameServer records in Cloudflare."
   },
-  "48": {
+  "57": {
     "name": "DNSHE",
     "description": "Offers three free 1-year subdomains, suitable for Cloudflare, panels, and setting up a personal mailbox (alongside hosts such as KataBump).",
     "limits": "- Limited to 3 one-year subdomains per account.",
     "solutions": "- Before the first year ends, renew if possible or migrate to a new subdomain."
   },
-  "49": {
+  "58": {
     "name": "Indo.domains",
     "description": "Offers three free 1-year subdomains on the my.id, web.id, and biz.id extensions.",
     "limits": "- Crossed out and finished: this offer has expired and is no longer free.",
     "solutions": "- Use active services instead, such as Yunamo (loc.cc), IPv64, Stackryze, or DNSHE."
   },
-  "50": {
+  "59": {
     "name": "Fugui (Ready-Made V2Ray Subscription)",
     "description": "Service offering a ready-made V2Ray subscription with a Hong Kong IP and 500 GB free data (first plan under /#/plan with discount code laicai, and the subscription link copied from /#/dashboard). (Not a VPS.)",
     "limits": "- It is only a ready-made V2Ray subscription and does not allow running code or server access.\n- Discount codes for these services can expire at any time or fail on some operators.",
     "solutions": "- Import the subscription link into clients like v2rayNG, and if it does not connect, check the discount code and node status in the dashboard."
   },
-  "51": {
+  "60": {
     "name": "TrueProxies (Free Trial Proxy)",
     "description": "Offers clean Socks5 and HTTPS proxies (including Japan IPs) as a free 1-hour trial (Free Trial section), suitable for signing up on IP-sensitive sites. (Not a VPS.)",
     "limits": "- Free trial lasts only 1 hour, and activation may require confirmation through the site's bot.",
     "solutions": "- Use it only for short sign-ups and checks that need a clean IP, and prepare all steps before starting the 1-hour timer."
+  },
+  "26": {
+    "name": "Render Free Web Services",
+    "description": "Managed hosting for dynamic web apps and small APIs built with Node.js, Python, Ruby, Go, Rust, Elixir, or Docker; it is not a VPS or dedicated machine. The current Free plan has 512 MB RAM and less than one CPU. Official docs: https://render.com/docs/free",
+    "limits": "- After 15 minutes without inbound HTTP or WebSocket traffic, a service spins down; waking it typically takes about one minute. Each workspace gets 750 free instance hours per month, with no rollover.\n- The filesystem is ephemeral; persistent disks and SSH are unavailable, and restarts or redeployments can erase local files.\n- Stay within the free-plan usage and traffic rules; Render may suspend services with unusual traffic.",
+    "solutions": "- Use it for demos, prototypes, and low-traffic hobby projects; continuous operation, durable local data, or production workloads need a more suitable option.\n- Keep important data in a separate datastore and check the official limits for hours, bandwidth, and builds: https://render.com/pricing"
+  },
+  "27": {
+    "name": "Vercel Hobby",
+    "description": "Managed hosting for static sites, frontends, and serverless functions, with monthly usage caps; it is not a full VPS, root-access machine, or always-on server. The Hobby plan is for personal or non-commercial use only. Official docs: https://vercel.com/docs/plans/hobby",
+    "limits": "- Allowances include Function invocations, CPU, and data transfer; a Function runs for up to 300 seconds. After most included limits are exceeded, users generally must wait for the next period; Hobby cannot purchase extra usage.\n- The plan is not intended for commercial or team use and does not provide a persistent server or background process.\n- Vercel’s terms discuss using Hobby content to improve products and train models; review current account settings and policy before uploading data.",
+    "solutions": "- Use it for portfolios, blogs, frontends, and light non-commercial APIs; do not treat it as a VPS or persistent backend.\n- Review the limits and fair-use rules, and choose an appropriate plan for teams or business use: https://vercel.com/docs/limits/fair-use-guidelines"
+  },
+  "28": {
+    "name": "Netlify Free Plan",
+    "description": "Web hosting with Git deployment and CDN, plus Netlify Functions for server-side code and events in an ephemeral serverless runtime; it is not a VPS or persistent stateful service. The current Free plan has 300 monthly credits. Official docs: https://www.netlify.com/pricing/",
+    "limits": "- Free has a hard limit of 300 credits per month and no auto-recharge; projects pause when the limit is reached until the next cycle. Unused credits do not roll over.\n- Functions consume credits based on runtime and memory; execution is ephemeral and is not suitable for persistent state or long-lived connections.\n- Concurrent builds and project count are also limited; credit pricing and usage rules may change.",
+    "solutions": "- Suitable for static sites, prototypes, and light APIs; monitor Function, request, and bandwidth consumption in the dashboard.\n- Long-running work, a persistent backend, or sustained workloads need another service; review the official credit documentation: https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/"
+  },
+  "36": {
+    "name": "Oracle Cloud Infrastructure Always Free Compute",
+    "description": "Linux cloud VMs with Always Free resources in the account home region: up to two E2.1.Micro instances or a monthly A1.Flex allowance equivalent to 2 OCPUs and 12 GB RAM. Signup requires verification and a card, and capacity is not guaranteed. Official docs: https://docs.oracle.com/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
+    "limits": "- Free resources are limited to the home region and stated allowances; capacity errors can occur, and Oracle may reclaim underused VMs under its seven-day idle rules.\n- E2.1.Micro has one-eighth OCPU and 1 GB RAM; the A1 allowance totals 2 OCPUs and 12 GB RAM. Free Block Volume storage is capped.\n- Signup generally requires a phone number and an eligible credit or debit card for identity verification; the $300 credit is a separate 30-day trial, not part of Always Free.",
+    "solutions": "- Select only shapes and images marked Always Free Eligible in the home region and monitor resource, public-IP, network, and storage allowances.\n- Use an SSH key; direct internet access requires suitable subnet and network rules. Retry later if capacity is unavailable and keep backups of important data."
+  },
+  "37": {
+    "name": "Koyeb Free Instance",
+    "description": "A small managed Web Service instance with 0.1 vCPU, 512 MB RAM, and 2 GB SSD; it is not a Worker, VPS, or persistent disk. One free instance is available per organization in one of two limited regions. Official docs: https://www.koyeb.com/docs/reference/instances",
+    "limits": "- The Free Instance is only for Web Services and scales to zero after one hour without traffic; Workers, persistent Volumes, and custom scaling are unavailable.\n- Regions are limited to Frankfurt or Washington, D.C., and each organization gets one instance.\n- Koyeb requires a card for account validation and its documentation mentions a possible $29 pre-authorization; review payment terms before signup.",
+    "solutions": "- Use it for prototypes, demos, or low-traffic web services and keep durable data in a separate suitable datastore.\n- Review current plans and pricing for Workers, multiple instances, other regions, or production use; do not rely on continuous uptime."
+  },
+  "38": {
+    "name": "Northflank Developer Sandbox",
+    "description": "A free container environment for prototypes, small services, and jobs; Developer Sandbox includes up to $20 per month in Cloud resources and one limited BYOC cluster. A payment method is required to create resources, and BYOC is not free. Official docs: https://northflank.com/pricing",
+    "limits": "- The free plan has service, job, and database/addon allowances, no GPU support, and limited concurrent job execution; it is not recommended for production.\n- A card is required to create resources; it is not charged until paid services are used.\n- BYOC infrastructure remains billable by the the user's cloud provider; two official pages conflict on project count, so check the dashboard for the current value.",
+    "solutions": "- Use Northflank Cloud resources within the monthly allowance for prototypes and small apps. Budget separately for BYOC and review card and billing terms before creating paid resources.\n- Check current plans and official quotas for production, GPU, or larger-scale workloads."
+  },
+  "39": {
+    "name": "Deno Deploy Free Plan",
+    "description": "Serverless/edge hosting for JavaScript and TypeScript apps, web APIs, SSR, and scheduled tasks; it is not a VPS or permanent background process. The Free plan has quotas, but Deno has announced that Deploy will shut down in April 2027. Official docs: https://deno.com/deploy/pricing/",
+    "limits": "- The Free plan has capped inbound requests, data transfer, CPU, memory, and KV; apps stop after inactivity, and eviction or interruption of long work can occur.\n- Local disk and runtime are not for permanent processes; memory and deployment size are capped.\n- Important: Deno has announced that Deploy will shut down in April 2027, and existing apps will run only until then.",
+    "solutions": "- Use it for APIs and short or restartable web workloads, and monitor monthly quotas. Move permanent or long-running work to a queue or another service.\n- Account for the announced shutdown in any new project’s migration plan: https://deno.com/blog/cloudflare"
+  },
+  "40": {
+    "name": "Hugging Face Spaces",
+    "description": "A platform for ML demos and Static, Gradio, or Docker apps; CPU Basic has about 2 vCPUs, 16 GB RAM, and 50 GB of non-persistent disk. Static Spaces are free and ZeroGPU has a limited quota; compute-based Gradio/Docker may require a paid plan. Official docs: https://huggingface.co/docs/hub/en/spaces-overview",
+    "limits": "- The default disk is ephemeral and data is lost when a Space stops or restarts; CPU Basic sleeps after more than 48 hours of inactivity.\n- Standard GPU and upgraded hardware are paid. ZeroGPU is available only to eligible users with a limited daily quota and supports Gradio only.\n- CPU Basic has no hourly hardware fee, but creating compute-based Gradio or Docker Spaces for personal accounts may require a paid plan; check current pricing and account conditions before creating one.",
+    "solutions": "- Use it for static sites, lightweight CPU demos, ML demos, and prototypes; use a Storage Bucket for durable data and Space Secrets for credentials.\n- Check ZeroGPU eligibility, queues, quotas, and paid-hardware prices in the official docs: https://huggingface.co/docs/hub/en/spaces-zerogpu"
+  },
+  "41": {
+    "name": "Modal Serverless Compute",
+    "description": "Serverless compute for Functions, APIs, batch jobs, and GPU inference with autoscaling; it is not a conventional always-on general server. The Starter plan has a $0 subscription and $30 monthly compute credits, but a payment method is required. Official docs: https://modal.com/pricing",
+    "limits": "- Usage charges can apply after included credits are used; billing is based on runtime. GPUs also require a valid payment method.\n- Function execution defaults to 300 seconds and Web Function HTTP requests have a maximum 150-second timeout; long work should use a background Function and polling.\n- Functions generally scale to zero when idle and can have cold starts; startup or academic credits are separate programs with eligibility and approval requirements.",
+    "solutions": "- Use Functions and Web Functions for inference, batch, low-latency APIs, or automated jobs and monitor usage with budget controls.\n- Use background execution for long work; check current pricing and limits before GPU or production use: https://modal.com/docs/guide/billing"
   }
 }
