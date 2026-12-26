@@ -3,7 +3,7 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-EXPECTED_ENTRIES = 60
+EXPECTED_ENTRIES = 61
 PERSIAN_RE = re.compile(r"[\u0600-\u06FF]")
 
 
@@ -41,18 +41,20 @@ def extract_persian_entries():
             def clean(value):
                 return re.sub(r"\*+|`|~~", "", value or "").strip()
 
-            data.append(
-                {
-                    "id": int(number),
-                    "name": name,
-                    "url": url.group(1) if url else "",
-                    "group": group,
-                    "status": status,
-                    "description": clean(description.group(1) if description else ""),
-                    "limits": clean(limits.group(1) if limits else ""),
-                    "solutions": clean(solutions.group(1) if solutions else ""),
-                }
-            )
+            added = re.search(r"\*\*افزوده‌شده:\*\*\s*(\d{4}-\d{2}-\d{2})", body)
+            entry = {
+                "id": int(number),
+                "name": name,
+                "url": url.group(1) if url else "",
+                "group": group,
+                "status": status,
+                "description": clean(description.group(1) if description else ""),
+                "limits": clean(limits.group(1) if limits else ""),
+                "solutions": clean(solutions.group(1) if solutions else ""),
+            }
+            if added:
+                entry["addedAt"] = added.group(1)
+            data.append(entry)
     return data
 
 
@@ -63,9 +65,9 @@ def load_english():
 def validate(data, english):
     assert len(data) == EXPECTED_ENTRIES, f"Incomplete extraction: {len(data)}"
     expected_ids = list(range(1, EXPECTED_ENTRIES + 1))
-    assert [item["id"] for item in data] == expected_ids, "IDs must be 1..51"
+    assert sorted(item["id"] for item in data) == expected_ids, "IDs must be 1..61"
     assert {item["group"] for item in data} == set(range(1, 8)), "Groups must be 1..7"
-    assert set(english) == {str(i) for i in expected_ids}, "English IDs must be 1..51"
+    assert set(english) == {str(i) for i in expected_ids}, "English IDs must be 1..61"
     for item in data:
         for key in ("name", "url", "description", "limits", "solutions"):
             assert item[key], f"Missing {key} for entry {item['id']}"

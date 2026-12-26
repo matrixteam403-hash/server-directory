@@ -660,6 +660,7 @@ img,svg{display:block}
   font-weight:600;
   line-height:1.75;
 }
+.tag.new-badge{color:#0b0d10;background:#c8f169;border-color:#c8f169;font-weight:800}
 .tag.status-active{color:#8ceccb;background:rgba(52,211,153,.08);border-color:rgba(110,231,191,.24)}
 .tag.status-conditional{color:#f6cd88;background:rgba(244,192,106,.08);border-color:rgba(244,192,106,.24)}
 .tag.status-inactive{color:#f4a5ae;background:rgba(213,31,52,.09);border-color:rgba(255,107,120,.24)}
@@ -1267,6 +1268,7 @@ const I18N={
     clearStatus:'پاک کردن فیلتر وضعیت',
     noScript:'برای دیدن فهرست سرویس‌ها، جاوااسکریپت مرورگر را روشن کنید.',
     detailsSummary:'محدودیت‌ها و راهکارها',
+    newBadge:'جدید',
     limitsTitle:'محدودیت‌ها',
     solutionsTitle:'راهکارهای ذکرشده',
     visitService:'مشاهده سرویس',
@@ -1387,6 +1389,7 @@ const I18N={
     clearStatus:'Clear status filter',
     noScript:'Turn on JavaScript in your browser to see the service list.',
     detailsSummary:'Limits & workarounds',
+    newBadge:'New',
     limitsTitle:'Limits',
     solutionsTitle:'Suggested workarounds',
     visitService:'Visit service',
@@ -1591,6 +1594,11 @@ function detailLines(text){
   const lines=String(text||'').split('\n').map(line=>line.trim().replace(/^[-•*]\s*/,'')).filter(Boolean);
   return lines.length>1?`<ul class="points">${lines.map(line=>`<li>${linkify(line)}</li>`).join('')}</ul>`:`<p>${linkify(text)}</p>`;
 }
+function isNewEntry(x){
+  if(!x.addedAt)return false;
+  const added=Date.parse(x.addedAt+'T00:00:00Z');
+  return Number.isFinite(added)&&Date.now()-added>=0&&Date.now()-added<3*864e5;
+}
 function renderCard(x){
   const t=I18N[lang],text=localized(x),url=safeUrl(x.url);
   const monogram=text.name.replace(/[^\p{L}\p{N}]/gu,'').slice(0,2).toUpperCase()||'#'+x.id;
@@ -1603,7 +1611,7 @@ function renderCard(x){
       <span class="icon" aria-hidden="true">${esc(monogram)}</span>
       <div class="title"><h3 dir="auto">${highlight(text.name)}</h3>${url?`<span class="domain">${esc(url.domain)}</span>`:''}</div>
     </div>
-    <div class="tags"><span class="tag">${esc(groupLabel(x.group))}</span><span class="tag status-${esc(x.status)}">${esc(statusLabel(x.status))}</span></div>
+    <div class="tags">${isNewEntry(x)?`<span class="tag new-badge">${esc(t.newBadge)}</span>`:''}<span class="tag">${esc(groupLabel(x.group))}</span><span class="tag status-${esc(x.status)}">${esc(statusLabel(x.status))}</span></div>
     <p class="desc">${highlight(text.description)}</p>
     <details class="details" data-id="${x.id}"${openIds.has(x.id)?' open':''}>
       <summary><span>${esc(t.detailsSummary)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>

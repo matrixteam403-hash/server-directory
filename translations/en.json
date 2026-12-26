@@ -115,8 +115,8 @@
   },
   "20": {
     "name": "Railway",
-    "description": "24/7 container cloud platform (sign up with GitHub), suitable for Telegram bots, web services, and Telegram MTProto proxies on port 443 (with sponsored channel support). Includes a 30-day free trial and a free random domain (with optional custom domain).",
-    "limits": "- Many random IPs are blocked on some operators (especially Irancell).\n- Manually choosing an IP from a specific range does not work for proxies.\n- Trial credit lasts 30 days, and there is no traditional SSH.",
+    "description": "Container cloud platform (GitHub sign-up) for Telegram bots and small web services. Per the official docs, the Free plan includes $5 of usage credit every month with no credit card, and new accounts also get a 30-day trial with a one-time $5 grant. Official docs: https://docs.railway.com/pricing/free-plan",
+    "limits": "- Many random IPs are blocked on some operators (especially Irancell).\n- Manually choosing an IP from a specific range does not work for proxies.\n- Free credit is $5 per month and does not roll over; when it runs out, services stop until the next cycle. Free container services sleep after 5 to 10 minutes without outbound traffic, have no custom domains or cron, and no traditional SSH.",
     "solutions": "- For MTProto proxies, always set port 443.\n- For Irancell, US West (162.220.232.0/24 and 162.220.233.0/24) or US East (162.220.234.0/24 and 162.220.235.0/24) have performed better.\n- If the assigned IP is blocked, press Redeploy to get a new one; a 10-second airplane-mode toggle on your phone and connecting a custom domain can also help."
   },
   "21": {
@@ -358,5 +358,11 @@
     "description": "Serverless compute for Functions, APIs, batch jobs, and GPU inference with autoscaling; it is not a conventional always-on general server. The Starter plan has a $0 subscription and $30 monthly compute credits, but a payment method is required. Official docs: https://modal.com/pricing",
     "limits": "- Usage charges can apply after included credits are used; billing is based on runtime. GPUs also require a valid payment method.\n- Function execution defaults to 300 seconds and Web Function HTTP requests have a maximum 150-second timeout; long work should use a background Function and polling.\n- Functions generally scale to zero when idle and can have cold starts; startup or academic credits are separate programs with eligibility and approval requirements.",
     "solutions": "- Use Functions and Web Functions for inference, batch, low-latency APIs, or automated jobs and monitor usage with budget controls.\n- Use background execution for long work; check current pricing and limits before GPU or production use: https://modal.com/docs/guide/billing"
+  },
+  "61": {
+    "name": "KmerHosting Free VPS",
+    "description": "Small LXC Linux server with root access in France; per the official page it has 1 vCPU, 256 MB RAM, 3 GB disk and 3 GB monthly traffic, with no card and no monthly renewal. Each account can request one free server, created after approval.",
+    "limits": "- Very small resources (256 MB RAM and 3 GB monthly traffic) and no snapshots; the public IPv4 is shared with the host and only one TCP port for SSH (plus the same number on UDP) is provided.\n- Overall capacity is limited and requests close when no place is available; approval usually takes between 5 minutes and 1 hour.\n- After 30 days without use the server stops, and after 30 more days (60 in total) it is deleted with its data.",
+    "solutions": "- Use it only for very light projects and testing, and keep separate backups of anything important.\n- Open the server page or sign in over SSH at least every few weeks to keep it active; file copies alone may not count as use."
   }
 }
