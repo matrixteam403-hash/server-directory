@@ -46,8 +46,8 @@ class Tests(unittest.TestCase):
 
     def test_structure(self):
         data = self.data
-        self.assertEqual(len(data), 60)
-        self.assertEqual([x["id"] for x in data], list(range(1, 61)))
+        self.assertEqual(len(data), 61)
+        self.assertEqual(sorted(x["id"] for x in data), list(range(1, 62)))
         self.assertEqual({x["group"] for x in data}, set(range(1, 8)))
         self.assertTrue({x["status"] for x in data} <= {"active", "conditional", "inactive"})
         for x in data:
@@ -62,7 +62,7 @@ class Tests(unittest.TestCase):
                 self.assertIsNone(MARKDOWN_RE.search(x[key]), f"Markdown left in {key} for entry {x['id']}")
 
     def test_english_complete(self):
-        self.assertEqual(set(self.english), {str(i) for i in range(1, 61)})
+        self.assertEqual(set(self.english), {str(i) for i in range(1, 62)})
         for x in self.data:
             source = self.english[str(x["id"])]
             self.assertEqual(set(x["en"]), {"name", "description", "limits", "solutions"})
@@ -72,6 +72,15 @@ class Tests(unittest.TestCase):
                 self.assertTrue(value, f"Missing English {key} in entry {x['id']}")
                 self.assertIsNone(PERSIAN_RE.search(value), f"Persian text in English {key} for entry {x['id']}")
                 self.assertIsNone(MARKDOWN_RE.search(value), f"Markdown left in English {key} for entry {x['id']}")
+
+    def test_new_badge_expires_after_three_days(self):
+        self.assertIn("function isNewEntry(x)", self.template)
+        self.assertIn("Date.now()-added<3*864e5", self.template)
+        self.assertIn("new-badge", self.template)
+        added = [x for x in self.data if x.get("addedAt")]
+        self.assertTrue(added)
+        for x in added:
+            self.assertRegex(x["addedAt"], r"^\d{4}-\d{2}-\d{2}$")
 
     def test_embedded(self):
         s = (R / "index.html").read_text(encoding="utf-8")
