@@ -673,6 +673,23 @@
     }
   },
   {
+    "id": 62,
+    "name": "Simafri Free VPS",
+    "url": "https://www.simafri.com/en/free-vps/",
+    "group": 2,
+    "status": "conditional",
+    "description": "سرور لینوکسی رایگان در اتحادیه اروپا با دسترسی root و Docker؛ طبق صفحه رسمی ۰.۵ vCPU، ۵۱۲ مگابایت RAM و ۵۱۲ مگابایت swap، ۳ گیگابایت NVMe و IPv6 عمومی دارد، بدون کارت و بدون تاریخ پایان تا وقتی لینک «Powered by Simafri VPS» روی صفحه اصلی سایت شما بماند. وب‌سایت‌ها روی IPv4 با HTTP و HTTPS سرو می‌شوند.",
+    "limits": "- دامنه شخصی خودتان لازم است (یک VPS برای هر دامنه)، پروژه باید ارائه و انتخاب شود و بعد در لیست انتظار قرار می‌گیرید؛ دعوت فعال‌سازی فقط ۷ روز اعتبار دارد.\n- لینک «Powered by Simafri VPS» باید ظرف ۷ روز روی صفحه اصلی باشد و بماند؛ اگر حذف شود، پس از مهلت ۷روزه سرور تعلیق و بعد با داده‌ها حذف می‌شود.\n- طبق شرایط رسمی، پروکسی، VPN، رله ترافیک، ماینینگ، اسکن و اسپم ممنوع است؛ پورت خروجی ۲۵ (ایمیل) هم بسته است و منابع برای پروژه‌های سبک است.",
+    "solutions": "- فقط برای وب‌سایت یا اپ سبک روی دامنه خودتان درخواست بدهید و از اول لینک اعتبار را در فوتر صفحه اصلی بگذارید.\n- از داده مهم نسخه پشتیبان جدا نگه دارید و دعوت فعال‌سازی را قبل از پایان ۷ روز استفاده کنید.",
+    "addedAt": "2026-12-27",
+    "en": {
+      "name": "Simafri Free VPS",
+      "description": "Free Linux server in the European Union with root access and Docker; per the official page it has 0.5 vCPU, 512 MB RAM and 512 MB swap, 3 GB NVMe and a public IPv6 address, with no card and no end date as long as the Powered by Simafri VPS credit link stays on your website home page. Websites are served over IPv4 on HTTP and HTTPS.",
+      "limits": "- Your own domain is required (one VPS per domain), the project must be presented and selected, and you then join a waiting list; the activation invitation is valid for only 7 days.\n- The Powered by Simafri VPS link must appear on the home page within 7 days and stay there; if it is removed, after a 7-day grace period the server is suspended and then deleted with its data.\n- Per the official terms, proxies, VPNs, traffic relays, mining, scanning and spam are prohibited; outbound port 25 (email) is closed and the resources suit light projects only.",
+      "solutions": "- Apply only for a light website or app on your own domain and put the credit link in the home page footer from the start.\n- Keep separate backups of anything important and use the activation invitation before its 7 days run out."
+    }
+  },
+  {
     "id": 42,
     "name": "BotKeep (طرح هالووین ۳ ماهه)",
     "url": "https://botkeep.cloud/halloween-free",
