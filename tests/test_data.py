@@ -61,6 +61,13 @@ class Tests(unittest.TestCase):
             for key in ("name", "description", "limits", "solutions"):
                 self.assertIsNone(MARKDOWN_RE.search(x[key]), f"Markdown left in {key} for entry {x['id']}")
 
+    def test_no_duplicate_names_or_urls(self):
+        names = [x["name"].strip().lower() for x in self.data]
+        # GitHub-hosted workflow entries legitimately share github.com
+        urls = [x["url"].strip().lower().rstrip("/") for x in self.data if "github.com" not in x["url"]]
+        self.assertEqual(len(names), len(set(names)), "Duplicate service names")
+        self.assertEqual(len(urls), len(set(urls)), "Duplicate service URLs")
+
     def test_english_complete(self):
         self.assertEqual(set(self.english), {str(i) for i in range(1, 64)})
         for x in self.data:
