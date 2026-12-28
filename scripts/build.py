@@ -3,7 +3,7 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-EXPECTED_ENTRIES = 71
+EXPECTED_ENTRIES = 100
 PERSIAN_RE = re.compile(r"[\u0600-\u06FF]")
 
 
@@ -65,9 +65,9 @@ def load_english():
 def validate(data, english):
     assert len(data) == EXPECTED_ENTRIES, f"Incomplete extraction: {len(data)}"
     expected_ids = list(range(1, EXPECTED_ENTRIES + 1))
-    assert sorted(item["id"] for item in data) == expected_ids, "IDs must be 1..71"
+    assert sorted(item["id"] for item in data) == expected_ids, "IDs must be 1..100"
     assert {item["group"] for item in data} == set(range(1, 8)), "Groups must be 1..7"
-    assert set(english) == {str(i) for i in expected_ids}, "English IDs must be 1..71"
+    assert set(english) == {str(i) for i in expected_ids}, "English IDs must be 1..100"
     for item in data:
         for key in ("name", "url", "description", "limits", "solutions"):
             assert item[key], f"Missing {key} for entry {item['id']}"

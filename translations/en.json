@@ -149,6 +149,24 @@
     "limits": "- Live connection stops after 48 hours and data is deleted.\n- Its API license expires after 90 days.\n- Not suitable for VPN or proxy use; because the method is older, the RDP provider or GitHub may impose restrictions.",
     "solutions": "- After 48 hours, re-run the workflow on GitHub to create a new server.\n- Do not run it on your main GitHub account, and save important files to cloud storage before time runs out."
   },
+  "26": {
+    "name": "Render Free Web Services",
+    "description": "Managed hosting for dynamic web apps and small APIs built with Node.js, Python, Ruby, Go, Rust, Elixir, or Docker; it is not a VPS or dedicated machine. The current Free plan has 512 MB RAM and less than one CPU. Official docs: https://render.com/docs/free",
+    "limits": "- After 15 minutes without inbound HTTP or WebSocket traffic, a service spins down; waking it typically takes about one minute. Each workspace gets 750 free instance hours per month, with no rollover.\n- The filesystem is ephemeral; persistent disks and SSH are unavailable, and restarts or redeployments can erase local files.\n- Stay within the free-plan usage and traffic rules; Render may suspend services with unusual traffic.",
+    "solutions": "- Use it for demos, prototypes, and low-traffic hobby projects; continuous operation, durable local data, or production workloads need a more suitable option.\n- Keep important data in a separate datastore and check the official limits for hours, bandwidth, and builds: https://render.com/pricing"
+  },
+  "27": {
+    "name": "Vercel Hobby",
+    "description": "Managed hosting for static sites, frontends, and serverless functions, with monthly usage caps; it is not a full VPS, root-access machine, or always-on server. The Hobby plan is for personal or non-commercial use only. Official docs: https://vercel.com/docs/plans/hobby",
+    "limits": "- Allowances include Function invocations, CPU, and data transfer; a Function runs for up to 300 seconds. After most included limits are exceeded, users generally must wait for the next period; Hobby cannot purchase extra usage.\n- The plan is not intended for commercial or team use and does not provide a persistent server or background process.\n- Vercel’s terms discuss using Hobby content to improve products and train models; review current account settings and policy before uploading data.",
+    "solutions": "- Use it for portfolios, blogs, frontends, and light non-commercial APIs; do not treat it as a VPS or persistent backend.\n- Review the limits and fair-use rules, and choose an appropriate plan for teams or business use: https://vercel.com/docs/limits/fair-use-guidelines"
+  },
+  "28": {
+    "name": "Netlify Free Plan",
+    "description": "Web hosting with Git deployment and CDN, plus Netlify Functions for server-side code and events in an ephemeral serverless runtime; it is not a VPS or persistent stateful service. The current Free plan has 300 monthly credits. Official docs: https://www.netlify.com/pricing/",
+    "limits": "- Free has a hard limit of 300 credits per month and no auto-recharge; projects pause when the limit is reached until the next cycle. Unused credits do not roll over.\n- Functions consume credits based on runtime and memory; execution is ephemeral and is not suitable for persistent state or long-lived connections.\n- Concurrent builds and project count are also limited; credit pricing and usage rules may change.",
+    "solutions": "- Suitable for static sites, prototypes, and light APIs; monitor Function, request, and bandwidth consumption in the dashboard.\n- Long-running work, a persistent backend, or sustained workloads need another service; review the official credit documentation: https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/"
+  },
   "29": {
     "name": "Altare",
     "description": "Free permanent 24/7 hosting for Python and Node.js (sign up with a Discord account). Includes 4 GB RAM, 125% CPU, 40 GB storage, and a free Sweden location (plus Netherlands when capacity is available).",
@@ -191,6 +209,42 @@
     "limits": "- Sign-up asks some users for a bank card.\n- Some users have had trouble uploading code and projects closing automatically.\n- Ping (ICMP) is blocked and it is not suitable for VPN or proxy use.\n- It is one of the older services in this list, and its free plan policy may change.",
     "solutions": "- Choose the Free plan at sign-up and press Skip; if it asks for a card, try again with an older GitHub account (1 month to 1 year old)."
   },
+  "36": {
+    "name": "Oracle Cloud Infrastructure Always Free Compute",
+    "description": "Linux cloud VMs with Always Free resources in the account home region: up to two E2.1.Micro instances or a monthly A1.Flex allowance equivalent to 2 OCPUs and 12 GB RAM. Signup requires verification and a card, and capacity is not guaranteed. Official docs: https://docs.oracle.com/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
+    "limits": "- Free resources are limited to the home region and stated allowances; capacity errors can occur, and Oracle may reclaim underused VMs under its seven-day idle rules.\n- E2.1.Micro has one-eighth OCPU and 1 GB RAM; the A1 allowance totals 2 OCPUs and 12 GB RAM. Free Block Volume storage is capped.\n- Signup generally requires a phone number and an eligible credit or debit card for identity verification; the $300 credit is a separate 30-day trial, not part of Always Free.",
+    "solutions": "- Select only shapes and images marked Always Free Eligible in the home region and monitor resource, public-IP, network, and storage allowances.\n- Use an SSH key; direct internet access requires suitable subnet and network rules. Retry later if capacity is unavailable and keep backups of important data."
+  },
+  "37": {
+    "name": "Koyeb Free Instance",
+    "description": "A small managed Web Service instance with 0.1 vCPU, 512 MB RAM, and 2 GB SSD; it is not a Worker, VPS, or persistent disk. One free instance is available per organization in one of two limited regions. Official docs: https://www.koyeb.com/docs/reference/instances",
+    "limits": "- The Free Instance is only for Web Services and scales to zero after one hour without traffic; Workers, persistent Volumes, and custom scaling are unavailable.\n- Regions are limited to Frankfurt or Washington, D.C., and each organization gets one instance.\n- Koyeb requires a card for account validation and its documentation mentions a possible $29 pre-authorization; review payment terms before signup.",
+    "solutions": "- Use it for prototypes, demos, or low-traffic web services and keep durable data in a separate suitable datastore.\n- Review current plans and pricing for Workers, multiple instances, other regions, or production use; do not rely on continuous uptime."
+  },
+  "38": {
+    "name": "Northflank Developer Sandbox",
+    "description": "A free container environment for prototypes, small services, and jobs; Developer Sandbox includes up to $20 per month in Cloud resources and one limited BYOC cluster. A payment method is required to create resources, and BYOC is not free. Official docs: https://northflank.com/pricing",
+    "limits": "- The free plan has service, job, and database/addon allowances, no GPU support, and limited concurrent job execution; it is not recommended for production.\n- A card is required to create resources; it is not charged until paid services are used.\n- BYOC infrastructure remains billable by the the user's cloud provider; two official pages conflict on project count, so check the dashboard for the current value.",
+    "solutions": "- Use Northflank Cloud resources within the monthly allowance for prototypes and small apps. Budget separately for BYOC and review card and billing terms before creating paid resources.\n- Check current plans and official quotas for production, GPU, or larger-scale workloads."
+  },
+  "39": {
+    "name": "Deno Deploy Free Plan",
+    "description": "Serverless/edge hosting for JavaScript and TypeScript apps, web APIs, SSR, and scheduled tasks; it is not a VPS or permanent background process. The Free plan has quotas, but Deno has announced that Deploy will shut down in April 2027. Official docs: https://deno.com/deploy/pricing/",
+    "limits": "- The Free plan has capped inbound requests, data transfer, CPU, memory, and KV; apps stop after inactivity, and eviction or interruption of long work can occur.\n- Local disk and runtime are not for permanent processes; memory and deployment size are capped.\n- Important: Deno has announced that Deploy will shut down in April 2027, and existing apps will run only until then.",
+    "solutions": "- Use it for APIs and short or restartable web workloads, and monitor monthly quotas. Move permanent or long-running work to a queue or another service.\n- Account for the announced shutdown in any new project’s migration plan: https://deno.com/blog/cloudflare"
+  },
+  "40": {
+    "name": "Hugging Face Spaces",
+    "description": "A platform for ML demos and Static, Gradio, or Docker apps; CPU Basic has about 2 vCPUs, 16 GB RAM, and 50 GB of non-persistent disk. Static Spaces are free and ZeroGPU has a limited quota; compute-based Gradio/Docker may require a paid plan. Official docs: https://huggingface.co/docs/hub/en/spaces-overview",
+    "limits": "- The default disk is ephemeral and data is lost when a Space stops or restarts; CPU Basic sleeps after more than 48 hours of inactivity.\n- Standard GPU and upgraded hardware are paid. ZeroGPU is available only to eligible users with a limited daily quota and supports Gradio only.\n- CPU Basic has no hourly hardware fee, but creating compute-based Gradio or Docker Spaces for personal accounts may require a paid plan; check current pricing and account conditions before creating one.",
+    "solutions": "- Use it for static sites, lightweight CPU demos, ML demos, and prototypes; use a Storage Bucket for durable data and Space Secrets for credentials.\n- Check ZeroGPU eligibility, queues, quotas, and paid-hardware prices in the official docs: https://huggingface.co/docs/hub/en/spaces-zerogpu"
+  },
+  "41": {
+    "name": "Modal Serverless Compute",
+    "description": "Serverless compute for Functions, APIs, batch jobs, and GPU inference with autoscaling; it is not a conventional always-on general server. The Starter plan has a $0 subscription and $30 monthly compute credits, but a payment method is required. Official docs: https://modal.com/pricing",
+    "limits": "- Usage charges can apply after included credits are used; billing is based on runtime. GPUs also require a valid payment method.\n- Function execution defaults to 300 seconds and Web Function HTTP requests have a maximum 150-second timeout; long work should use a background Function and polling.\n- Functions generally scale to zero when idle and can have cold starts; startup or academic credits are separate programs with eligibility and approval requirements.",
+    "solutions": "- Use Functions and Web Functions for inference, batch, low-latency APIs, or automated jobs and monitor usage with budget controls.\n- Use background execution for long work; check current pricing and limits before GPU or production use: https://modal.com/docs/guide/billing"
+  },
   "42": {
     "name": "BotKeep (3-Month Halloween Plan)",
     "description": "A seasonal Halloween campaign that offered 3 months of free service plus 3 free VPS servers for Telegram bots and VPN panels (Node.js).",
@@ -205,9 +259,9 @@
   },
   "44": {
     "name": "AWS Free Tier (Amazon)",
-    "description": "Amazon's official cloud service (EC2) for Linux and Windows VPS with full SSH and a 6-month free quota (active in the official form, but the no-card method no longer works).",
-    "limits": "- The card-free method has been cancelled: Amazon bans accounts created this way even with a real Gmail address.\n- Extremely sensitive to IP (any login from an Iranian IP or a flagged IP causes immediate account closure).\n- The official method requires identity verification and a valid international bank card (outside sanctions).",
-    "solutions": "- Only proceed if you have a valid, non-sanctioned card and identity; never log in from an Iranian IP, and use a real email (Gmail or ProtonMail) with a stable, clean IP (such as cloud browsers with Residential IPs). (For SSH on Android, the JuiceSSH app works.)\n- Without a valid card, use no-card alternatives such as Runta or Prized."
+    "description": "Amazon's official cloud (EC2 and other services) for Linux and Windows VPS instances with full SSH. Per the official page, new accounts on the Free plan get $100 in credits immediately and can earn up to $100 more by exploring key services (up to $200 over 6 months). You are not charged unless you upgrade to a Paid plan. Source: https://aws.amazon.com/free/",
+    "limits": "- A Free plan account closes automatically after 6 months or when the credits run out, whichever comes first.\n- Signup requires a valid international identity and card (outside sanctions); no-card signup methods no longer work and suspicious accounts are closed.\n- Very sensitive to IP addresses (logging in from an Iranian or flagged IP can get the account closed).",
+    "solutions": "- Only sign up with a valid non-sanctioned card and identity, and never log in from an Iranian IP. (On Android, the JuiceSSH app works for SSH.)\n- Back up your data before the 6 months end; without a valid card, use no-card alternatives such as Runta or Prized."
   },
   "45": {
     "name": "SurrealDB Cloud (Studio)",
@@ -305,60 +359,6 @@
     "limits": "- Free trial lasts only 1 hour, and activation may require confirmation through the site's bot.",
     "solutions": "- Use it only for short sign-ups and checks that need a clean IP, and prepare all steps before starting the 1-hour timer."
   },
-  "26": {
-    "name": "Render Free Web Services",
-    "description": "Managed hosting for dynamic web apps and small APIs built with Node.js, Python, Ruby, Go, Rust, Elixir, or Docker; it is not a VPS or dedicated machine. The current Free plan has 512 MB RAM and less than one CPU. Official docs: https://render.com/docs/free",
-    "limits": "- After 15 minutes without inbound HTTP or WebSocket traffic, a service spins down; waking it typically takes about one minute. Each workspace gets 750 free instance hours per month, with no rollover.\n- The filesystem is ephemeral; persistent disks and SSH are unavailable, and restarts or redeployments can erase local files.\n- Stay within the free-plan usage and traffic rules; Render may suspend services with unusual traffic.",
-    "solutions": "- Use it for demos, prototypes, and low-traffic hobby projects; continuous operation, durable local data, or production workloads need a more suitable option.\n- Keep important data in a separate datastore and check the official limits for hours, bandwidth, and builds: https://render.com/pricing"
-  },
-  "27": {
-    "name": "Vercel Hobby",
-    "description": "Managed hosting for static sites, frontends, and serverless functions, with monthly usage caps; it is not a full VPS, root-access machine, or always-on server. The Hobby plan is for personal or non-commercial use only. Official docs: https://vercel.com/docs/plans/hobby",
-    "limits": "- Allowances include Function invocations, CPU, and data transfer; a Function runs for up to 300 seconds. After most included limits are exceeded, users generally must wait for the next period; Hobby cannot purchase extra usage.\n- The plan is not intended for commercial or team use and does not provide a persistent server or background process.\n- Vercel’s terms discuss using Hobby content to improve products and train models; review current account settings and policy before uploading data.",
-    "solutions": "- Use it for portfolios, blogs, frontends, and light non-commercial APIs; do not treat it as a VPS or persistent backend.\n- Review the limits and fair-use rules, and choose an appropriate plan for teams or business use: https://vercel.com/docs/limits/fair-use-guidelines"
-  },
-  "28": {
-    "name": "Netlify Free Plan",
-    "description": "Web hosting with Git deployment and CDN, plus Netlify Functions for server-side code and events in an ephemeral serverless runtime; it is not a VPS or persistent stateful service. The current Free plan has 300 monthly credits. Official docs: https://www.netlify.com/pricing/",
-    "limits": "- Free has a hard limit of 300 credits per month and no auto-recharge; projects pause when the limit is reached until the next cycle. Unused credits do not roll over.\n- Functions consume credits based on runtime and memory; execution is ephemeral and is not suitable for persistent state or long-lived connections.\n- Concurrent builds and project count are also limited; credit pricing and usage rules may change.",
-    "solutions": "- Suitable for static sites, prototypes, and light APIs; monitor Function, request, and bandwidth consumption in the dashboard.\n- Long-running work, a persistent backend, or sustained workloads need another service; review the official credit documentation: https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/"
-  },
-  "36": {
-    "name": "Oracle Cloud Infrastructure Always Free Compute",
-    "description": "Linux cloud VMs with Always Free resources in the account home region: up to two E2.1.Micro instances or a monthly A1.Flex allowance equivalent to 2 OCPUs and 12 GB RAM. Signup requires verification and a card, and capacity is not guaranteed. Official docs: https://docs.oracle.com/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
-    "limits": "- Free resources are limited to the home region and stated allowances; capacity errors can occur, and Oracle may reclaim underused VMs under its seven-day idle rules.\n- E2.1.Micro has one-eighth OCPU and 1 GB RAM; the A1 allowance totals 2 OCPUs and 12 GB RAM. Free Block Volume storage is capped.\n- Signup generally requires a phone number and an eligible credit or debit card for identity verification; the $300 credit is a separate 30-day trial, not part of Always Free.",
-    "solutions": "- Select only shapes and images marked Always Free Eligible in the home region and monitor resource, public-IP, network, and storage allowances.\n- Use an SSH key; direct internet access requires suitable subnet and network rules. Retry later if capacity is unavailable and keep backups of important data."
-  },
-  "37": {
-    "name": "Koyeb Free Instance",
-    "description": "A small managed Web Service instance with 0.1 vCPU, 512 MB RAM, and 2 GB SSD; it is not a Worker, VPS, or persistent disk. One free instance is available per organization in one of two limited regions. Official docs: https://www.koyeb.com/docs/reference/instances",
-    "limits": "- The Free Instance is only for Web Services and scales to zero after one hour without traffic; Workers, persistent Volumes, and custom scaling are unavailable.\n- Regions are limited to Frankfurt or Washington, D.C., and each organization gets one instance.\n- Koyeb requires a card for account validation and its documentation mentions a possible $29 pre-authorization; review payment terms before signup.",
-    "solutions": "- Use it for prototypes, demos, or low-traffic web services and keep durable data in a separate suitable datastore.\n- Review current plans and pricing for Workers, multiple instances, other regions, or production use; do not rely on continuous uptime."
-  },
-  "38": {
-    "name": "Northflank Developer Sandbox",
-    "description": "A free container environment for prototypes, small services, and jobs; Developer Sandbox includes up to $20 per month in Cloud resources and one limited BYOC cluster. A payment method is required to create resources, and BYOC is not free. Official docs: https://northflank.com/pricing",
-    "limits": "- The free plan has service, job, and database/addon allowances, no GPU support, and limited concurrent job execution; it is not recommended for production.\n- A card is required to create resources; it is not charged until paid services are used.\n- BYOC infrastructure remains billable by the the user's cloud provider; two official pages conflict on project count, so check the dashboard for the current value.",
-    "solutions": "- Use Northflank Cloud resources within the monthly allowance for prototypes and small apps. Budget separately for BYOC and review card and billing terms before creating paid resources.\n- Check current plans and official quotas for production, GPU, or larger-scale workloads."
-  },
-  "39": {
-    "name": "Deno Deploy Free Plan",
-    "description": "Serverless/edge hosting for JavaScript and TypeScript apps, web APIs, SSR, and scheduled tasks; it is not a VPS or permanent background process. The Free plan has quotas, but Deno has announced that Deploy will shut down in April 2027. Official docs: https://deno.com/deploy/pricing/",
-    "limits": "- The Free plan has capped inbound requests, data transfer, CPU, memory, and KV; apps stop after inactivity, and eviction or interruption of long work can occur.\n- Local disk and runtime are not for permanent processes; memory and deployment size are capped.\n- Important: Deno has announced that Deploy will shut down in April 2027, and existing apps will run only until then.",
-    "solutions": "- Use it for APIs and short or restartable web workloads, and monitor monthly quotas. Move permanent or long-running work to a queue or another service.\n- Account for the announced shutdown in any new project’s migration plan: https://deno.com/blog/cloudflare"
-  },
-  "40": {
-    "name": "Hugging Face Spaces",
-    "description": "A platform for ML demos and Static, Gradio, or Docker apps; CPU Basic has about 2 vCPUs, 16 GB RAM, and 50 GB of non-persistent disk. Static Spaces are free and ZeroGPU has a limited quota; compute-based Gradio/Docker may require a paid plan. Official docs: https://huggingface.co/docs/hub/en/spaces-overview",
-    "limits": "- The default disk is ephemeral and data is lost when a Space stops or restarts; CPU Basic sleeps after more than 48 hours of inactivity.\n- Standard GPU and upgraded hardware are paid. ZeroGPU is available only to eligible users with a limited daily quota and supports Gradio only.\n- CPU Basic has no hourly hardware fee, but creating compute-based Gradio or Docker Spaces for personal accounts may require a paid plan; check current pricing and account conditions before creating one.",
-    "solutions": "- Use it for static sites, lightweight CPU demos, ML demos, and prototypes; use a Storage Bucket for durable data and Space Secrets for credentials.\n- Check ZeroGPU eligibility, queues, quotas, and paid-hardware prices in the official docs: https://huggingface.co/docs/hub/en/spaces-zerogpu"
-  },
-  "41": {
-    "name": "Modal Serverless Compute",
-    "description": "Serverless compute for Functions, APIs, batch jobs, and GPU inference with autoscaling; it is not a conventional always-on general server. The Starter plan has a $0 subscription and $30 monthly compute credits, but a payment method is required. Official docs: https://modal.com/pricing",
-    "limits": "- Usage charges can apply after included credits are used; billing is based on runtime. GPUs also require a valid payment method.\n- Function execution defaults to 300 seconds and Web Function HTTP requests have a maximum 150-second timeout; long work should use a background Function and polling.\n- Functions generally scale to zero when idle and can have cold starts; startup or academic credits are separate programs with eligibility and approval requirements.",
-    "solutions": "- Use Functions and Web Functions for inference, batch, low-latency APIs, or automated jobs and monitor usage with budget controls.\n- Use background execution for long work; check current pricing and limits before GPU or production use: https://modal.com/docs/guide/billing"
-  },
   "61": {
     "name": "KmerHosting Free VPS",
     "description": "Small LXC Linux server with root access in France; per the official page it has 1 vCPU, 256 MB RAM, 3 GB disk and 3 GB monthly traffic, with no card and no monthly renewal. Each account can request one free server, created after approval.",
@@ -424,5 +424,179 @@
     "description": "Free dynamic DNS (DDNS) service hosted on AWS that points duckdns.org subdomains to an IP of your choice (IPv4 or IPv6); the IP is updated with a simple HTTPS request and your account token, and TXT records are supported. Source: https://www.duckdns.org/spec.jsp",
     "limits": "- IPv6 is not detected automatically and must be entered manually.\n- It only provides subdomains under duckdns.org and does not register standalone domains.",
     "solutions": "- For a server or router whose IP changes, call the update URL with cron every few minutes.\n- For your own domain, create a CNAME record pointing to your duckdns subdomain."
+  },
+  "72": {
+    "name": "Cloudflare Pages",
+    "description": "Static and full-stack site hosting with Git deployments on the Cloudflare network. The official page says all plans include unlimited sites, requests, and bandwidth. The Free plan allows 500 builds per month, 1 concurrent build, up to 20,000 files per site, and up to 25 MiB per file. Source: https://developers.cloudflare.com/pages/platform/limits/",
+    "limits": "- Builds time out after 20 minutes, and files larger than 25 MiB are rejected.\n- Pages Functions requests count toward the Workers plan request quota and CPU limits; it is not a VPS or an always-on server.",
+    "solutions": "- Store large files in Cloudflare R2 and serve them from a separate domain or subdomain.\n- For sites over 20,000 files, optimize or bundle the build output."
+  },
+  "73": {
+    "name": "GitHub Pages",
+    "description": "Free static site hosting straight from a GitHub repository (public repositories on GitHub Free). Per the official docs: published sites may be up to 1 GB, with a soft bandwidth limit of 100 GB per month, a soft limit of 10 builds per hour, and a 10-minute deployment timeout; custom domains and HTTPS are supported. Source: https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+    "limits": "- Not allowed for online businesses, e-commerce, or commercial SaaS, and must not be used for passwords or card numbers.\n- Serves static content only, and each account gets a single user or organization site (username.github.io).",
+    "solutions": "- Building and publishing with a custom GitHub Actions workflow removes the 10 builds per hour limit.\n- For more projects, use a project site (username.github.io/repo) in each repository."
+  },
+  "74": {
+    "name": "GitLab Pages",
+    "description": "Publishes static websites directly from a GitLab repository using GitLab CI/CD pipelines. Per the official docs it is available in every tier, including Free, at no additional cost, is hosted on GitLab.com, and works with any static site generator (Hugo, Jekyll, Gatsby) or plain HTML/CSS/JS, with custom domains. Source: https://docs.gitlab.com/user/project/pages/",
+    "limits": "- Static content only; there is no server-side runtime (persistent PHP or Node).\n- Builds run on GitLab CI pipelines and consume the account's compute-minute quota.",
+    "solutions": "- Set up .gitlab-ci.yml with a job named pages and a public output folder.\n- Build only on the default branch to save CI minutes."
+  },
+  "75": {
+    "name": "Codeberg Pages",
+    "description": "Free static page hosting from a public repository on Codeberg, a non-profit Forgejo-based forge. The default address is USERNAME.codeberg.page, and deployment works through Forgejo Actions or a webhook. Custom domains are supported with TXT and CNAME/ALIAS records. Source: https://codeberg.page/",
+    "limits": "- The repository must be public, and Codeberg is intended for open-source projects.\n- Only static files are served; there is no server-side processing.",
+    "solutions": "- Create a public repository named pages with a pages branch to publish at the root of your subdomain.\n- For Hugo or Jekyll sites, run the build in Forgejo Actions."
+  },
+  "76": {
+    "name": "Surge",
+    "description": "Static site publishing from the command line. Per the official pricing page, the Free plan ($0) includes unlimited projects and domains, custom domains with automatic certificates, previews, and the last 100 revisions with instant rollback, with no bandwidth billing or overage charges. Projects may be up to 450 MB and 10,100 files. Source: https://surge.sh/pricing",
+    "limits": "- Publishing limits: 30 per domain and 60 per account every 15 minutes (200 and 500 per day); new accounts publish at half the rate until the email is verified.\n- Password protection (AUTH) and redirects or rewrites (ROUTER) require the Pro plan ($30 per month).",
+    "solutions": "- Install with npm install --global surge and run surge inside the site folder.\n- Use scoped tokens for CI or agents."
+  },
+  "77": {
+    "name": "Neocities",
+    "description": "Free, ad-free static website hosting. Per the official comparison table, the Free plan includes 1 GB of storage, 200 GB of bandwidth, a free subdomain with SSL, a global anycast CDN, an online site editor, and a CLI tool. Source: https://neocities.org/supporter",
+    "limits": "- Custom domains, SFTP and WebDAV, multiple sites, and unrestricted file types require the Supporter plan ($5 per month).\n- Only static files (HTML, CSS, JS) are supported.",
+    "solutions": "- Good for blogs, personal pages, and simple portfolios.\n- Use the official Neocities CLI or API to automate uploads."
+  },
+  "78": {
+    "name": "Back4app Containers (Free plan)",
+    "description": "Docker container hosting with deployments from GitHub. Per the official pricing page, the Free plan includes 0.25 shared CPU, 256 MB RAM, and 100 GB of transfer per month, with no credit card required. Source: https://www.back4app.com/pricing/container-as-a-service",
+    "limits": "- Resources are very small, with a US region only and community support.\n- There is no root or SSH access like a VPS; only your container runs.",
+    "solutions": "- Suits light Telegram bots, small APIs, and testing Dockerfiles.\n- Keep the Docker image small (for example Alpine-based) so it fits in 256 MB RAM."
+  },
+  "79": {
+    "name": "Kinsta Static Site Hosting",
+    "description": "Free static site hosting built from a Git repository and served from 260+ edge locations. Per the official page, the $0 plan includes 100 static sites, 600 build minutes per month, 100 GB of bandwidth per month per account, and a 1 GB size limit per site. Source: https://kinsta.com/static-site-hosting/",
+    "limits": "- Static sites only, with no backend; each site gets 1 concurrent build.\n- Per the official page, billing scales when a site exceeds the limits, so watch your usage.",
+    "solutions": "- Good for Next.js static exports, Hugo, Astro, and documentation sites.\n- Compress images and large files to stay within the 100 GB bandwidth limit."
+  },
+  "80": {
+    "name": "Leapcell (Hobby plan)",
+    "description": "Managed hosting for Next.js, Python, Go, Rust, and other projects. Per the official pricing page, the Hobby plan ($0) includes 20 projects or services, up to 3 vCPUs and 4 GB RAM per project, 1 free PostgreSQL database, US and Asia regions, custom domains with SSL, and an automatic CDN. Source: https://leapcell.io/pricing",
+    "limits": "- Persistent servers are part of the Plus plan, not Hobby; there is no VPS or SSH access.\n- Usage quotas can change; check the pricing page for details.",
+    "solutions": "- Good for APIs, web apps, and webhook-based bots.\n- Use the included free PostgreSQL database for small datasets."
+  },
+  "81": {
+    "name": "Microsoft Azure Free Account",
+    "description": "Azure's official free account, including Linux and Windows virtual machines. Per the official page it includes a $200 credit for 30 days, popular services free for 12 months (new customers only), and 65+ always-free services up to monthly amounts; your card is not charged unless you move to pay-as-you-go. Source: https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account",
+    "limits": "- Signup requires card verification (a temporary $1 authorization may appear).\n- The $200 credit lasts only 30 days; continuing after that requires moving to pay-as-you-go.",
+    "solutions": "- Check the list of 12-month and always-free services and stay within them: https://azure.microsoft.com/en-us/pricing/free-services\n- Set a budget alert in Cost Management."
+  },
+  "82": {
+    "name": "IBM Cloud Free Tier",
+    "description": "IBM Cloud's free pay-as-you-go account. Per the official page it includes access to 40+ always-free products with no time limit (including Watson APIs) and a USD 200 credit for 30 days. Source: https://www.ibm.com/cloud/free",
+    "limits": "- The account is pay-as-you-go, so usage beyond the free tier is billed, and signup usually requires a valid card.\n- Virtual server instances are not among the always-free products; they can only be used with the 30-day credit or promotions.",
+    "solutions": "- Use the USD 200 credit for short tests and delete resources afterwards.\n- For long-term use, stick to products marked Free or Lite."
+  },
+  "83": {
+    "name": "Azure Static Web Apps (Free plan)",
+    "description": "Static front-end hosting with serverless APIs (Azure Functions) and GitHub deployments. Per the official pricing page, the Free plan (for hobby or personal projects) includes 100 GB of bandwidth per subscription, 2 custom domains per app, free SSL, and 0.5 GB of storage (0.25 GB per app). Source: https://azure.microsoft.com/en-us/pricing/details/app-service/static/",
+    "limits": "- Requires an Azure account, whose signup usually involves card verification.\n- The Free plan has no bandwidth overage purchase and no custom authentication.",
+    "solutions": "- Connect a GitHub repository so the deployment workflow is created automatically.\n- Use the included managed Azure Functions for light APIs."
+  },
+  "84": {
+    "name": "Turso (Free plan)",
+    "description": "Cloud database built on SQLite/libSQL (now part of Supabase). Per the official pricing page, the Free plan needs no credit card and includes 100 databases, 5 GB of storage, 500 million rows read and 10 million rows written per month, 3 GB of monthly syncs, and 1-day point-in-time restore. Source: https://turso.tech/pricing",
+    "limits": "- Going over the monthly limits requires upgrading to a paid plan.\n- Free plan support is community only.",
+    "solutions": "- For bots and small apps where SQLite is enough, create a separate database per user or project.\n- Use embedded replicas for local reads to save row reads."
+  },
+  "85": {
+    "name": "Aiven for PostgreSQL (Free plan)",
+    "description": "Fully managed, always-free PostgreSQL. Per the official page it includes 1 GB of storage, 1 GB RAM, and 1 CPU, needs no credit card, has no time limit, and includes automated backups and extensions such as PostGIS. Source: https://aiven.io/free-postgresql-database",
+    "limits": "- Single node (no high availability), with documentation-only support.\n- The service powers off after a period of inactivity (you are notified by email beforehand).",
+    "solutions": "- Keep the database active with regular connections to avoid power-off.\n- Take regular pg_dump exports of important data."
+  },
+  "86": {
+    "name": "TiDB Cloud Starter",
+    "description": "Serverless, MySQL-compatible distributed SQL database that scales to zero when idle. Per the official pricing page, the free monthly allowance per organization (across up to five instances) is 25 GiB of row storage, 25 GiB of columnar storage, and 250 million Request Units. Source: https://www.pingcap.com/tidb-cloud-pricing/",
+    "limits": "- Usage beyond the free allowance is billed; keep the spend limit at zero.\n- The allowance is shared across all instances in an organization.",
+    "solutions": "- Apps using a MySQL driver only need a new connection string.\n- Monitor Request Unit usage in the dashboard."
+  },
+  "87": {
+    "name": "Firebase (Spark plan)",
+    "description": "Google's backend platform (Firestore, Hosting, Auth, and more). Per the official pricing page, the no-cost Spark plan needs no payment method and includes Hosting with 10 GB of storage and 360 MB of transfer per day, custom domains and SSL, and Cloud Firestore with 1 GiB of stored data, 50K reads and 20K writes per day, and 10 GiB of egress per month. Source: https://firebase.google.com/pricing",
+    "limits": "- Some services and higher usage levels are only available on the pay-as-you-go Blaze plan.\n- The 360 MB per day Hosting transfer cap is small for busy sites.",
+    "solutions": "- Firestore and Hosting are enough for mobile apps, static sites, and light bots.\n- Watch daily usage in the Firebase console."
+  },
+  "88": {
+    "name": "Cloudflare R2",
+    "description": "S3-compatible object storage. Per the official pricing page, the monthly free tier includes 10 GB-month of storage, 1 million Class A operations, and 10 million Class B operations, and egress to the Internet is free for every storage class. Source: https://developers.cloudflare.com/r2/pricing/",
+    "limits": "- The free tier applies to Standard storage only, not Infrequent Access.\n- R2 has to be enabled in the Cloudflare dashboard and may require a payment method on file; usage beyond the free tier is billed.",
+    "solutions": "- Good for serving large site files (with Cloudflare Pages or Workers) and for backups.\n- Connect with S3 tools such as rclone or the aws CLI."
+  },
+  "89": {
+    "name": "Backblaze B2 Cloud Storage",
+    "description": "S3-compatible object storage. Per the official pricing page, the first 10 GB of storage is always free, egress up to 3x your average monthly storage is free, and Class A, B, and C API calls are free (Class D includes 2,500 free calls per day). Source: https://www.backblaze.com/cloud-storage/pricing",
+    "limits": "- Storage beyond 10 GB and egress beyond 3x storage are billed.\n- Class D transactions are billed after 2,500 calls per day.",
+    "solutions": "- Good for server backups with rclone or restic.\n- Put public files behind a partner CDN such as Cloudflare."
+  },
+  "90": {
+    "name": "Redis Cloud (Free plan)",
+    "description": "Managed Redis service. Per the official pricing page, the Free plan is always $0 and includes a single 30 MB database on shared cloud infrastructure, with a best-effort SLA and community support. Source: https://redis.io/pricing/",
+    "limits": "- Only 30 MB and one database; enough for a small cache or queue.\n- No formal availability SLA.",
+    "solutions": "- Good for caching, sessions, and rate limiting in bots and small APIs.\n- Keep durable data in a primary database and use Redis only as a cache."
+  },
+  "91": {
+    "name": "Prisma Postgres (Free plan)",
+    "description": "Prisma's managed PostgreSQL database. Per the official pricing page, the Free plan costs $0 a month with no credit card required and includes 200k operations per month, 2 GB of storage, and 50 databases, with the spend limit fixed at $0. Source: https://www.prisma.io/pricing",
+    "limits": "- No daily backups, and point-in-time recovery reaches back only 12 hours.\n- 200k operations per month is small for high-traffic apps.",
+    "solutions": "- Quick to set up for Next.js or Node.js projects that use Prisma ORM.\n- Take regular manual exports of your data."
+  },
+  "92": {
+    "name": "Cloudflare D1",
+    "description": "Serverless SQLite-based SQL database on the Cloudflare network. Per the official pricing page, the Workers Free plan includes 5 million rows read and 100,000 rows written per day, 5 GB of total storage, and 10 databases. Source: https://developers.cloudflare.com/d1/platform/pricing/",
+    "limits": "- Limits are daily, and requests are refused until the next day once they are reached.\n- Works best with Cloudflare Workers and is not designed for direct connections from external servers.",
+    "solutions": "- Ideal for bots and APIs running on Cloudflare Workers.\n- Export the database with wrangler d1 export."
+  },
+  "93": {
+    "name": "Appwrite Cloud (Free plan)",
+    "description": "Open-source backend as a service (Auth, Database, Storage, Functions, Sites). Per the official docs, each Appwrite Cloud account gets one Free plan organization with up to 2 projects, and resource limits reset every billing period. Source: https://appwrite.io/docs/advanced/platform/free",
+    "limits": "- Extra resources cannot be purchased on the Free plan; when a limit is reached, the project freezes and the console becomes read-only.\n- Each Free project keeps only 1 database, 3 platforms, and 2 webhooks active.",
+    "solutions": "- Check exact limits on the pricing page and monitor the Usage tab: https://appwrite.io/pricing\n- For full control, self-host open-source Appwrite on your own VPS."
+  },
+  "94": {
+    "name": "deSEC",
+    "description": "Free, secure DNS hosting from the non-profit deSEC e.V., with DNSSEC, a full REST API, dynamic DNS on dedyn.io subdomains, and a Certbot plugin for Let's Encrypt certificates. Source: https://desec.readthedocs.io/en/latest/",
+    "limits": "- Only one dedyn.io subdomain is allowed per account, and each account has a domain limit.\n- All API requests are rate limited.",
+    "solutions": "- For a home server or changing IP, set update.dedyn.io in your router or ddclient.\n- Securely delegating a domain with DNSSEC raises the account's domain limit."
+  },
+  "95": {
+    "name": "FreeDNS (afraid.org)",
+    "description": "Long-running free DNS service: free subdomains on more than 22,000 shared domains, DNS hosting for your own domain, dynamic DNS with a simple update URL (IPv4 and IPv6), web forwarding, and backup DNS. Source: https://freedns.afraid.org/",
+    "limits": "- Shared domains belong to other members, and their rules and availability depend on the domain owner.\n- Some features and higher quotas are for Premium members only.",
+    "solutions": "- For a changing IP, call your account's sync.afraid.org update URL from cron every few minutes.\n- For more stability, host your own domain on the FreeDNS name servers."
+  },
+  "96": {
+    "name": "EU.org",
+    "description": "Free subdomain registration (such as yourname.eu.org) since 1996 for individuals and non-profit organizations; the domain is delegated to your own DNS servers, and it has no relation to the European Union. Source: https://nic.eu.org/",
+    "limits": "- No support is provided and requests are reviewed manually, so approval can take a while.\n- You need two working DNS servers ready (for example deSEC or Hurricane Electric).",
+    "solutions": "- Create the zone on a free DNS service before applying so the technical check passes.\n- Country subdomains listed on the site can also be used."
+  },
+  "97": {
+    "name": "Dynu Dynamic DNS",
+    "description": "Free dynamic DNS with free third-level subdomains (such as yourname.dynudomain.com) that also works with your own domains, using name servers spread across several US cities. Source: https://www.dynu.com/en-US/DynamicDNS",
+    "limits": "- Advanced features (email, failover, and more) are paid services.\n- Subdomains are on Dynu's domains and you do not own them.",
+    "solutions": "- Install the Dynu update client or ddclient on your server or router.\n- For your own domain, point its name servers to Dynu."
+  },
+  "98": {
+    "name": "ClouDNS (Free DNS plan)",
+    "description": "Free-forever DNS hosting. Per the official page, the Free DNS plan includes 4 unicast DNS servers, 1 DNS zone, 50 records, 500K DNS queries per month, 1 mail forward, and 1 dynamic DNS hostname, with no credit card required. Source: https://www.cloudns.net/premium/",
+    "limits": "- Only 1 zone and 50 records; the anycast network and failover are for paid plans.\n- Going past 500K queries per month requires an upgrade.",
+    "solutions": "- Point a personal or EU.org domain to the ClouDNS name servers.\n- Use the free plan's dynamic DNS hostname for a home server."
+  },
+  "99": {
+    "name": "Hurricane Electric Free DNS",
+    "description": "Hurricane Electric's free DNS hosting for forward and reverse zones, supporting A, AAAA, CNAME, MX, TXT, SRV, CAA, ALIAS, SSHFP, and PTR records, IPv4 and IPv6 reverse zones, slave mode, geographically diverse servers, and multiple domains per account. Source: https://dns.he.net/",
+    "limits": "- It does not provide domains or subdomains; you need your own domain.\n- Per the official page, the service is still an open beta.",
+    "solutions": "- Point your domain's name servers to ns1 through ns5.he.net.\n- Pair it with a free EU.org domain."
+  },
+  "100": {
+    "name": "No-IP Free Dynamic DNS",
+    "description": "Free dynamic DNS with no credit card. Per the official page it includes 1 hostname on one of 30 No-IP domains (such as hopto.org or zapto.org) and 1 update client. Source: https://www.noip.com/free",
+    "limits": "- The free hostname must be confirmed every 30 days or it is deactivated.\n- SSL certificates and your own domain are not included in the free plan.",
+    "solutions": "- Follow No-IP's reminder emails and confirm the hostname monthly.\n- To avoid monthly confirmation, consider deSEC or Duck DNS."
   }
 }
