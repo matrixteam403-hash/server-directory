@@ -370,5 +370,11 @@
     "description": "Free Linux server in the European Union with root access and Docker; per the official page it has 0.5 vCPU, 512 MB RAM and 512 MB swap, 3 GB NVMe and a public IPv6 address, with no card and no end date as long as the Powered by Simafri VPS credit link stays on your website home page. Websites are served over IPv4 on HTTP and HTTPS.",
     "limits": "- Your own domain is required (one VPS per domain), the project must be presented and selected, and you then join a waiting list; the activation invitation is valid for only 7 days.\n- The Powered by Simafri VPS link must appear on the home page within 7 days and stay there; if it is removed, after a 7-day grace period the server is suspended and then deleted with its data.\n- Per the official terms, proxies, VPNs, traffic relays, mining, scanning and spam are prohibited; outbound port 25 (email) is closed and the resources suit light projects only.",
     "solutions": "- Apply only for a light website or app on your own domain and put the credit link in the home page footer from the start.\n- Keep separate backups of anything important and use the activation invitation before its 7 days run out."
+  },
+  "63": {
+    "name": "serv00 Free Hosting",
+    "description": "Free shared hosting on FreeBSD in the European Union; per the official page it has 3 GB SSD, 512 MB RAM, unlimited monthly transfer, up to 100 websites and 16 databases (10 MySQL, 3 PostgreSQL, 3 MongoDB), SSH access, a free login.serv00.net subdomain and Let's Encrypt certificates, with no ads. It is not a Linux VPS and has no root access.",
+    "limits": "- Only 15 system processes and 3 TCP/UDP ports, and the operating system is FreeBSD, not Linux; Docker and Linux-only tools may not work.\n- Support is forum-only with no SLA; registration may close when capacity is full or require manual review.\n- You must sign in to the panel or SSH regularly to keep the account; check the terms on the official site and keep separate backups of anything important.",
+    "solutions": "- Suits a website, light bot or Python/Node/PHP script; test FreeBSD compatibility before moving a project.\n- Set a reminder to sign in regularly and keep backups outside serv00 too."
   }
 }
