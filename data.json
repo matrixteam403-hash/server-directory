@@ -690,6 +690,23 @@
     }
   },
   {
+    "id": 63,
+    "name": "serv00 Free Hosting",
+    "url": "https://www.serv00.com/",
+    "group": 2,
+    "status": "conditional",
+    "description": "هاست اشتراکی رایگان روی FreeBSD در اتحادیه اروپا؛ طبق صفحه رسمی ۳ گیگابایت SSD، ۵۱۲ مگابایت RAM، ترافیک ماهانه نامحدود، تا ۱۰۰ وب‌سایت و ۱۶ دیتابیس (۱۰ MySQL، ۳ PostgreSQL و ۳ MongoDB)، دسترسی SSH، ساب‌دامنه رایگان login.serv00.net و گواهی Let's Encrypt دارد، بدون تبلیغات. VPS لینوکسی و دسترسی root نیست.",
+    "limits": "- فقط ۱۵ پروسس سیستمی و ۳ پورت TCP/UDP دارد و سیستم‌عامل FreeBSD است، نه لینوکس؛ Docker و ابزارهای مخصوص لینوکس ممکن است کار نکنند.\n- پشتیبانی فقط از طریق انجمن است و SLA ندارد؛ ثبت‌نام ممکن است وقتی ظرفیت پر است بسته شود یا بررسی دستی بخواهد.\n- برای نگه‌داشتن حساب باید مرتب وارد پنل یا SSH شوید؛ شرایط سرویس را در سایت رسمی بررسی کنید و از داده مهم نسخه پشتیبان جدا نگه دارید.",
+    "solutions": "- برای سایت، ربات سبک یا اسکریپت Python/Node/PHP مناسب است؛ قبل از انتقال پروژه، سازگاری با FreeBSD را تست کنید.\n- یادآوری ورود منظم به حساب بگذارید و بکاپ را بیرون از serv00 هم نگه دارید.",
+    "addedAt": "2026-12-28",
+    "en": {
+      "name": "serv00 Free Hosting",
+      "description": "Free shared hosting on FreeBSD in the European Union; per the official page it has 3 GB SSD, 512 MB RAM, unlimited monthly transfer, up to 100 websites and 16 databases (10 MySQL, 3 PostgreSQL, 3 MongoDB), SSH access, a free login.serv00.net subdomain and Let's Encrypt certificates, with no ads. It is not a Linux VPS and has no root access.",
+      "limits": "- Only 15 system processes and 3 TCP/UDP ports, and the operating system is FreeBSD, not Linux; Docker and Linux-only tools may not work.\n- Support is forum-only with no SLA; registration may close when capacity is full or require manual review.\n- You must sign in to the panel or SSH regularly to keep the account; check the terms on the official site and keep separate backups of anything important.",
+      "solutions": "- Suits a website, light bot or Python/Node/PHP script; test FreeBSD compatibility before moving a project.\n- Set a reminder to sign in regularly and keep backups outside serv00 too."
+    }
+  },
+  {
     "id": 42,
     "name": "BotKeep (طرح هالووین ۳ ماهه)",
     "url": "https://botkeep.cloud/halloween-free",
