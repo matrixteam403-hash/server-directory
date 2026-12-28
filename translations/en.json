@@ -61,8 +61,8 @@
   },
   "11": {
     "name": "Wasmer",
-    "description": "Free 24/7 platform and hosting for Telegram bots and Python or PHP apps. Exact free plan resources: 1 GB storage, 150 GB bandwidth, 100,000 requests, 5 GB/h memory, and a 100 MB internal database.",
-    "limits": "- Fixed resource limits (1 GB disk, 100 MB database, 150 GB bandwidth, and 100,000 requests).\n- Deploying a project requires connecting and granting access to a GitHub account.\n- Not suitable for VPN or proxy use, or as a VPS with SSH.",
+    "description": "Free 24/7 platform and hosting for Telegram bots and Python or PHP apps. Per the official pricing page, the free Hobby plan (personal, non-commercial projects only) includes 1 million requests per month, 150 GB of monthly bandwidth, 6 active CPU hours per month, 400 GB-hours of memory, 1 GB of volume storage, and a 100 MB database. Source: https://wasmer.io/pricing",
+    "limits": "- Fixed resource limits (1 GB disk, 100 MB database, 150 GB bandwidth, 1 million requests, and 6 active CPU hours per month); SSH/SFTP and cron jobs are only on the paid Pro plan.\n- Deploying a project requires connecting and granting access to a GitHub account.\n- Not suitable for VPN or proxy use, or as a VPS with SSH.",
     "solutions": "- For better security, connect the site with a secondary GitHub account instead of your main account.\n- If you need more than 100 MB of database space, use a free external cloud database (such as SurrealDB with 10 GB) alongside it."
   },
   "12": {
@@ -91,9 +91,9 @@
   },
   "16": {
     "name": "GitHub Codespaces",
-    "description": "Very stable, fast Ubuntu 24.04 Linux virtual server with SSH access (usable on Android and Windows) and full file persistence without data deletion. Includes 120 hours of free monthly quota (renewed each month); usually 2 CPU cores and 4 to 8 GB RAM.",
-    "limits": "- Free limit is 120 hours per month (running 24/7 uses it up in a few days).\n- Each session goes to Sleep when idle (recommended continuous work: up to 4 hours).\n- Not suitable for VPN or proxy use, or VPN panels.\n- When connecting from Termux on Android, Persian text is not right-aligned correctly.",
-    "solutions": "- Use the server for at most 4 hours per day and Stop it when done so the 120-hour quota covers the whole month.\n- In your GitHub Codespaces settings, set the Idle Timeout to what you need (for example, up to 4 hours or 240 minutes) so it does not go to Sleep mid-task."
+    "description": "Very stable, fast Ubuntu 24.04 Linux virtual server with SSH access (usable on Android and Windows) and full file persistence without data deletion. Per GitHub's official docs, a free personal account gets 120 core-hours and 15 GB-month of storage each month (renewed monthly); on the default 2-core machine that is about 60 hours of real use. Source: https://docs.github.com/en/billing/concepts/product-billing/github-codespaces",
+    "limits": "- The free limit is 120 core-hours per month (about 60 hours on a 2-core machine and about 30 hours on a 4-core machine; running 24/7 uses it up in a few days). Without a payment method, usage is blocked until next month once the quota runs out.\n- Each session goes to Sleep when idle (recommended continuous work: up to 4 hours).\n- Not suitable for VPN or proxy use, or VPN panels.\n- When connecting from Termux on Android, Persian text is not right-aligned correctly.",
+    "solutions": "- On a 2-core machine, use the server for at most about 2 hours per day and Stop it when done so the 120 core-hour quota covers the whole month.\n- In your GitHub Codespaces settings, set the Idle Timeout to what you need (for example, up to 4 hours or 240 minutes) so it does not go to Sleep mid-task."
   },
   "17": {
     "name": "Google Colab (VPS & GPU)",
@@ -134,8 +134,8 @@
   "23": {
     "name": "Cloudflare Workers",
     "description": "Very stable, free, permanent 24/7 Serverless infrastructure (JS/TS), suitable for lightweight Telegram bots, webhooks, and Worker-based panels. Includes 100,000 free requests per day (renewed every 24 hours), plus a free Cloudflare KV quota.",
-    "limits": "- Processing power and memory are limited (suitable for personal use or small user counts).\n- Limit of 100,000 requests per day.\n- 30-second timeout on API calls; if an AI model takes more than 30 seconds to respond, the request is cut off.\n- Not a Linux VPS and has no SSH.",
-    "solutions": "- For bots that call slow AI models and wait more than 30 seconds, port the code to Python and run it on a 24/7 Python host (such as Nodaroo, Altare, Wasmer, or InjectCloud).\n- For more advanced data storage, you can use Upstash Redis or SurrealDB alongside it."
+    "limits": "- Processing power and memory are limited (suitable for personal use or small user counts).\n- Limit of 100,000 requests per day.\n- Per the official docs, on the Free plan each request gets only 10 ms of CPU time, 128 MB of memory, and 50 subrequests; time spent waiting on network responses does not count as CPU time, but background work with waitUntil continues for at most 30 seconds after the response is sent. Source: https://developers.cloudflare.com/workers/platform/limits/\n- Not a Linux VPS and has no SSH.",
+    "solutions": "- For bots with heavy processing, or that keep waiting more than 30 seconds for slow AI models after answering the webhook, port the code to Python and run it on a 24/7 Python host (such as Nodaroo, Altare, Wasmer, or InjectCloud).\n- For more advanced data storage, you can use Upstash Redis or SurrealDB alongside it."
   },
   "24": {
     "name": "Daytona",
@@ -217,8 +217,8 @@
   },
   "46": {
     "name": "Upstash (Redis)",
-    "description": "Serverless cloud Redis database with a free plan, suitable for connecting to Telegram bots and lightweight projects.",
-    "limits": "- The free plan has limits on requests and memory size.",
+    "description": "Serverless cloud Redis database with a free plan, suitable for connecting to Telegram bots and lightweight projects. Per the official pricing page, the free plan includes 1 database, 250 MB of data, 500,000 commands per month, and 10 GB of monthly bandwidth. Source: https://upstash.com/pricing/redis",
+    "limits": "- The free plan is capped at 500,000 commands per month, 250 MB of data, 10 GB of bandwidth, and a single database.",
     "solutions": "- Combining it with Cloudflare Workers or Wispbyte is very efficient for quickly storing Telegram bot user state and settings."
   },
   "47": {
@@ -376,5 +376,53 @@
     "description": "Free shared hosting on FreeBSD in the European Union; per the official page it has 3 GB SSD, 512 MB RAM, unlimited monthly transfer, up to 100 websites and 16 databases (10 MySQL, 3 PostgreSQL, 3 MongoDB), SSH access, a free login.serv00.net subdomain and Let's Encrypt certificates, with no ads. It is not a Linux VPS and has no root access.",
     "limits": "- Only 15 system processes and 3 TCP/UDP ports, and the operating system is FreeBSD, not Linux; Docker and Linux-only tools may not work.\n- Support is forum-only with no SLA; registration may close when capacity is full or require manual review.\n- You must sign in to the panel or SSH regularly to keep the account; check the terms on the official site and keep separate backups of anything important.",
     "solutions": "- Suits a website, light bot or Python/Node/PHP script; test FreeBSD compatibility before moving a project.\n- Set a reminder to sign in regularly and keep backups outside serv00 too."
+  },
+  "64": {
+    "name": "InfinityFree",
+    "description": "Free, permanent shared hosting (since 2012) for PHP and MySQL websites. Per the official page it has 5 GB of disk space, unlimited bandwidth, PHP 7.4 to 8.5, MySQL 8.4 / MariaDB 11.4, up to 400 MySQL databases, free SSL, free subdomains (such as great-site.net and rf.gd), and support for your own domain, with no ads on your site and no credit card required. It is not a VPS and has no SSH or root access.",
+    "limits": "- Only suitable for PHP/MySQL websites; always-on Telegram bots, Python/Node.js, or background processes cannot run.\n- The site must get a few visits every month to be considered active.\n- Not suitable for VPN or proxy use.",
+    "solutions": "- Use it for a blog, WordPress (via the Softaculous installer), or a personal site, and use the Python hosts in this section for Telegram bots.\n- To connect your own domain, set the DNS records as shown in the panel guide."
+  },
+  "65": {
+    "name": "PythonAnywhere (Beginner free plan)",
+    "description": "Python hosting with an in-browser IDE and Bash console. Per the official pages, the free Beginner plan includes 1 web app on a username.pythonanywhere.com subdomain with 1 web worker, 2 consoles, 100 CPU-seconds per day, and 512 MB of disk space. Sources: https://www.pythonanywhere.com/pricing/ and https://help.pythonanywhere.com/pages/FreeAccountsFeatures",
+    "limits": "- Outbound internet access on the free plan is limited to allowlisted sites over HTTP(S) only; SSH is only on paid plans.\n- Accounts created on or after January 15, 2026 get no scheduled tasks or MySQL on the free plan.\n- The free web app expires after one month and must be renewed monthly by signing in; support is community forum only.",
+    "solutions": "- Good for a light Flask or Django site and for learning Python; use SQLite instead of MySQL.\n- Set a monthly reminder and click Run until 1 month from today on the Web tab.\n- For a Telegram bot that needs the Telegram API, first check that the required domain is on the allowlist."
+  },
+  "66": {
+    "name": "alwaysdata (Free plan)",
+    "description": "French managed hosting with a permanent, ad-free free plan for personal use. Per the official page it includes 1 GB SSD, 256 MB RAM, a quarter of a CPU, 3 days of backups, email on your own domain, and an alwaysdata.net address for your sites. Source: https://www.alwaysdata.com/en/offers/",
+    "limits": "- Resources are very limited (1 GB disk and 256 MB RAM) and the plan is for personal needs only.\n- It is not a VPS and has no root access.\n- Not suitable for VPN or proxy use.",
+    "solutions": "- Use it for a personal site, small API, or light Python/Node/PHP bot, and keep memory use low.\n- Keep backups of important data outside the service, since free backups are kept for only 3 days."
+  },
+  "67": {
+    "name": "Google Cloud Free Tier (Compute Engine e2-micro)",
+    "description": "A permanent free Linux VPS from Google Cloud. Per the official docs, the Free Tier includes 1 non-preemptible e2-micro VM per month in one US region (us-west1, us-central1, or us-east1), 30 GB-months of standard persistent disk, and 1 GB of outbound data transfer per month. New users also get a separate $300 credit valid for 90 days. Source: https://cloud.google.com/free/docs/free-cloud-features",
+    "limits": "- Signup requires a credit card or valid payment method and identity verification.\n- Only 1 GB of free outbound transfer per month, with charges beyond that; the e2-micro machine has very few resources.\n- Only US regions are free, and GPUs and Windows are not part of the Free Tier.",
+    "solutions": "- Set a Budget Alert in Billing so you notice any usage outside the free allowance early.\n- Create the VM exactly as e2-micro in one of the three free regions and choose at most 30 GB of Standard disk."
+  },
+  "68": {
+    "name": "Neon (Serverless PostgreSQL)",
+    "description": "Serverless cloud PostgreSQL database with a permanent free plan and no credit card required. Per the official pricing page it allows up to 100 projects, each with 100 CU-hours of compute per month, 1 GB of storage, and 5 GB of egress, and compute scales to zero after 5 minutes of inactivity. Source: https://neon.com/pricing",
+    "limits": "- Each project is capped at 1 GB of storage, and when the monthly compute or transfer allowance runs out, it is suspended until the next period.\n- After idling, the first query runs a little slower (cold start).",
+    "solutions": "- For Telegram bots and light projects, put the connection string in your host's environment variables.\n- Create separate projects for separate apps so each gets its own allowance."
+  },
+  "69": {
+    "name": "Supabase (Free plan)",
+    "description": "PostgreSQL-based cloud backend with Auth, Storage, Realtime, and Edge Functions. Per the official pricing page, the free plan includes 2 active projects, a 500 MB database, 50,000 monthly active users, 1 GB of file storage, 5 GB of egress, and 500,000 Edge Function invocations. Source: https://supabase.com/pricing",
+    "limits": "- Free projects are paused after 1 week of inactivity.\n- The free plan has no automatic backups and a 50 MB maximum file upload size.",
+    "solutions": "- To avoid pausing, keep the project active with regular requests, or restore it from the dashboard if it pauses.\n- Take regular manual dumps of your database."
+  },
+  "70": {
+    "name": "MongoDB Atlas (free M0 cluster)",
+    "description": "Fully managed cloud MongoDB database with a permanent free M0 cluster. Per the official pricing page it includes 512 MB of storage, shared RAM and vCPU, and up to 100 operations per second. Source: https://www.mongodb.com/pricing",
+    "limits": "- 512 MB of storage and a 100 operations-per-second cap are only enough for learning and small projects.\n- Backup services are not available for the free cluster.",
+    "solutions": "- Suits storing Telegram bot user data or light Node.js and Python projects.\n- In Network Access, allow only your host's IP and export your data manually."
+  },
+  "71": {
+    "name": "Duck DNS",
+    "description": "Free dynamic DNS (DDNS) service hosted on AWS that points duckdns.org subdomains to an IP of your choice (IPv4 or IPv6); the IP is updated with a simple HTTPS request and your account token, and TXT records are supported. Source: https://www.duckdns.org/spec.jsp",
+    "limits": "- IPv6 is not detected automatically and must be entered manually.\n- It only provides subdomains under duckdns.org and does not register standalone domains.",
+    "solutions": "- For a server or router whose IP changes, call the update URL with cron every few minutes.\n- For your own domain, create a CNAME record pointing to your duckdns subdomain."
   }
 }
