@@ -16,22 +16,6 @@
     }
   },
   {
-    "id": 2,
-    "name": "Nodaroo",
-    "url": "https://panel.nodaroo.com/",
-    "group": 1,
-    "status": "active",
-    "description": "پنل سرور و هاست رایگان و دائمی (بدون محدودیت زمانی)، مناسب اجرای ربات تلگرام و تست کدهای برنامه‌نویسی. دارای ۶ گیگابایت RAM و ۲۰۰٪ CPU. ثبت‌نام از طریق اکانت Discord انجام می‌شود. (SSH مستقیم ندارد.)",
-    "limits": "- برای باز کردن کشورهای بیشتر، دریافت رم اضافه و ارتقای منابع، نیاز به زیرمجموعه‌گیری و جمع‌آوری کردیت است.\n- ثبت‌نام وابسته به داشتن اکانت Discord است.\n- برای ساخت فیلترشکن تست نشده است.",
-    "solutions": "- اگر ۶ گیگ رم و ۲۰۰٪ CPU پایه برای ربات یا کد شما کافی است، همان پلن رایگان اولیه بدون زیرمجموعه‌گیری قابل استفاده است.\n- در صورت نیاز به لوکیشن یا منابع بالاتر، از سیستم کردیت و معرفی کاربران در داخل پنل استفاده کنید.",
-    "en": {
-      "name": "Nodaroo",
-      "description": "Free, permanent server and hosting panel with no time limit, suitable for Telegram bots and testing code. Includes 6 GB RAM and 200% CPU. Sign-up is through a Discord account. (No direct SSH.)",
-      "limits": "- Unlocking more countries, extra RAM, and higher resources requires referrals and collecting credits.\n- Registration depends on having a Discord account.\n- Not tested for building VPNs or proxies.",
-      "solutions": "- If the base 6 GB RAM and 200% CPU are enough for your bot or code, you can use the initial free plan without referrals.\n- If you need more locations or resources, use the in-panel credit and referral system."
-    }
-  },
-  {
     "id": 3,
     "name": "Prized",
     "url": "https://prized.dev/",
@@ -448,6 +432,40 @@
     }
   },
   {
+    "id": 64,
+    "name": "Silly Development",
+    "url": "https://sillydev.co.uk/",
+    "group": 1,
+    "status": "active",
+    "description": "هاست رایگان ربات و اپلیکیشن با ۲ سرور رایگان (هرکدام ۲۵۶ مگابایت RAM، ۲۵٪ یک هسته CPU و ۱ گیگابایت دیسک) برای Node.js، Python، Bun، Deno، Ruby و Lua، به‌علاوه ۳ سایت و ۲ دیتابیس رایگان. بدون کارت بانکی، بدون خواب و بدون تمدید.",
+    "limits": "- حافظه و دیسک کم است و برای ربات‌های پخش موسیقی یا پردازش سنگین مناسب نیست.\n- سرورهای بلااستفاده پاک می‌شوند (هرگز روشن‌نشده در ۷ روز اول، یا خاموش به مدت ۳۰ روز) و قبل از آن ایمیل می‌دهند.\n- سرور مجازی (VPS) با دسترسی root نیست و برای VPN/پروکسی تست نشده است.",
+    "solutions": "- برای یک ربات تلگرام/دیسکورد یا اسکریپت سبک کافی است؛ برای منابع بیشتر پلن‌های پولی از ۷۵ پنس در ماه شروع می‌شوند.\n- سرور را حداقل یک‌بار در ماه روشن کنید تا پاک نشود.\n\nافزوده‌شده: 2026-12-29",
+    "addedAt": "2026-12-29",
+    "en": {
+      "name": "Silly Development",
+      "description": "Free bot and app hosting with 2 free servers (256 MB RAM, 25% of one CPU core and 1 GB disk each) for Node.js, Python, Bun, Deno, Ruby and Lua, plus 3 free websites and 2 databases. No card, no sleeping, no renewals.",
+      "limits": "- Low memory and disk; not suitable for music bots or heavy processing.\n- Servers nobody uses are cleared out (never started in the first 7 days, or off for 30 days) after an email warning.\n- Not a root VPS and not tested for VPN or proxy use.",
+      "solutions": "- Enough for a light Telegram or Discord bot or script; paid plans start at 75p per month for more room.\n- Start the server at least once a month so it is not removed."
+    }
+  },
+  {
+    "id": 65,
+    "name": "FadeHost (App Hosting)",
+    "url": "http://fadehost.com/docs/app-free-plan",
+    "group": 1,
+    "status": "active",
+    "description": "پلن رایگان اجرای یک ربات یا اپ با استقرار مستقیم از GitHub: ۲۵۶ مگابایت RAM، ۰٫۲۵ vCPU و ۳ گیگابایت دیسک (/data)، بدون کارت بانکی و بدون تمدید. ورود با Google، Discord یا GitHub و تأیید ایمیل لازم است.",
+    "limits": "- فقط ۱ ربات/اپ در هر اکانت و ترافیک ۱ گیگابایت در روز.\n- دیتابیس ندارد و بیلد با Dockerfile پشتیبانی نمی‌شود؛ فقط از سورس اجرا می‌شود.\n- آدرس رایگان در حالت بیکاری ممکن است بخوابد و اولین بازدید چند ثانیه طول بکشد.",
+    "solutions": "- برای ربات سبک، وبهوک یا صفحه وضعیت مناسب است؛ برای رم و دیتابیس بیشتر پلن Starter حدود ۳ دلار در ماه دارد.\n\nافزوده‌شده: 2026-12-29",
+    "addedAt": "2026-12-29",
+    "en": {
+      "name": "FadeHost (App Hosting)",
+      "description": "Free plan for deploying one bot or app straight from GitHub: 256 MB RAM, 0.25 vCPU and 3 GB disk under /data, with no card and no renewals. Sign in with Google, Discord or GitHub and verify your email.",
+      "limits": "- Only 1 bot or app per account and 1 GB of traffic per day.\n- No database, and no Dockerfile builds; it runs from source code only.\n- The free URL may sleep when idle and take a few seconds to wake.",
+      "solutions": "- Good for a light bot, webhook or status page; the Starter plan is about $3 per month for more RAM and a database."
+    }
+  },
+  {
     "id": 29,
     "name": "Altare",
     "url": "https://console.altare.gg/",
@@ -662,13 +680,13 @@
     "group": 2,
     "status": "conditional",
     "description": "سرور لینوکسی کوچک LXC با دسترسی root در فرانسه؛ طبق صفحه رسمی ۱ vCPU، ۲۵۶ مگابایت RAM، ۳ گیگابایت دیسک و ۳ گیگابایت ترافیک ماهانه دارد، بدون نیاز به کارت و بدون تمدید ماهانه. هر حساب فقط یک سرور رایگان می‌تواند درخواست کند و ساخت آن پس از تأیید انجام می‌شود.",
-    "limits": "- منابع بسیار کوچک‌اند (۲۵۶ مگابایت RAM و ۳ گیگابایت ترافیک ماهانه) و اسنپ‌شات ندارد؛ IPv4 عمومی با میزبان مشترک است و فقط یک پورت TCP برای SSH (و همان شماره روی UDP) داده می‌شود.\n- ظرفیت کلی محدود است و وقتی جا نباشد درخواست‌ها بسته می‌شوند؛ تأیید درخواست طبق صفحه رسمی معمولاً بین ۱ تا ۲۴ ساعت طول می‌کشد و بعد از سقف ترافیک سرعت کم می‌شود؛ وقتی ظرفیت پر است در صف انتظار می‌روید.\n- اگر ۳۰ روز استفاده نشود سرور متوقف می‌شود و پس از ۳۰ روز دیگر (مجموع ۶۰ روز) با داده‌ها حذف می‌شود.",
+    "limits": "- منابع بسیار کوچک‌اند (۲۵۶ مگابایت RAM و ۳ گیگابایت ترافیک ماهانه) و اسنپ‌شات ندارد؛ IPv4 عمومی با میزبان مشترک است و فقط یک پورت TCP برای SSH (و همان شماره روی UDP) داده می‌شود.\n- ظرفیت کلی محدود است و وقتی جا نباشد درخواست‌ها بسته می‌شوند؛ تأیید درخواست معمولاً بین ۵ دقیقه تا ۱ ساعت طول می‌کشد.\n- اگر ۳۰ روز استفاده نشود سرور متوقف می‌شود و پس از ۳۰ روز دیگر (مجموع ۶۰ روز) با داده‌ها حذف می‌شود.",
     "solutions": "- فقط برای پروژه‌های خیلی سبک و تست استفاده کنید و از داده مهم نسخه پشتیبان جدا نگه دارید.\n- دست‌کم هر چند هفته یک بار وارد صفحه سرور یا SSH شوید تا فعال بماند؛ کپی فایل به‌تنهایی ممکن است «استفاده» حساب نشود.",
     "addedAt": "2026-12-26",
     "en": {
       "name": "KmerHosting Free VPS",
       "description": "Small LXC Linux server with root access in France; per the official page it has 1 vCPU, 256 MB RAM, 3 GB disk and 3 GB monthly traffic, with no card and no monthly renewal. Each account can request one free server, created after approval.",
-      "limits": "- Very small resources (256 MB RAM and 3 GB monthly traffic) and no snapshots; the public IPv4 is shared with the host and only one TCP port for SSH (plus the same number on UDP) is provided.\n- Overall capacity is limited and requests close when no place is available; approval usually takes 1 to 24 hours per the official page, speed is reduced after the traffic cap, and you join a waitlist when capacity is full.\n- After 30 days without use the server stops, and after 30 more days (60 in total) it is deleted with its data.",
+      "limits": "- Very small resources (256 MB RAM and 3 GB monthly traffic) and no snapshots; the public IPv4 is shared with the host and only one TCP port for SSH (plus the same number on UDP) is provided.\n- Overall capacity is limited and requests close when no place is available; approval usually takes between 5 minutes and 1 hour.\n- After 30 days without use the server stops, and after 30 more days (60 in total) it is deleted with its data.",
       "solutions": "- Use it only for very light projects and testing, and keep separate backups of anything important.\n- Open the server page or sign in over SSH at least every few weeks to keep it active; file copies alone may not count as use."
     }
   },
@@ -707,37 +725,53 @@
     }
   },
   {
-    "id": 64,
-    "name": "E2B Sandbox",
-    "url": "https://e2b.dev/pricing",
+    "id": 43,
+    "name": "BotKeep (پلن رایگان)",
+    "url": "https://botkeep.cloud/",
     "group": 2,
     "status": "conditional",
-    "description": "سندباکس ابری برای اجرای کد و ایجنت؛ طبق صفحه رسمی قیمت‌گذاری، پلن Hobby رایگان است و ۱۰۰ دلار اعتبار یک‌باره دارد، هر سشن حداکثر ۱ ساعت، ۱۰ سندباکس هم‌زمان و هر سندباکس تا ۸ vCPU و ۸ گیگابایت RAM. VPS دائمی نیست و مصرف از همان اعتبار کم می‌شود.",
-    "limits": "- اعتبار ۱۰۰ دلاری یک‌باره است و ماهانه تمدید نمی‌شود؛ سشن‌ها حداکثر ۱ ساعت‌اند.\n- طبق پانویس صفحه رسمی، از بعضی حساب‌ها برای جلوگیری از سوءاستفاده پرداخت یک‌باره ۵ دلاری با کارت خواسته می‌شود که به اعتبار پروژه اضافه و غیرقابل برگشت است.\n- برای سرور همیشه‌روشن یا هاست دائمی مناسب نیست.",
-    "solutions": "- برای تست کد، ایجنت و اسکریپت‌های کوتاه مناسب است؛ مصرف اعتبار را در کنسول زیر نظر بگیرید.\n- قبل از ساخت سندباکس، اندازه منابع را کوچک انتخاب کنید تا اعتبار دیرتر تمام شود.",
-    "addedAt": "2026-12-29",
+    "description": "هاست رایگان ربات، اپلیکیشن، دیتابیس و سایت با ۱ سرور رایگان (۵۱۲ مگابایت RAM، ۵۰٪ CPU، ۱ گیگابایت فضا) که ۲۴/۷ روشن می‌ماند، بدون نیاز به کارت بانکی، بدون اکانت Discord و بدون تمدید دستی. در حال حاضر (۲۳ دسامبر تا ۱ ژانویه) کد CHRISTMAS2026 تا ۳ سرور رایگان به مدت ۳ ماه می‌دهد (محدود به ۱۰٬۰۰۰ اکانت اول).",
+    "limits": "- ساخت سرور بسته به ظرفیت آزاد است و ممکن است در زمان پر بودن ظرفیت امکان‌پذیر نباشد.\n- سرویس در مرحله‌ی بتاست و تعهد آپتایم (SLA) ندارد؛ لوکیشن کانادا روی پلن رایگان پولی است.",
+    "solutions": "- در ساعات مختلف دوباره امتحان کنید تا ظرفیت آزاد شود؛ برای ثبت‌نام از ایمیل معتبر استفاده کنید تا کد مناسبتی هم قابل استفاده باشد.",
     "en": {
-      "name": "E2B Sandbox",
-      "description": "Cloud sandbox for running code and agents; per the official pricing page the Hobby plan is free with a one-time $100 usage credit, sessions up to 1 hour, 10 concurrent sandboxes and up to 8 vCPUs and 8 GiB RAM per sandbox. It is not a permanent VPS and usage draws down that credit.",
-      "limits": "- The $100 credit is one-time and does not renew monthly; sessions cap at 1 hour.\n- Per the official pricing footnote, some accounts are asked to verify with a one-time $5 card payment, added to the project as non-refundable usage credit.\n- Not suitable as an always-on server or permanent hosting.",
-      "solutions": "- Suits code testing, agents and short scripts; watch credit use in the console.\n- Pick small sandbox sizes so the credit lasts longer."
+      "name": "BotKeep Free Plan",
+      "description": "Free hosting for bots, apps, databases and websites with 1 free server (512 MB RAM, 50% CPU, 1 GB storage) running 24/7, with no credit card, no Discord account and no manual renewals. Until January 1, the code CHRISTMAS2026 gives up to 3 free servers for 3 months (first 10,000 accounts).",
+      "limits": "- Server creation depends on available capacity and can fail when the free pool is full.\n- The service is in beta with no uptime SLA; the Canada location costs extra on the free plan.",
+      "solutions": "- Try again at different hours when capacity frees up; sign up with a valid email so the seasonal code can be used."
     }
   },
   {
-    "id": 65,
-    "name": "Blaxel Sandbox",
-    "url": "https://blaxel.ai/pricing",
+    "id": 66,
+    "name": "HOKAS",
+    "url": "https://hokas.net/free-bot-hosting",
     "group": 2,
     "status": "conditional",
-    "description": "سندباکس microVM برای ایجنت‌ها؛ طبق صفحه رسمی قیمت‌گذاری، پلن pay-as-you-go بدون هزینه ماهانه تا ۲۰۰ دلار اعتبار رایگان دارد و Tier 0 رایگان حداکثر ۱۰ سندباکس می‌دهد. سندباکس بیکار خودکار suspend می‌شود و زمان standby هزینه محاسبه ندارد، ولی اسنپ‌شات آن جداگانه حساب می‌شود.",
-    "limits": "- «تا ۲۰۰ دلار» است؛ مبلغ دقیق اعتبار حساب خودتان را بعد از ثبت‌نام در کنسول بررسی کنید و روی کل مبلغ حساب نکنید.\n- مصرف فعال بر اساس RAM تخصیص‌یافته حساب می‌شود و ذخیره اسنپ‌شات standby هم هزینه دارد؛ اعتبار تمام شود، مصرف پولی می‌شود.\n- VPS معمولی با SSH دائمی نیست؛ برای ایجنت و اجرای برنامه‌محور ساخته شده است.",
-    "solutions": "- برای ایجنت‌هایی که بیشتر وقت منتظر می‌مانند و گاهی اجرا می‌شوند مناسب است.\n- سقف مصرف و هشدار هزینه بگذارید و سندباکس‌های بی‌استفاده را حذف کنید تا اسنپ‌شات هزینه نسازد.",
+    "description": "هاست کانتینری رایگان و بدون انقضا برای ربات دیسکورد/تلگرام و اپ‌های کوچک: تا ۳ سرور رایگان (هرکدام ۰٫۳ vCPU، ۲۵۶ مگابایت RAM و ۵۱۲ مگابایت دیسک)، ساب‌دامنه رایگان، کنسول زنده، ترمینال مرورگر، دیپلوی از GitHub، MySQL داخلی و پهنای‌باند نامحدود. بدون کارت بانکی.",
+    "limits": "- سرورهای رایگان با سهمیه‌ی زمان اجرا کار می‌کنند و برای تمدید باید تأیید انسانی سریع انجام داد؛ روشن‌بودن دائمی تضمین نمی‌شود.\n- هر سرور فقط ۲۵۶ مگابایت RAM و ۵۱۲ مگابایت دیسک دارد.",
+    "solutions": "- برای روشن‌بودن ۲۴/۷ پلن Starter حدود ۱ دلار در ماه دارد.\n- پیش از انقضای سهمیه، تأیید تمدید را از پنل انجام دهید.\n\nافزوده‌شده: 2026-12-29",
     "addedAt": "2026-12-29",
     "en": {
-      "name": "Blaxel Sandbox",
-      "description": "microVM sandboxes for agents; per the official pricing page the pay-as-you-go plan has no monthly fee and up to $200 in free credits, and free Tier 0 allows up to 10 sandboxes. Idle sandboxes auto-suspend and standby time has no compute cost, but snapshot storage is billed separately.",
-      "limits": "- It is 'up to $200'; check the exact credit on your own account in the console after signup and do not budget around the full amount.\n- Active use is billed by allocated RAM and standby snapshot storage also costs; once credit runs out, usage is paid.\n- Not a normal VPS with permanent SSH; it is built for agents and programmatic execution.",
-      "solutions": "- Suits agents that mostly wait and run occasionally.\n- Set spending caps/alerts and delete unused sandboxes so snapshots do not build up cost."
+      "name": "HOKAS",
+      "description": "Free container hosting with no expiry for Discord and Telegram bots and small apps: up to 3 free servers (0.3 vCPU, 256 MB RAM and 512 MB disk each), a free subdomain, live console, browser terminal, GitHub deploy, built-in MySQL and unmetered bandwidth. No credit card.",
+      "limits": "- Free servers run on a runtime allowance that must be extended with a quick human verification; always-on uptime is not guaranteed.\n- Each server has only 256 MB RAM and 512 MB disk.",
+      "solutions": "- The Starter plan at about $1 per month gives continuous 24/7 running.\n- Complete the renewal verification from the panel before the allowance runs out."
+    }
+  },
+  {
+    "id": 67,
+    "name": "Daki Hosting",
+    "url": "https://daki.cc/products/free-bot-hosting",
+    "group": 2,
+    "status": "conditional",
+    "description": "هاست رایگان ربات دیسکورد و اپ Node.js/Python در آلمان با ۵۱۲ مگابایت RAM، ۵۰٪ CPU مشترک و ۱ گیگابایت دیسک، بدون کارت بانکی؛ با دیدن یک تبلیغ کوتاه هر چند روز، ۳ روز به زمان اجرا اضافه می‌شود.",
+    "limits": "- در زمان بررسی (دسامبر ۲۰۲۶) ظرفیت سرورهای رایگان پر بود و ساخت سرور جدید ممکن نبود؛ معمولاً طی چند روز با انقضای سرورهای غیرفعال آزاد می‌شود.\n- فقط Node.js و Python روی سخت‌افزار قدیمی؛ مناسب ربات‌هایی که فقط اتصال خروجی دارند.",
+    "solutions": "- چند روز بعد دوباره صفحه را بررسی کنید و سرور را با دیدن تبلیغ تمدید کنید.\n- در صورت نیاز به پایداری بیشتر، پلن پولی از ۲ یورو در ماه موجود است.\n\nافزوده‌شده: 2026-12-29",
+    "addedAt": "2026-12-29",
+    "en": {
+      "name": "Daki Hosting",
+      "description": "Free Discord bot and Node.js/Python app hosting in Germany with 512 MB RAM, 50% shared CPU and 1 GB disk, no card; watching a short ad every few days adds 3 days of runtime.",
+      "limits": "- When checked (December 2026) all free slots were full and new free servers could not be created; slots usually open within days as inactive servers expire.\n- Node.js and Python only, on older eco hardware; best for bots that only make outgoing connections.",
+      "solutions": "- Check back after a few days and renew the server by watching the ad.\n- Paid plans start at about 2 euros per month if you need reliability."
     }
   },
   {
@@ -757,22 +791,6 @@
     }
   },
   {
-    "id": 43,
-    "name": "BotKeep (طرح Founder Free)",
-    "url": "https://botkeep.cloud/#founder-free",
-    "group": 3,
-    "status": "inactive",
-    "description": "هاست رایگان چندزبانه با پشتیبانی از Python، Java، PHP، Node.js و C++ (تست‌شده برای اجرای ربات تلگرام و پنل VPN مبتنی بر Node.js).",
-    "limits": "- مهلت رسمی ثبت‌نام رایگان تا ۱۵ اکتبر ۲۰۲۶ ساعت ۵ عصر بوده و به پایان رسیده است.\n- ظرفیت پنل رایگان آن همان روزهای اول به اتمام رسید.\n- بررسی 2026-12-29: ثبت‌نام Founder بسته است؛ سایت حالا پلن Standard Free دارد (۱ سرور، ۵۱۲ مگابایت RAM، ۵۰٪ CPU، ۱ گیگابایت، ۲۴/۷، بدون کارت) و می‌گوید حساب‌های Founder و موجود شرایط خودشان را نگه می‌دارند.",
-    "solutions": "- می‌توانید در ساعات مختلف سایت را بررسی کنید که آیا پلن رایگان مجدداً باز شده یا خیر؛ در غیر این صورت از هاست‌های فعال بخش ۱ استفاده کنید.",
-    "en": {
-      "name": "BotKeep (Founder Free Plan)",
-      "description": "Multilingual free hosting supporting Python, Java, PHP, Node.js, and C++ (tested for running Telegram bots and Node.js-based VPN panels).",
-      "limits": "- The official free sign-up deadline was October 15, 2026 at 5 PM and has passed.\n- Free panel capacity ran out in the first days.\n- Checked 2026-12-29: Founder sign-up is closed; the site now lists a Standard Free plan (1 server, 512 MB RAM, 50% CPU, 1 GB, 24/7, no card) and says Founder/existing accounts keep their assigned conditions.",
-      "solutions": "- You can check the site at different hours to see if the free plan has reopened; otherwise use the active hosts in section 1."
-    }
-  },
-  {
     "id": 44,
     "name": "AWS Free Tier (Amazon)",
     "url": "https://aws.amazon.com/free",
@@ -786,6 +804,22 @@
       "description": "Amazon's official cloud service (EC2) for Linux and Windows VPS with full SSH and a 6-month free quota (active in the official form, but the no-card method no longer works).",
       "limits": "- The card-free method has been cancelled: Amazon bans accounts created this way even with a real Gmail address.\n- Extremely sensitive to IP (any login from an Iranian IP or a flagged IP causes immediate account closure).\n- The official method requires identity verification and a valid international bank card (outside sanctions).",
       "solutions": "- Only proceed if you have a valid, non-sanctioned card and identity; never log in from an Iranian IP, and use a real email (Gmail or ProtonMail) with a stable, clean IP (such as cloud browsers with Residential IPs). (For SSH on Android, the JuiceSSH app works.)\n- Without a valid card, use no-card alternatives such as Runta or Prized."
+    }
+  },
+  {
+    "id": 2,
+    "name": "Nodaroo",
+    "url": "https://panel.nodaroo.com/",
+    "group": 3,
+    "status": "inactive",
+    "description": "پنل هاست رایگان قدیمی با ۶ گیگابایت RAM و ۲۰۰٪ CPU. آدرس پنل اکنون با ریدایرکت دائمی به Paradise Hosting (هاست تجاری پولی بازی، VPS و ربات دیسکورد) می‌رود و در صفحه‌ی اصلی آن پلن رایگانی عرضه نمی‌شود.",
+    "limits": "- خط‌خورده: پلن رایگان قبلی دیگر در دسترس نیست و سرویس به هاست پولی تبدیل شده است.",
+    "solutions": "- از جایگزین‌های رایگان فعال مثل Altare، Wasmer، InjectCloud، Wispbyte یا Silly Development استفاده کنید.",
+    "en": {
+      "name": "Nodaroo (free plan discontinued)",
+      "description": "Former free hosting panel with 6 GB RAM and 200% CPU. The panel address now permanently redirects to Paradise Hosting, a paid commercial host for game servers, VPS and Discord bots, and its homepage no longer offers a free plan.",
+      "limits": "- Struck through: the previous free plan is no longer available and the service became paid hosting.",
+      "solutions": "- Use active free alternatives such as Altare, Wasmer, InjectCloud, Wispbyte or Silly Development."
     }
   },
   {
@@ -823,17 +857,17 @@
   {
     "id": 47,
     "name": "pCloud (آفر 500GB)",
-    "url": "https://landing.pcloud.com/500GB",
+    "url": "https://www.pcloud.com/promo.html",
     "group": 4,
     "status": "conditional",
-    "description": "سرویس فضای ابری ذخیره‌سازی فایل و عکس؛ طبق صفحه رسمی فرود، ۵۰۰ گیگابایت فضای ابری رایگان برای ۳ ماه ارائه می‌شود.",
-    "limits": "- فقط ۳ ماهه است و دائمی/لایف‌تایم نیست؛ پیش از آپلود فایل مهم، تاریخ انقضای واقعی پلن را داخل پنل حساب بررسی کنید.",
-    "solutions": "- از صفحه رسمی فرودِ لینک‌شده شروع کنید و آفر را داخل پنل حساب تأیید کنید، بعد فایل حیاتی آپلود کنید.",
+    "description": "سرویس فضای ابری ذخیره‌سازی فایل و عکس؛ ارائه ۵۰۰ گیگابایت فضای ابری از طریق صفحه پرومو با کد 3MONTHS500GB.",
+    "limits": "- اختلاف مهم در مدت زمان: هرچند برخی جاها این آفر به‌عنوان «دائمی/لایف‌تایم» معرفی شده، نام خود کد (3MONTHS500GB) نشان می‌دهد این پرومو معمولاً ۳ ماهه است و احتمال منقضی شدن کد نیز وجود دارد.",
+    "solutions": "- ابتدا در https://www.pcloud.com/ ثبت‌نام کرده و کد را در promo.html وارد کنید؛ پیش از آپلود فایل‌های حیاتی، تاریخ انقضای واقعی پلن را داخل پنل حساب بررسی کنید.",
     "en": {
       "name": "pCloud (500 GB Offer)",
-      "description": "Cloud file and photo storage service; the official landing page offers 500 GB of free cloud storage for 3 months.",
-      "limits": "- It is 3 months only, not lifetime; check the actual plan expiry date in your account panel before uploading anything important.",
-      "solutions": "- Start from the official landing page linked here and confirm the offer in your account panel before uploading critical files."
+      "description": "Cloud file and photo storage service; offers 500 GB of cloud storage through the promo page with code 3MONTHS500GB.",
+      "limits": "- Important duration difference: although some places describe this offer as lifetime, the code name (3MONTHS500GB) shows the promotion is usually for 3 months, and the code may expire.",
+      "solutions": "- First sign up at https://www.pcloud.com/ and enter the code on promo.html; before uploading critical files, check the actual plan expiry date in your account panel."
     }
   },
   {
@@ -1031,16 +1065,16 @@
   {
     "id": 60,
     "name": "TrueProxies (پروکسی آزمایشی)",
-    "url": "https://trueproxies.com/free-trial/",
+    "url": "https://dashboard.trueproxies.com/",
     "group": 7,
     "status": "active",
     "description": "ارائه پروکسی تمیز Socks5 و HTTPS (از جمله IP ژاپن) در قالب تست رایگان ۱ ساعته (بخش Free Trial)، مناسب ثبت‌نام در سایت‌های حساس به IP. (سرور VPS نیست.)",
-    "limits": "- مدت تست رایگان فقط ۱ ساعت با سرعت ۱۰ مگابیت و ترافیک نامحدود و بدون کارت است (طبق صفحه رسمی تست رایگان)؛ ایمیل باید تأیید شود، ساعت از اولین درخواست شروع می‌شود و باید ظرف ۷ روز از ثبت‌نام شروع کنید.",
+    "limits": "- مدت تست رایگان فقط ۱ ساعت است و برای فعال‌سازی ممکن است نیاز به تایید از طریق ربات سایت داشته باشد.",
     "solutions": "- از آن صرفاً برای ثبت‌نام‌های کوتاه و بررسی‌های نیازمند IP تمیز استفاده کنید و مراحل را پیش از فعال کردن تایمر ۱ ساعته آماده نمایید.",
     "en": {
       "name": "TrueProxies (Free Trial Proxy)",
       "description": "Offers clean Socks5 and HTTPS proxies (including Japan IPs) as a free 1-hour trial (Free Trial section), suitable for signing up on IP-sensitive sites. (Not a VPS.)",
-      "limits": "- Free trial lasts only 1 hour at 10 Mbps with unlimited traffic and no card, per the official free-trial page; email must be verified, the hour starts on the first request, and you must start within 7 days of sign-up.",
+      "limits": "- Free trial lasts only 1 hour, and activation may require confirmation through the site's bot.",
       "solutions": "- Use it only for short sign-ups and checks that need a clean IP, and prepare all steps before starting the 1-hour timer."
     }
   }

@@ -46,8 +46,8 @@ class Tests(unittest.TestCase):
 
     def test_structure(self):
         data = self.data
-        self.assertEqual(len(data), 65)
-        self.assertEqual(sorted(x["id"] for x in data), list(range(1, 66)))
+        self.assertEqual(len(data), 67)
+        self.assertEqual(sorted(x["id"] for x in data), list(range(1, 68)))
         self.assertEqual({x["group"] for x in data}, set(range(1, 8)))
         self.assertTrue({x["status"] for x in data} <= {"active", "conditional", "inactive"})
         for x in data:
@@ -69,7 +69,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(urls), len(set(urls)), "Duplicate service URLs")
 
     def test_english_complete(self):
-        self.assertEqual(set(self.english), {str(i) for i in range(1, 66)})
+        self.assertEqual(set(self.english), {str(i) for i in range(1, 68)})
         for x in self.data:
             source = self.english[str(x["id"])]
             self.assertEqual(set(x["en"]), {"name", "description", "limits", "solutions"})
