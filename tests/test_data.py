@@ -46,7 +46,7 @@ class Tests(unittest.TestCase):
 
     def test_structure(self):
         data = self.data
-        self.assertEqual(len(data), 63)
+        self.assertEqual(len(data), 65)
         self.assertEqual(sorted(x["id"] for x in data), list(range(1, 64)))
         self.assertEqual({x["group"] for x in data}, set(range(1, 8)))
         self.assertTrue({x["status"] for x in data} <= {"active", "conditional", "inactive"})
