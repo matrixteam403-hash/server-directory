@@ -200,7 +200,7 @@
   "43": {
     "name": "BotKeep (Founder Free Plan)",
     "description": "Multilingual free hosting supporting Python, Java, PHP, Node.js, and C++ (tested for running Telegram bots and Node.js-based VPN panels).",
-    "limits": "- The official free sign-up deadline was October 15, 2026 at 5 PM and has passed.\n- Free panel capacity ran out in the first days.",
+    "limits": "- The official free sign-up deadline was October 15, 2026 at 5 PM and has passed.\n- Free panel capacity ran out in the first days.\n- Checked 2026-12-29: Founder sign-up is closed; the site now lists a Standard Free plan (1 server, 512 MB RAM, 50% CPU, 1 GB, 24/7, no card) and says Founder/existing accounts keep their assigned conditions.",
     "solutions": "- You can check the site at different hours to see if the free plan has reopened; otherwise use the active hosts in section 1."
   },
   "44": {
@@ -223,9 +223,9 @@
   },
   "47": {
     "name": "pCloud (500 GB Offer)",
-    "description": "Cloud file and photo storage service; offers 500 GB of cloud storage through the promo page with code 3MONTHS500GB.",
-    "limits": "- Important duration difference: although some places describe this offer as lifetime, the code name (3MONTHS500GB) shows the promotion is usually for 3 months, and the code may expire.",
-    "solutions": "- First sign up at https://www.pcloud.com/ and enter the code on promo.html; before uploading critical files, check the actual plan expiry date in your account panel."
+    "description": "Cloud file and photo storage service; the official landing page offers 500 GB of free cloud storage for 3 months.",
+    "limits": "- It is 3 months only, not lifetime; check the actual plan expiry date in your account panel before uploading anything important.",
+    "solutions": "- Start from the official landing page linked here and confirm the offer in your account panel before uploading critical files."
   },
   "48": {
     "name": "Upload.am (100 GB + OpenVPN Offer)",
@@ -302,7 +302,7 @@
   "60": {
     "name": "TrueProxies (Free Trial Proxy)",
     "description": "Offers clean Socks5 and HTTPS proxies (including Japan IPs) as a free 1-hour trial (Free Trial section), suitable for signing up on IP-sensitive sites. (Not a VPS.)",
-    "limits": "- Free trial lasts only 1 hour, and activation may require confirmation through the site's bot.",
+    "limits": "- Free trial lasts only 1 hour at 10 Mbps with unlimited traffic and no card, per the official free-trial page; email must be verified, the hour starts on the first request, and you must start within 7 days of sign-up.",
     "solutions": "- Use it only for short sign-ups and checks that need a clean IP, and prepare all steps before starting the 1-hour timer."
   },
   "26": {
@@ -362,7 +362,7 @@
   "61": {
     "name": "KmerHosting Free VPS",
     "description": "Small LXC Linux server with root access in France; per the official page it has 1 vCPU, 256 MB RAM, 3 GB disk and 3 GB monthly traffic, with no card and no monthly renewal. Each account can request one free server, created after approval.",
-    "limits": "- Very small resources (256 MB RAM and 3 GB monthly traffic) and no snapshots; the public IPv4 is shared with the host and only one TCP port for SSH (plus the same number on UDP) is provided.\n- Overall capacity is limited and requests close when no place is available; approval usually takes between 5 minutes and 1 hour.\n- After 30 days without use the server stops, and after 30 more days (60 in total) it is deleted with its data.",
+    "limits": "- Very small resources (256 MB RAM and 3 GB monthly traffic) and no snapshots; the public IPv4 is shared with the host and only one TCP port for SSH (plus the same number on UDP) is provided.\n- Overall capacity is limited and requests close when no place is available; approval usually takes 1 to 24 hours per the official page, speed is reduced after the traffic cap, and you join a waitlist when capacity is full.\n- After 30 days without use the server stops, and after 30 more days (60 in total) it is deleted with its data.",
     "solutions": "- Use it only for very light projects and testing, and keep separate backups of anything important.\n- Open the server page or sign in over SSH at least every few weeks to keep it active; file copies alone may not count as use."
   },
   "62": {
@@ -376,5 +376,17 @@
     "description": "Free shared hosting on FreeBSD in the European Union; per the official page it has 3 GB SSD, 512 MB RAM, unlimited monthly transfer, up to 100 websites and 16 databases (10 MySQL, 3 PostgreSQL, 3 MongoDB), SSH access, a free login.serv00.net subdomain and Let's Encrypt certificates, with no ads. It is not a Linux VPS and has no root access.",
     "limits": "- Only 15 system processes and 3 TCP/UDP ports, and the operating system is FreeBSD, not Linux; Docker and Linux-only tools may not work.\n- Support is forum-only with no SLA; registration may close when capacity is full or require manual review.\n- You must sign in to the panel or SSH regularly to keep the account; check the terms on the official site and keep separate backups of anything important.",
     "solutions": "- Suits a website, light bot or Python/Node/PHP script; test FreeBSD compatibility before moving a project.\n- Set a reminder to sign in regularly and keep backups outside serv00 too."
+  },
+  "64": {
+    "name": "E2B Sandbox",
+    "description": "Cloud sandbox for running code and agents; per the official pricing page the Hobby plan is free with a one-time $100 usage credit, sessions up to 1 hour, 10 concurrent sandboxes and up to 8 vCPUs and 8 GiB RAM per sandbox. It is not a permanent VPS and usage draws down that credit.",
+    "limits": "- The $100 credit is one-time and does not renew monthly; sessions cap at 1 hour.\n- Per the official pricing footnote, some accounts are asked to verify with a one-time $5 card payment, added to the project as non-refundable usage credit.\n- Not suitable as an always-on server or permanent hosting.",
+    "solutions": "- Suits code testing, agents and short scripts; watch credit use in the console.\n- Pick small sandbox sizes so the credit lasts longer."
+  },
+  "65": {
+    "name": "Blaxel Sandbox",
+    "description": "microVM sandboxes for agents; per the official pricing page the pay-as-you-go plan has no monthly fee and up to $200 in free credits, and free Tier 0 allows up to 10 sandboxes. Idle sandboxes auto-suspend and standby time has no compute cost, but snapshot storage is billed separately.",
+    "limits": "- It is 'up to $200'; check the exact credit on your own account in the console after signup and do not budget around the full amount.\n- Active use is billed by allocated RAM and standby snapshot storage also costs; once credit runs out, usage is paid.\n- Not a normal VPS with permanent SSH; it is built for agents and programmatic execution.",
+    "solutions": "- Suits agents that mostly wait and run occasionally.\n- Set spending caps/alerts and delete unused sandboxes so snapshots do not build up cost."
   }
 }
