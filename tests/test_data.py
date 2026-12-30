@@ -46,9 +46,9 @@ class Tests(unittest.TestCase):
 
     def test_structure(self):
         data = self.data
-        self.assertEqual(len(data), 65)
-        self.assertEqual(sorted(x["id"] for x in data), list(range(1, 66)))
-        self.assertEqual({x["group"] for x in data}, set(range(1, 8)))
+        self.assertEqual(len(data), 173)
+        self.assertEqual(sorted(x["id"] for x in data), list(range(1, 174)))
+        self.assertEqual({x["group"] for x in data}, set(range(1, 11)))
         self.assertTrue({x["status"] for x in data} <= {"active", "conditional", "inactive"})
         for x in data:
             for key in ("name", "url", "description", "limits", "solutions"):
@@ -61,8 +61,54 @@ class Tests(unittest.TestCase):
             for key in ("name", "description", "limits", "solutions"):
                 self.assertIsNone(MARKDOWN_RE.search(x[key]), f"Markdown left in {key} for entry {x['id']}")
 
+    def test_no_duplicate_names_or_urls(self):
+        names = [x["name"].strip().lower() for x in self.data]
+        # GitHub-hosted workflow entries legitimately share github.com
+        urls = [x["url"].strip().lower().rstrip("/") for x in self.data if "github.com" not in x["url"]]
+        self.assertEqual(len(names), len(set(names)), "Duplicate service names")
+        self.assertEqual(len(urls), len(set(urls)), "Duplicate service URLs")
+
+    def test_card_offer_pick_fields(self):
+        for x in self.data:
+            self.assertIn(x["card"], ("yes", "no", "unknown"), x["id"])
+            self.assertIn(x["offer"], ("free", "credit"), x["id"])
+            self.assertIsInstance(x["pick"], bool)
+            for key in ("description", "limits", "solutions"):
+                self.assertNotIn("برچسب‌ها", x[key], f"Tag line leaked into {key} of entry {x['id']}")
+        picks = [x for x in self.data if x["pick"]]
+        self.assertGreaterEqual(len(picks), 6)
+        self.assertTrue(all(x["status"] != "inactive" for x in picks))
+        self.assertEqual({x["offer"] for x in self.data}, {"free", "credit"})
+        self.assertTrue({"yes", "no"} <= {x["card"] for x in self.data})
+
+    def test_mega_batch_2026_12_30(self):
+        batch = [x for x in self.data if x.get("addedAt") == "2026-12-30"]
+        self.assertGreaterEqual(len(batch), 50)
+        for x in batch:
+            self.assertTrue(x["url"].startswith("https://"), x["url"])
+        names = {x["en"]["name"] for x in self.data}
+        for expected in ("Cloudflare Tunnel", "Aternos (free Minecraft servers)", "Kaggle Notebooks (free GPU and TPU)",
+                         "Tailscale (Personal plan)", "Qdrant Cloud (Free Tier)", "Cloudinary (Free plan)"):
+            self.assertIn(expected, names)
+
+    def test_merged_branches_kept(self):
+        names = {x["en"]["name"] for x in self.data}
+        # main (#7) and auto-maintenance (#6) additions must survive the sync
+        for expected in ("E2B Sandbox", "Blaxel Sandbox", "Silly Development", "FadeHost (App Hosting)", "HOKAS",
+                         "Daki Hosting", "PC Place", "Weeny Cloud", "NeoHeberg Free VPS", "Hoody Free"):
+            self.assertIn(expected, names)
+        nodaroo = [x for x in self.data if "nodaroo" in x["url"]]
+        self.assertEqual(len(nodaroo), 1)
+        self.assertEqual(nodaroo[0]["status"], "inactive")
+
+    def test_layout_v3_markup(self):
+        for needle in ('class="stats-bar"', 'id="picks"', 'class="cat-nav"', 'id="offers"', 'id="card-chip"',
+                       "function renderSections(", "position:sticky;top:var(--head-h)", 'data-stat="nocard"',
+                       "params.set('offer',offer)", "params.set('card',card)"):
+            self.assertIn(needle, self.index)
+
     def test_english_complete(self):
-        self.assertEqual(set(self.english), {str(i) for i in range(1, 66)})
+        self.assertEqual(set(self.english), {str(i) for i in range(1, 174)})
         for x in self.data:
             source = self.english[str(x["id"])]
             self.assertEqual(set(x["en"]), {"name", "description", "limits", "solutions"})
@@ -109,11 +155,11 @@ class Tests(unittest.TestCase):
         )
 
     def test_sort_options(self):
-        self.assertIn("const SORTS=['default','name','status','group'];", self.index)
+        self.assertIn("const SORTS=['default','name','status','group','newest'];", self.index)
         self.assertIn("params.set('sort',sortBy)", self.index)
         self.assertIn("if(so&&SORTS.includes(so))sortBy=so;", self.index)
         values = re.findall(r'<option value="([^"]+)" data-i18n="sort', self.index)
-        self.assertEqual(values, ["default", "name", "status", "group"])
+        self.assertEqual(values, ["default", "name", "status", "group", "newest"])
         self.assertIn("active:0,conditional:1,inactive:2", self.index.replace(" ", ""))
 
     def test_page_shell_and_assets(self):
