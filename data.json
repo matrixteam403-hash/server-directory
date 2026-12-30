@@ -761,6 +761,26 @@
   },
   {
     "id": 40,
+    "name": "Fermyon Cloud (پلن Starter)",
+    "url": "https://www.fermyon.com/cloud",
+    "group": 2,
+    "status": "active",
+    "description": "پلتفرم Serverless مبتنی بر WebAssembly برای اجرای اپ‌های ساخته‌شده با Spin (Rust، Go، JavaScript/TypeScript، Python و…). طبق صفحه قیمت رسمی، پلن Starter رایگان است و تا ۵ اپ، ۱۰۰٬۰۰۰ درخواست، ۵ ساب‌دامنه سفارشی، ۱ گیگابایت Key-Value و ۵ گیگابایت ترافیک خروجی دارد؛ مستندات رسمی می‌گوید این پلن تاریخ انقضا ندارد. منبع: https://www.fermyon.com/pricing",
+    "limits": "- فقط اپ‌های WebAssembly ساخته‌شده با Spin اجرا می‌شوند؛ VPS، SSH یا کانتینر دلخواه نیست و برای ساخت فیلترشکن مناسب نیست.\n- سقف ۱۰۰٬۰۰۰ درخواست و ۵ گیگابایت ترافیک خروجی؛ با رسیدن به سقف ایمیل هشدار می‌آید و ممکن است محدود شوید.\n- سرویس در حالت Open Beta است و هیچ SLA یا تضمین آپتایم ندارد؛ پشتیبانی پلن رایگان فقط از طریق Discord است.",
+    "solutions": "- ابزار Spin را نصب کنید، با spin new اپ بسازید و با spin cloud deploy منتشر کنید (ورود با GitHub).\n- برای API سبک، وب‌هوک و ربات‌های مبتنی بر HTTP مناسب است؛ داده را در Key-Value یا SQLite داخلی همان پلن نگه دارید.",
+    "card": "unknown",
+    "offer": "free",
+    "pick": false,
+    "addedAt": "2026-12-30",
+    "en": {
+      "name": "Fermyon Cloud (Starter plan)",
+      "description": "WebAssembly-based serverless platform for apps built with Spin (Rust, Go, JavaScript/TypeScript, Python and more). Per the official pricing page, the Starter plan is free and includes up to 5 apps, 100,000 requests, 5 custom subdomains, 1 GB of key-value storage and 5 GB of egress; the official docs say the plan has no expiry date. Source: https://www.fermyon.com/pricing",
+      "limits": "- Only WebAssembly apps built with Spin run here; there is no VPS, SSH or arbitrary container, and it is not suitable for a VPN.\n- Capped at 100,000 requests and 5 GB of egress; you get email warnings near the cap and may be throttled.\n- The service is an Open Beta with no SLA or uptime guarantee; free-plan support is through Discord only.",
+      "solutions": "- Install the Spin CLI, create an app with spin new and publish it with spin cloud deploy (sign in with GitHub).\n- Good for light APIs, webhooks and HTTP-based bots; keep data in the plan's built-in key-value store or SQLite."
+    }
+  },
+  {
+    "id": 41,
     "name": "Koyeb Free Instance",
     "url": "https://www.koyeb.com/",
     "group": 2,
@@ -779,7 +799,7 @@
     }
   },
   {
-    "id": 41,
+    "id": 42,
     "name": "Northflank Developer Sandbox",
     "url": "https://northflank.com/",
     "group": 2,
@@ -798,7 +818,7 @@
     }
   },
   {
-    "id": 42,
+    "id": 43,
     "name": "Deno Deploy Free Plan",
     "url": "https://deno.com/deploy",
     "group": 2,
@@ -817,7 +837,7 @@
     }
   },
   {
-    "id": 43,
+    "id": 44,
     "name": "Hugging Face Spaces",
     "url": "https://huggingface.co/spaces",
     "group": 2,
@@ -836,7 +856,7 @@
     }
   },
   {
-    "id": 44,
+    "id": 45,
     "name": "Modal Serverless Compute",
     "url": "https://modal.com/",
     "group": 2,
@@ -855,7 +875,7 @@
     }
   },
   {
-    "id": 45,
+    "id": 46,
     "name": "Google Cloud Run (سطح رایگان)",
     "url": "https://cloud.google.com/run/pricing",
     "group": 2,
@@ -875,7 +895,7 @@
     }
   },
   {
-    "id": 46,
+    "id": 47,
     "name": "Azure Functions (سهمیه رایگان ماهانه)",
     "url": "https://azure.microsoft.com/en-us/pricing/details/functions/",
     "group": 2,
@@ -895,7 +915,7 @@
     }
   },
   {
-    "id": 47,
+    "id": 48,
     "name": "SmarterASP.NET",
     "url": "https://www.smarterasp.net/",
     "group": 3,
@@ -914,7 +934,7 @@
     }
   },
   {
-    "id": 48,
+    "id": 49,
     "name": "InfinityFree",
     "url": "https://www.infinityfree.com/",
     "group": 3,
@@ -934,7 +954,7 @@
     }
   },
   {
-    "id": 49,
+    "id": 50,
     "name": "PythonAnywhere (پلن رایگان Beginner)",
     "url": "https://www.pythonanywhere.com/",
     "group": 3,
@@ -954,7 +974,7 @@
     }
   },
   {
-    "id": 50,
+    "id": 51,
     "name": "alwaysdata (پلن رایگان)",
     "url": "https://www.alwaysdata.com/en/offers/",
     "group": 3,
@@ -974,7 +994,7 @@
     }
   },
   {
-    "id": 51,
+    "id": 52,
     "name": "Cloudflare Pages",
     "url": "https://pages.cloudflare.com/",
     "group": 3,
@@ -994,7 +1014,7 @@
     }
   },
   {
-    "id": 52,
+    "id": 53,
     "name": "GitHub Pages",
     "url": "https://pages.github.com/",
     "group": 3,
@@ -1014,7 +1034,7 @@
     }
   },
   {
-    "id": 53,
+    "id": 54,
     "name": "GitLab Pages",
     "url": "https://docs.gitlab.com/user/project/pages/",
     "group": 3,
@@ -1034,7 +1054,7 @@
     }
   },
   {
-    "id": 54,
+    "id": 55,
     "name": "Codeberg Pages",
     "url": "https://codeberg.page/",
     "group": 3,
@@ -1054,7 +1074,7 @@
     }
   },
   {
-    "id": 55,
+    "id": 56,
     "name": "Surge",
     "url": "https://surge.sh/",
     "group": 3,
@@ -1074,7 +1094,7 @@
     }
   },
   {
-    "id": 56,
+    "id": 57,
     "name": "Neocities",
     "url": "https://neocities.org/",
     "group": 3,
@@ -1094,7 +1114,7 @@
     }
   },
   {
-    "id": 57,
+    "id": 58,
     "name": "Kinsta Static Site Hosting",
     "url": "https://kinsta.com/static-site-hosting/",
     "group": 3,
@@ -1114,7 +1134,7 @@
     }
   },
   {
-    "id": 58,
+    "id": 59,
     "name": "DigitalOcean App Platform (سایت استاتیک رایگان)",
     "url": "https://www.digitalocean.com/pricing/app-platform",
     "group": 3,
@@ -1134,7 +1154,7 @@
     }
   },
   {
-    "id": 59,
+    "id": 60,
     "name": "serv00 Free Hosting",
     "url": "https://www.serv00.com/",
     "group": 3,
@@ -1154,7 +1174,7 @@
     }
   },
   {
-    "id": 60,
+    "id": 61,
     "name": "Azure Static Web Apps (پلن Free)",
     "url": "https://azure.microsoft.com/en-us/pricing/details/app-service/static/",
     "group": 3,
@@ -1174,7 +1194,7 @@
     }
   },
   {
-    "id": 61,
+    "id": 62,
     "name": "Sevalla (سایت استاتیک رایگان)",
     "url": "https://sevalla.com/pricing/",
     "group": 3,
@@ -1194,7 +1214,7 @@
     }
   },
   {
-    "id": 62,
+    "id": 63,
     "name": "InjectCloud",
     "url": "https://injectcloud.space/",
     "group": 4,
@@ -1213,7 +1233,7 @@
     }
   },
   {
-    "id": 63,
+    "id": 64,
     "name": "Silly Development",
     "url": "https://sillydev.co.uk/",
     "group": 4,
@@ -1233,7 +1253,7 @@
     }
   },
   {
-    "id": 64,
+    "id": 65,
     "name": "FadeHost (App Hosting)",
     "url": "http://fadehost.com/docs/app-free-plan",
     "group": 4,
@@ -1253,7 +1273,7 @@
     }
   },
   {
-    "id": 65,
+    "id": 66,
     "name": "Aternos (سرور ماینکرفت رایگان)",
     "url": "https://aternos.org/",
     "group": 4,
@@ -1273,7 +1293,7 @@
     }
   },
   {
-    "id": 66,
+    "id": 67,
     "name": "Minehut (سرور ماینکرفت رایگان)",
     "url": "https://www.minehut.com/",
     "group": 4,
@@ -1293,7 +1313,7 @@
     }
   },
   {
-    "id": 67,
+    "id": 68,
     "name": "FalixNodes (پلن Free)",
     "url": "https://falixnodes.net/",
     "group": 4,
@@ -1313,7 +1333,7 @@
     }
   },
   {
-    "id": 68,
+    "id": 69,
     "name": "bot-hosting.net (پلن Free)",
     "url": "https://bot-hosting.net/",
     "group": 4,
@@ -1333,7 +1353,7 @@
     }
   },
   {
-    "id": 69,
+    "id": 70,
     "name": "OptikLink (میزبانی رایگان)",
     "url": "https://optiklink.net/",
     "group": 4,
@@ -1353,7 +1373,7 @@
     }
   },
   {
-    "id": 70,
+    "id": 71,
     "name": "Discloud (پلن Free)",
     "url": "https://discloud.com/plans",
     "group": 4,
@@ -1373,7 +1393,7 @@
     }
   },
   {
-    "id": 71,
+    "id": 72,
     "name": "Server.pro (آزمایش رایگان)",
     "url": "https://server.pro/",
     "group": 4,
@@ -1393,7 +1413,7 @@
     }
   },
   {
-    "id": 72,
+    "id": 73,
     "name": "Altare",
     "url": "https://console.altare.gg/",
     "group": 4,
@@ -1412,7 +1432,7 @@
     }
   },
   {
-    "id": 73,
+    "id": 74,
     "name": "Wispbyte",
     "url": "https://wispbyte.com/",
     "group": 4,
@@ -1431,7 +1451,7 @@
     }
   },
   {
-    "id": 74,
+    "id": 75,
     "name": "KataBump (OVH فرانسه)",
     "url": "https://katabump.com/",
     "group": 4,
@@ -1450,7 +1470,7 @@
     }
   },
   {
-    "id": 75,
+    "id": 76,
     "name": "BotKeep (پلن رایگان)",
     "url": "https://botkeep.cloud/",
     "group": 4,
@@ -1469,7 +1489,7 @@
     }
   },
   {
-    "id": 76,
+    "id": 77,
     "name": "HOKAS",
     "url": "https://hokas.net/free-bot-hosting",
     "group": 4,
@@ -1489,7 +1509,7 @@
     }
   },
   {
-    "id": 77,
+    "id": 78,
     "name": "Daki Hosting",
     "url": "https://daki.cc/products/free-bot-hosting",
     "group": 4,
@@ -1509,7 +1529,7 @@
     }
   },
   {
-    "id": 78,
+    "id": 79,
     "name": "Pella (پلن Free)",
     "url": "https://www.pella.app/",
     "group": 4,
@@ -1529,7 +1549,7 @@
     }
   },
   {
-    "id": 79,
+    "id": 80,
     "name": "FPS.ms (پلن‌های Free)",
     "url": "https://fps.ms/",
     "group": 4,
@@ -1549,7 +1569,7 @@
     }
   },
   {
-    "id": 80,
+    "id": 81,
     "name": "Nodaroo",
     "url": "https://panel.nodaroo.com/",
     "group": 4,
@@ -1568,7 +1588,7 @@
     }
   },
   {
-    "id": 81,
+    "id": 82,
     "name": "BotKeep (طرح هالووین ۳ ماهه)",
     "url": "https://botkeep.cloud/halloween-free",
     "group": 4,
@@ -1587,7 +1607,7 @@
     }
   },
   {
-    "id": 82,
+    "id": 83,
     "name": "CreateOS Sandbox",
     "url": "https://createos.sh/app/sandbox",
     "group": 5,
@@ -1606,7 +1626,7 @@
     }
   },
   {
-    "id": 83,
+    "id": 84,
     "name": "MoLab (marimo Cloud)",
     "url": "https://molab.marimo.io/",
     "group": 5,
@@ -1625,7 +1645,7 @@
     }
   },
   {
-    "id": 84,
+    "id": 85,
     "name": "LabEx",
     "url": "https://labex.io/learn/linux",
     "group": 5,
@@ -1644,7 +1664,7 @@
     }
   },
   {
-    "id": 85,
+    "id": 86,
     "name": "JetBrains Datalore",
     "url": "https://datalore.jetbrains.com/",
     "group": 5,
@@ -1663,7 +1683,7 @@
     }
   },
   {
-    "id": 86,
+    "id": 87,
     "name": "GitHub Codespaces",
     "url": "https://github.com/features/codespaces",
     "group": 5,
@@ -1682,7 +1702,7 @@
     }
   },
   {
-    "id": 87,
+    "id": 88,
     "name": "Google Colab (VPS و GPU)",
     "url": "https://colab.research.google.com/",
     "group": 5,
@@ -1701,7 +1721,7 @@
     }
   },
   {
-    "id": 88,
+    "id": 89,
     "name": "DeepNote",
     "url": "https://deepnote.com/",
     "group": 5,
@@ -1720,7 +1740,7 @@
     }
   },
   {
-    "id": 89,
+    "id": 90,
     "name": "GitHub Actions Ubuntu VPS",
     "url": "https://github.com/",
     "group": 5,
@@ -1739,7 +1759,7 @@
     }
   },
   {
-    "id": 90,
+    "id": 91,
     "name": "Daytona",
     "url": "https://www.daytona.io/",
     "group": 5,
@@ -1758,7 +1778,7 @@
     }
   },
   {
-    "id": 91,
+    "id": 92,
     "name": "Windows 11 RDP (GitHub Workflow)",
     "url": "https://github.com/",
     "group": 5,
@@ -1777,7 +1797,7 @@
     }
   },
   {
-    "id": 92,
+    "id": 93,
     "name": "Kaggle Notebooks (GPU و TPU رایگان)",
     "url": "https://www.kaggle.com/docs/notebooks",
     "group": 5,
@@ -1797,7 +1817,7 @@
     }
   },
   {
-    "id": 93,
+    "id": 94,
     "name": "Lightning AI Studios (پلن Free)",
     "url": "https://lightning.ai/pricing",
     "group": 5,
@@ -1817,7 +1837,7 @@
     }
   },
   {
-    "id": 94,
+    "id": 95,
     "name": "CodeSandbox (پلن Build)",
     "url": "https://codesandbox.io/pricing",
     "group": 5,
@@ -1837,7 +1857,7 @@
     }
   },
   {
-    "id": 95,
+    "id": 96,
     "name": "StackBlitz (پلن Personal)",
     "url": "https://stackblitz.com/pricing",
     "group": 5,
@@ -1857,7 +1877,7 @@
     }
   },
   {
-    "id": 96,
+    "id": 97,
     "name": "GitLab CI/CD (پلن Free)",
     "url": "https://about.gitlab.com/pricing/",
     "group": 5,
@@ -1877,7 +1897,7 @@
     }
   },
   {
-    "id": 97,
+    "id": 98,
     "name": "CircleCI (پلن Free)",
     "url": "https://circleci.com/pricing/",
     "group": 5,
@@ -1897,7 +1917,7 @@
     }
   },
   {
-    "id": 98,
+    "id": 99,
     "name": "Google Cloud Shell",
     "url": "https://cloud.google.com/shell/docs/how-cloud-shell-works",
     "group": 5,
@@ -1917,7 +1937,7 @@
     }
   },
   {
-    "id": 99,
+    "id": 100,
     "name": "Bitbucket Cloud (پلن Free)",
     "url": "https://www.atlassian.com/software/bitbucket/pricing",
     "group": 5,
@@ -1937,7 +1957,7 @@
     }
   },
   {
-    "id": 100,
+    "id": 101,
     "name": "Sandbox0",
     "url": "https://sandbox0.ai/",
     "group": 5,
@@ -1956,7 +1976,7 @@
     }
   },
   {
-    "id": 101,
+    "id": 102,
     "name": "E2B Sandbox",
     "url": "https://e2b.dev/pricing",
     "group": 5,
@@ -1976,7 +1996,7 @@
     }
   },
   {
-    "id": 102,
+    "id": 103,
     "name": "Blaxel Sandbox",
     "url": "https://blaxel.ai/pricing",
     "group": 5,
@@ -1996,7 +2016,7 @@
     }
   },
   {
-    "id": 103,
+    "id": 104,
     "name": "SurrealDB Cloud (Studio)",
     "url": "https://studio.surrealdb.com/",
     "group": 6,
@@ -2015,7 +2035,7 @@
     }
   },
   {
-    "id": 104,
+    "id": 105,
     "name": "Upstash (Redis)",
     "url": "https://upstash.com/",
     "group": 6,
@@ -2034,7 +2054,7 @@
     }
   },
   {
-    "id": 105,
+    "id": 106,
     "name": "Neon (PostgreSQL Serverless)",
     "url": "https://neon.com/",
     "group": 6,
@@ -2054,7 +2074,7 @@
     }
   },
   {
-    "id": 106,
+    "id": 107,
     "name": "Supabase (پلن رایگان)",
     "url": "https://supabase.com/",
     "group": 6,
@@ -2074,7 +2094,7 @@
     }
   },
   {
-    "id": 107,
+    "id": 108,
     "name": "MongoDB Atlas (کلاستر رایگان M0)",
     "url": "https://www.mongodb.com/cloud/atlas/register",
     "group": 6,
@@ -2094,7 +2114,7 @@
     }
   },
   {
-    "id": 108,
+    "id": 109,
     "name": "Turso (پلن Free)",
     "url": "https://turso.tech/",
     "group": 6,
@@ -2114,7 +2134,7 @@
     }
   },
   {
-    "id": 109,
+    "id": 110,
     "name": "Aiven for PostgreSQL (پلن Free)",
     "url": "https://aiven.io/free-postgresql-database",
     "group": 6,
@@ -2134,7 +2154,7 @@
     }
   },
   {
-    "id": 110,
+    "id": 111,
     "name": "TiDB Cloud Starter",
     "url": "https://www.pingcap.com/tidb-cloud-starter/",
     "group": 6,
@@ -2154,7 +2174,7 @@
     }
   },
   {
-    "id": 111,
+    "id": 112,
     "name": "Firebase (پلن Spark)",
     "url": "https://firebase.google.com/",
     "group": 6,
@@ -2174,7 +2194,7 @@
     }
   },
   {
-    "id": 112,
+    "id": 113,
     "name": "Redis Cloud (پلن Free)",
     "url": "https://redis.io/try-free/",
     "group": 6,
@@ -2194,7 +2214,7 @@
     }
   },
   {
-    "id": 113,
+    "id": 114,
     "name": "Prisma Postgres (پلن Free)",
     "url": "https://www.prisma.io/postgres",
     "group": 6,
@@ -2214,7 +2234,7 @@
     }
   },
   {
-    "id": 114,
+    "id": 115,
     "name": "Cloudflare D1",
     "url": "https://developers.cloudflare.com/d1/",
     "group": 6,
@@ -2234,7 +2254,7 @@
     }
   },
   {
-    "id": 115,
+    "id": 116,
     "name": "Appwrite Cloud (پلن Free)",
     "url": "https://appwrite.io/",
     "group": 6,
@@ -2254,7 +2274,7 @@
     }
   },
   {
-    "id": 116,
+    "id": 117,
     "name": "MotherDuck (پلن Lite)",
     "url": "https://motherduck.com/product/pricing/",
     "group": 6,
@@ -2274,7 +2294,7 @@
     }
   },
   {
-    "id": 117,
+    "id": 118,
     "name": "Convex (پلن Free & Starter)",
     "url": "https://www.convex.dev/pricing",
     "group": 6,
@@ -2294,7 +2314,7 @@
     }
   },
   {
-    "id": 118,
+    "id": 119,
     "name": "CockroachDB Cloud (آزمایش ۴۰۰ دلاری)",
     "url": "https://www.cockroachlabs.com/pricing/",
     "group": 6,
@@ -2314,7 +2334,7 @@
     }
   },
   {
-    "id": 119,
+    "id": 120,
     "name": "Neo4j AuraDB Free",
     "url": "https://neo4j.com/pricing/",
     "group": 6,
@@ -2334,7 +2354,7 @@
     }
   },
   {
-    "id": 120,
+    "id": 121,
     "name": "Qdrant Cloud (Free Tier)",
     "url": "https://qdrant.tech/pricing/",
     "group": 6,
@@ -2354,7 +2374,7 @@
     }
   },
   {
-    "id": 121,
+    "id": 122,
     "name": "Pinecone (پلن Starter)",
     "url": "https://www.pinecone.io/pricing/",
     "group": 6,
@@ -2374,7 +2394,7 @@
     }
   },
   {
-    "id": 122,
+    "id": 123,
     "name": "Couchbase Capella (پلن Free)",
     "url": "https://www.couchbase.com/pricing/",
     "group": 6,
@@ -2394,7 +2414,7 @@
     }
   },
   {
-    "id": 123,
+    "id": 124,
     "name": "InfluxDB Cloud Serverless (پلن Free)",
     "url": "https://www.influxdata.com/influxdb-cloud-pricing/",
     "group": 6,
@@ -2414,7 +2434,7 @@
     }
   },
   {
-    "id": 124,
+    "id": 125,
     "name": "Tiger Data / Timescale (آزمایش ۳۰ روزه)",
     "url": "https://www.tigerdata.com/pricing",
     "group": 6,
@@ -2434,7 +2454,7 @@
     }
   },
   {
-    "id": 125,
+    "id": 126,
     "name": "ClickHouse Cloud (۳۰۰ دلار آزمایشی)",
     "url": "https://clickhouse.com/pricing",
     "group": 6,
@@ -2454,7 +2474,7 @@
     }
   },
   {
-    "id": 126,
+    "id": 127,
     "name": "Zilliz Cloud (پلن Free)",
     "url": "https://zilliz.com/pricing",
     "group": 6,
@@ -2474,7 +2494,7 @@
     }
   },
   {
-    "id": 127,
+    "id": 128,
     "name": "Nhost (پلن Starter)",
     "url": "https://nhost.io/pricing",
     "group": 6,
@@ -2494,7 +2514,7 @@
     }
   },
   {
-    "id": 128,
+    "id": 129,
     "name": "Cloudflare R2",
     "url": "https://www.cloudflare.com/developer-platform/products/r2/",
     "group": 7,
@@ -2514,7 +2534,7 @@
     }
   },
   {
-    "id": 129,
+    "id": 130,
     "name": "Backblaze B2 Cloud Storage",
     "url": "https://www.backblaze.com/cloud-storage",
     "group": 7,
@@ -2534,7 +2554,7 @@
     }
   },
   {
-    "id": 130,
+    "id": 131,
     "name": "Storj (آزمایش ۳۰ روزه)",
     "url": "https://www.storj.io/pricing",
     "group": 7,
@@ -2554,7 +2574,7 @@
     }
   },
   {
-    "id": 131,
+    "id": 132,
     "name": "Filebase (پلن Free)",
     "url": "https://filebase.com/pricing/",
     "group": 7,
@@ -2574,7 +2594,7 @@
     }
   },
   {
-    "id": 132,
+    "id": 133,
     "name": "Wasabi (آزمایش رایگان)",
     "url": "https://wasabi.com/free-trial",
     "group": 7,
@@ -2594,7 +2614,7 @@
     }
   },
   {
-    "id": 133,
+    "id": 134,
     "name": "bunny.net (آزمایش ۱۴ روزه)",
     "url": "https://bunny.net/pricing/",
     "group": 7,
@@ -2614,7 +2634,7 @@
     }
   },
   {
-    "id": 134,
+    "id": 135,
     "name": "ImageKit (پلن Forever free)",
     "url": "https://imagekit.io/plans/",
     "group": 7,
@@ -2634,7 +2654,7 @@
     }
   },
   {
-    "id": 135,
+    "id": 136,
     "name": "Cloudinary (پلن Free)",
     "url": "https://cloudinary.com/pricing",
     "group": 7,
@@ -2654,7 +2674,7 @@
     }
   },
   {
-    "id": 136,
+    "id": 137,
     "name": "Cloudflare (پلن Free: CDN و DNS)",
     "url": "https://www.cloudflare.com/plans/",
     "group": 7,
@@ -2674,7 +2694,7 @@
     }
   },
   {
-    "id": 137,
+    "id": 138,
     "name": "jsDelivr",
     "url": "https://www.jsdelivr.com/",
     "group": 7,
@@ -2694,7 +2714,7 @@
     }
   },
   {
-    "id": 138,
+    "id": 139,
     "name": "Pinata (پلن Free)",
     "url": "https://pinata.cloud/pricing",
     "group": 7,
@@ -2714,7 +2734,7 @@
     }
   },
   {
-    "id": 139,
+    "id": 140,
     "name": "pCloud (آفر 500GB)",
     "url": "https://landing.pcloud.com/500GB",
     "group": 7,
@@ -2733,7 +2753,7 @@
     }
   },
   {
-    "id": 140,
+    "id": 141,
     "name": "Upload.am (آفر 100GB + OpenVPN)",
     "url": "https://upload.am/",
     "group": 7,
@@ -2752,7 +2772,7 @@
     }
   },
   {
-    "id": 141,
+    "id": 142,
     "name": "Yunamo (loc.cc)",
     "url": "https://yunamo.com/",
     "group": 8,
@@ -2771,7 +2791,7 @@
     }
   },
   {
-    "id": 142,
+    "id": 143,
     "name": "IPv64",
     "url": "https://ipv64.net/",
     "group": 8,
@@ -2790,7 +2810,7 @@
     }
   },
   {
-    "id": 143,
+    "id": 144,
     "name": "Stackryze",
     "url": "https://domain.stackryze.com/",
     "group": 8,
@@ -2809,7 +2829,7 @@
     }
   },
   {
-    "id": 144,
+    "id": 145,
     "name": "DNSHE",
     "url": "https://my.dnshe.com/",
     "group": 8,
@@ -2828,7 +2848,7 @@
     }
   },
   {
-    "id": 145,
+    "id": 146,
     "name": "Duck DNS",
     "url": "https://www.duckdns.org/",
     "group": 8,
@@ -2848,7 +2868,7 @@
     }
   },
   {
-    "id": 146,
+    "id": 147,
     "name": "deSEC",
     "url": "https://desec.io/",
     "group": 8,
@@ -2868,7 +2888,7 @@
     }
   },
   {
-    "id": 147,
+    "id": 148,
     "name": "FreeDNS (afraid.org)",
     "url": "https://freedns.afraid.org/",
     "group": 8,
@@ -2888,7 +2908,7 @@
     }
   },
   {
-    "id": 148,
+    "id": 149,
     "name": "EU.org",
     "url": "https://nic.eu.org/",
     "group": 8,
@@ -2908,7 +2928,7 @@
     }
   },
   {
-    "id": 149,
+    "id": 150,
     "name": "Dynu Dynamic DNS",
     "url": "https://www.dynu.com/",
     "group": 8,
@@ -2928,7 +2948,7 @@
     }
   },
   {
-    "id": 150,
+    "id": 151,
     "name": "ClouDNS (پلن Free DNS)",
     "url": "https://www.cloudns.net/",
     "group": 8,
@@ -2948,7 +2968,7 @@
     }
   },
   {
-    "id": 151,
+    "id": 152,
     "name": "Hurricane Electric Free DNS",
     "url": "https://dns.he.net/",
     "group": 8,
@@ -2968,7 +2988,7 @@
     }
   },
   {
-    "id": 152,
+    "id": 153,
     "name": "No-IP Free Dynamic DNS",
     "url": "https://www.noip.com/free",
     "group": 8,
@@ -2988,7 +3008,7 @@
     }
   },
   {
-    "id": 153,
+    "id": 154,
     "name": "Cloudflare Tunnel",
     "url": "https://developers.cloudflare.com/tunnel/",
     "group": 8,
@@ -3008,7 +3028,7 @@
     }
   },
   {
-    "id": 154,
+    "id": 155,
     "name": "ngrok (پلن Free)",
     "url": "https://ngrok.com/pricing",
     "group": 8,
@@ -3028,7 +3048,7 @@
     }
   },
   {
-    "id": 155,
+    "id": 156,
     "name": "Tailscale (پلن Personal)",
     "url": "https://tailscale.com/pricing",
     "group": 8,
@@ -3048,7 +3068,7 @@
     }
   },
   {
-    "id": 156,
+    "id": 157,
     "name": "Pinggy (پلن Free)",
     "url": "https://pinggy.io/",
     "group": 8,
@@ -3068,7 +3088,7 @@
     }
   },
   {
-    "id": 157,
+    "id": 158,
     "name": "localtunnel",
     "url": "https://localtunnel.github.io/www/",
     "group": 8,
@@ -3088,7 +3108,7 @@
     }
   },
   {
-    "id": 158,
+    "id": 159,
     "name": "zrok (پلن Free)",
     "url": "https://zrok.io/pricing/",
     "group": 8,
@@ -3108,7 +3128,7 @@
     }
   },
   {
-    "id": 159,
+    "id": 160,
     "name": "localhost.run",
     "url": "https://localhost.run/",
     "group": 8,
@@ -3128,7 +3148,7 @@
     }
   },
   {
-    "id": 160,
+    "id": 161,
     "name": "playit.gg",
     "url": "https://playit.gg/",
     "group": 8,
@@ -3148,7 +3168,7 @@
     }
   },
   {
-    "id": 161,
+    "id": 162,
     "name": "nip.io (DNS وایلدکارت)",
     "url": "https://nip.io/",
     "group": 8,
@@ -3168,7 +3188,7 @@
     }
   },
   {
-    "id": 162,
+    "id": 163,
     "name": "is-a.dev",
     "url": "https://www.is-a.dev/",
     "group": 8,
@@ -3188,7 +3208,7 @@
     }
   },
   {
-    "id": 163,
+    "id": 164,
     "name": "JS.ORG",
     "url": "https://js.org/",
     "group": 8,
@@ -3208,7 +3228,7 @@
     }
   },
   {
-    "id": 164,
+    "id": 165,
     "name": "دامنه .pp.ua",
     "url": "https://pp.ua/",
     "group": 8,
@@ -3228,7 +3248,7 @@
     }
   },
   {
-    "id": 165,
+    "id": 166,
     "name": "DigitalPlat FreeDomain",
     "url": "https://domain.digitalplat.org/",
     "group": 8,
@@ -3248,7 +3268,7 @@
     }
   },
   {
-    "id": 166,
+    "id": 167,
     "name": "Indo.domains",
     "url": "https://indo.domains/",
     "group": 8,
@@ -3267,7 +3287,7 @@
     }
   },
   {
-    "id": 167,
+    "id": 168,
     "name": "Browser-Use Cloud",
     "url": "https://cloud.browser-use.com/",
     "group": 9,
@@ -3286,7 +3306,7 @@
     }
   },
   {
-    "id": 168,
+    "id": 169,
     "name": "Browsa.io",
     "url": "https://app.browsa.io/",
     "group": 9,
@@ -3305,7 +3325,7 @@
     }
   },
   {
-    "id": 169,
+    "id": 170,
     "name": "Browser.lol",
     "url": "https://browser.lol/en/create",
     "group": 9,
@@ -3324,7 +3344,7 @@
     }
   },
   {
-    "id": 170,
+    "id": 171,
     "name": "Notte.cc",
     "url": "https://console.notte.cc/",
     "group": 9,
@@ -3343,7 +3363,7 @@
     }
   },
   {
-    "id": 171,
+    "id": 172,
     "name": "OnKernel",
     "url": "https://dashboard.onkernel.com/",
     "group": 9,
@@ -3362,7 +3382,7 @@
     }
   },
   {
-    "id": 172,
+    "id": 173,
     "name": "Fugui (اشتراک آماده V2Ray)",
     "url": "https://login520.fugui.lol/",
     "group": 10,
@@ -3381,7 +3401,7 @@
     }
   },
   {
-    "id": 173,
+    "id": 174,
     "name": "TrueProxies (پروکسی آزمایشی)",
     "url": "https://trueproxies.com/free-trial/",
     "group": 10,
