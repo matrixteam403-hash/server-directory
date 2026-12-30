@@ -3,7 +3,10 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-EXPECTED_ENTRIES = 100
+EXPECTED_ENTRIES = 173
+GROUP_COUNT = 10
+CARD_VALUES = {"لازم است": "yes", "لازم نیست": "no", "نامشخص": "unknown"}
+OFFER_VALUES = {"همیشه رایگان": "free", "اعتبار یا آزمایشی": "credit"}
 PERSIAN_RE = re.compile(r"[\u0600-\u06FF]")
 
 
@@ -52,6 +55,15 @@ def extract_persian_entries():
                 "limits": clean(limits.group(1) if limits else ""),
                 "solutions": clean(solutions.group(1) if solutions else ""),
             }
+            tags = re.search(r"\*\*برچسب‌ها:\*\*\s*([^\n]+)", body)
+            assert tags, f"Missing tag line for entry {number}"
+            fields = dict(
+                part.split(":", 1) for part in (p.strip() for p in tags.group(1).split("·")) if ":" in part
+            )
+            fields = {k.strip(): v.strip() for k, v in fields.items()}
+            entry["card"] = CARD_VALUES[fields["کارت بانکی"]]
+            entry["offer"] = OFFER_VALUES[fields["نوع رایگان"]]
+            entry["pick"] = fields.get("پیشنهاد ویژه") == "بله"
             if added:
                 entry["addedAt"] = added.group(1)
             data.append(entry)
@@ -65,9 +77,9 @@ def load_english():
 def validate(data, english):
     assert len(data) == EXPECTED_ENTRIES, f"Incomplete extraction: {len(data)}"
     expected_ids = list(range(1, EXPECTED_ENTRIES + 1))
-    assert sorted(item["id"] for item in data) == expected_ids, "IDs must be 1..100"
-    assert {item["group"] for item in data} == set(range(1, 8)), "Groups must be 1..7"
-    assert set(english) == {str(i) for i in expected_ids}, "English IDs must be 1..100"
+    assert sorted(item["id"] for item in data) == expected_ids, "IDs must be 1..N"
+    assert {item["group"] for item in data} == set(range(1, GROUP_COUNT + 1)), "Groups must be 1..10"
+    assert set(english) == {str(i) for i in expected_ids}, "English IDs must be 1..N"
     for item in data:
         for key in ("name", "url", "description", "limits", "solutions"):
             assert item[key], f"Missing {key} for entry {item['id']}"
