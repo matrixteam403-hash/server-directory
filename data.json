@@ -775,6 +775,74 @@
     }
   },
   {
+    "id": 68,
+    "name": "PC Place",
+    "url": "https://pc.place/",
+    "group": 2,
+    "status": "conditional",
+    "description": "کامپیوتر ابری لینوکسی (VM کامل با root، SSH و دسکتاپ مرورگری) مخصوص ایجنت‌های هوش مصنوعی. طبق صفحه رسمی ۸ دلار اعتبار رایگان می‌دهد: ۳ دلار بدون کارت بانکی و ۵ دلار دیگر پس از افزودن کارت؛ ۳ دلار حدود ۳۷۰ ساعت یک PC با ۲ گیگابایت RAM، ۱ vCPU و ۲۰ گیگابایت دیسک را با صورت‌حساب ثانیه‌ای اجرا می‌کند.",
+    "limits": "- بدون کارت، PC پس از یک ساعت بلااستفاده می‌خوابد (حافظه حفظ می‌شود و با SSH/API/بازدید بیدار می‌شود) و با شلوغی سرورها زودتر هم ممکن است بخوابد.\n- اعتبار رایگان یک‌بار مصرف است و تمام می‌شود؛ بعد از آن پرداخت ثانیه‌ای (از ۲ دلار در ماه) لازم است.",
+    "solutions": "- برای تست ایجنت، ربات یا اسکریپت کوتاه‌مدت مناسب است؛ برای روشن ماندن ۲۴ ساعته کارت اضافه کنید و مصرف اعتبار را در داشبورد پایش کنید.",
+    "addedAt": "2026-12-30",
+    "en": {
+      "name": "PC Place",
+      "description": "Linux cloud PC (full VM with root, SSH and a browser desktop) built for AI agents. According to the official page it gives $8 of free credit: $3 with no card and $5 more after adding a card; $3 runs a PC with 2 GB RAM, 1 vCPU and 20 GB disk for about 370 hours, billed by the second.",
+      "limits": "- Without a card the PC sleeps after one hour unused (its memory is kept and it wakes on SSH, API or a web visit) and may sleep sooner when servers are busy.\n- The free credit is one-time and runs out; after that, per-second billing (from $2 a month) applies.",
+      "solutions": "- Good for testing an agent, a bot or short scripts; add a card to keep it on around the clock and watch credit usage in the dashboard."
+    }
+  },
+  {
+    "id": 69,
+    "name": "Weeny Cloud",
+    "url": "https://weeny.cloud/free",
+    "group": 2,
+    "status": "conditional",
+    "description": "سرور لینوکسی دائمی برای اپ‌های کوچک: ۱ vCPU، ۱ گیگابایت RAM و ۱۰ گیگابایت دیسک ماندگار با دسترسی root، SSH، لاگ اپ و بکاپ، و آدرس HTTPS روی onweeny.com. طبق صفحه رسمی بدون کارت بانکی است و ۷ روز اول با اندازه کامل کار می‌کند، سپس به پلن رایگان دائمی می‌رود.",
+    "limits": "- سرور رایگان پس از ۳۰ دقیقه بی‌کاری می‌خوابد و با بازدید بیدار می‌شود؛ در خواب ربات متصل یا کار زمان‌بندی‌شده اجرا نمی‌شود.\n- ظرفیت رایگان محدود است؛ در تاریخ ۶ دی ۱۴۰۵ (۲۷ دسامبر ۲۰۲۶) قرعه‌کشی بوکسینگ‌دی تمام ظرفیت عمومی را در چند دقیقه پر کرد و صفحه رسمی «sold out» نشان می‌دهد.\n- دامنه اختصاصی و روشن ماندن دائمی پولی است؛ ترافیک خروجی ۵۰ گیگابایت در ماه.",
+    "solutions": "- برای اپ‌های سبک و ابزارهای ساخته‌شده با ایجنت مناسب است؛ اگر ثبت‌نام بسته بود، صفحه weeny.cloud را بعداً دوباره چک کنید. پلن همیشه‌روشن از ۳ دلار در ماه شروع می‌شود.",
+    "addedAt": "2026-12-30",
+    "en": {
+      "name": "Weeny Cloud",
+      "description": "A persistent Linux server for small apps: 1 vCPU, 1 GB RAM and 10 GiB of persistent disk with root, SSH, app logs and backups, plus an HTTPS address on onweeny.com. The official page says no card is needed; the first 7 days run at full size, then it continues on the permanent free plan.",
+      "limits": "- The free server sleeps after 30 quiet minutes and wakes on a visit; while asleep a connected bot or scheduled job does not run.\n- Free capacity is limited: the Boxing Day giveaway (27 Dec 2026) filled every public free server within minutes and the official page shows 'Sold out'.\n- Custom domains and always-on are paid; outbound traffic is 50 GB per month.",
+      "solutions": "- Good for light apps and tools built with an agent; if signup is closed, check weeny.cloud again later. Always-on plans start at $3 per month."
+    }
+  },
+  {
+    "id": 70,
+    "name": "NeoHeberg Free VPS",
+    "url": "https://neoheberg.fr/en/prices",
+    "group": 2,
+    "status": "conditional",
+    "description": "سرور مجازی رایگان انجمن غیرانتفاعی فرانسوی NeoHeberg در پاریس با دسترسی root: ۵۱۲ مگابایت RAM، ۰٫۲۵ vCPU، ۵ گیگابایت SSD و ۲۵۰ گیگابایت ترافیک ماهانه (Debian 13). ثبت‌نام بدون کارت بانکی است.",
+    "limits": "- فقط آدرس IPv6 عمومی دارد؛ IPv4 اختصاصی گزینه‌ای جداگانه (احتمالاً پولی) است و کانتینر ایزوله است نه ماشین مجازی کامل.\n- باید به‌صورت دستی تمدید شود وگرنه پس از مهلت حذف می‌شود؛ شبکه‌ی IPv6 از ایران ممکن است مشکل‌دار باشد.",
+    "solutions": "- برای تست و پروژه‌های کوچک کافی است؛ تمدید را یادداشت کنید و از داده‌ها بکاپ خارجی نگه دارید. سکه‌های رایگان با دیدن تبلیغ در داشبورد به دست می‌آیند.",
+    "addedAt": "2026-12-30",
+    "en": {
+      "name": "NeoHeberg Free VPS",
+      "description": "Free VPS from the French non-profit hosting association NeoHeberg in Paris with root access: 512 MB RAM, 0.25 vCPU, 5 GB SSD and 250 GB monthly traffic (Debian 13). Signup needs no credit card.",
+      "limits": "- It has only a public IPv6 address; a dedicated IPv4 is a separate (likely paid) option, and it is an isolated container rather than a full virtual machine.\n- It must be renewed manually or it is deleted after a grace period; IPv6 connectivity from Iran may be problematic.",
+      "solutions": "- Enough for tests and small projects; note the renewal date and keep external backups. Free Coins are earned by watching ads in the dashboard."
+    }
+  },
+  {
+    "id": 71,
+    "name": "Hoody Free",
+    "url": "https://hoody.com/pricing",
+    "group": 2,
+    "status": "conditional",
+    "description": "پلن رایگان Hoody: طبق صفحه قیمت‌گذاری رسمی ۳ کامپیوتر ابری لینوکسی با مجموع ۲ هسته و ۳ گیگابایت RAM، ۲ ساب‌دامنه رایگان و بدون کارت بانکی. مناسب میزبانی چند سایت یا ربات کوچک.",
+    "limits": "- منابع بین ۳ کامپیوتر مشترک است و CPU/میزبان با کاربران رایگان دیگر شریک است؛ پلن‌های پولی از ۱۰ دلار در ماه شروع می‌شوند.\n- محدودیت‌های دقیق (شبکه، ایمیل خروجی، ظرفیت) ممکن است تغییر کند؛ شرایط را در صفحه رسمی ببینید.",
+    "solutions": "- برای پروژه‌های سبک شخصی و ربات کافی است؛ پیش از استفاده جدی شرایط پلن رایگان و محدودیت‌ها را در مستندات رسمی بخوانید.",
+    "addedAt": "2026-12-30",
+    "en": {
+      "name": "Hoody Free",
+      "description": "Hoody's free plan: per the official pricing page, 3 Linux cloud computers sharing 2 cores and 3 GB RAM, 2 free subdomains, with no credit card. Suitable for hosting a few small sites or bots.",
+      "limits": "- Resources are shared across the 3 computers and the host is shared with other free users; paid plans start at $10 a month.\n- Exact limits (network, outbound email, capacity) may change; check the official page for current terms.",
+      "solutions": "- Fine for light personal projects and bots; read the free-plan terms and limits in the official docs before serious use."
+    }
+  },
+  {
     "id": 42,
     "name": "BotKeep (طرح هالووین ۳ ماهه)",
     "url": "https://botkeep.cloud/halloween-free",
