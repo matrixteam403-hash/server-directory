@@ -12,7 +12,7 @@
 
 ---
 
-## بخش ۱: سرورهای مجازی (VPS) و ابرهای عمومی (۲۷ مورد)
+## بخش ۱: سرورهای مجازی (VPS) و ابرهای عمومی (۳۲ مورد)
 
 ### 1. Runta ✅
 
@@ -640,9 +640,138 @@
 
 ---
 
+### 28. Devsky (ماشین مجازی رایگان ۴ هسته‌ای) ✅
+
+**لینک:** https://devsky.cloud/pricing
+
+**اسم:** Devsky (Free VM)
+
+**برچسب‌ها:** کارت بانکی: نامشخص · نوع رایگان: همیشه رایگان
+
+**افزوده‌شده:** 2026-12-30
+
+**توضیحات و منابع:** سرویس فرانسوی (پاریس) میکرو‌VM لینوکسی برای ایجنت‌های هوش مصنوعی. طبق صفحه رسمی قیمت‌ها، به‌ازای هر حساب و هر آدرس IP یک ماشین کوچک رایگان (۴ vCPU، ۸ گیگابایت RAM، ۳۰ گیگابایت SSD) داده می‌شود و به‌دلیل بی‌کاری حذف نمی‌شود. منبع: https://devsky.cloud/pricing
+
+
+**محدودیت ها:**
+- فقط یک VM رایگان برای هر حساب و هر IP؛ ثبت‌نام از VPN، پروکسی یا IP دیتاسنتر مجاز نیست.
+- در صورت پر بودن سرورها ممکن است لیست انتظار باشد و VM پولی یا اولویت‌دار جای VM رایگان را بگیرد.
+- سرویس تازه‌تأسیس است و SLA ندارد؛ داده مهم را فقط روی آن نگه ندارید.
+
+
+
+**راه حل ها:**
+- ثبت‌نام را با اتصال مستقیم (بدون VPN) انجام دهید و از ساخت VM دوم خودداری کنید چون پولی حساب می‌شود.
+- برای ایجنت‌ها و ربات‌ها استفاده کنید و از داده‌ها بیرون از سرویس بکاپ بگیرید.
+
+---
+
+### 29. Vertex Nodes (VPS و Docker رایگان) ⚠️
+
+**لینک:** https://vertexnodes.top/vps
+
+**اسم:** Vertex Nodes (Free VPS and Docker)
+
+**برچسب‌ها:** کارت بانکی: لازم نیست · نوع رایگان: همیشه رایگان
+
+**افزوده‌شده:** 2026-12-30
+
+**توضیحات و منابع:** سرویس هاست رایگان با ورود از طریق Discord. طبق صفحه رسمی، هر حساب یک VPS رایگان Proxmox KVM با ۴ گیگابایت RAM، ۲ هسته، ۵۰ گیگابایت دیسک، دسترسی root/SSH و IPv6 و همچنین یک کانتینر Pterodactyl با ۶ گیگابایت RAM و ۲۰۰٪ CPU دریافت می‌کند؛ مکان‌ها: لس‌آنجلس، شیکاگو و آمستردام؛ بدون کارت بانکی. منبع: https://vertexnodes.top/vps
+
+
+**محدودیت ها:**
+- VPS رایگان فقط IPv6 دارد و IPv4 عمومی با اعتبار پولی BOLTs (۲٬۵۰۰ واحد) گرفته می‌شود.
+- ثبت‌نام فقط با حساب Discord است و ظرفیت هر نود محدود است.
+- مدت نگهداری نمونه‌های رایگان در صفحه رسمی تضمین نشده است.
+
+
+
+**راه حل ها:**
+- برای ربات و پروژه‌های سبک که IPv6 کافی است از آن استفاده کنید و در صورت پر بودن ظرفیت، بعداً دوباره تلاش کنید.
+- از داده‌های مهم بکاپ بگیرید.
+
+---
+
+### 30. Solare (VPS رایگان با Sun روزانه) ⚠️
+
+**لینک:** https://me.solare.cc/register
+
+**اسم:** Solare (free VPS with daily Sun)
+
+**برچسب‌ها:** کارت بانکی: لازم نیست · نوع رایگان: همیشه رایگان
+
+**افزوده‌شده:** 2026-12-30
+
+**توضیحات و منابع:** پلتفرم میزبانی که با ثبت‌نام ایمیلی و بدون کارت بانکی سرور (از جمله KVM VPS) رایگان ارائه می‌دهد؛ ساخت و نگهداری سرور با ارز داخلی Sun انجام می‌شود که با ورود روزانه و کدهای هدیه به دست می‌آید. منبع: https://solare.cc/ و https://me.solare.cc/register
+
+
+**محدودیت ها:**
+- طبق شرایط استفاده رسمی، سرویس‌های رایگان «هرگز مادام‌العمر نیستند» و هر زمان ممکن است تغییر کنند یا پایان یابند.
+- برای ساخت و ادامه‌ی سرور باید هر روز Sun جمع کنید و هر نفر فقط یک حساب مجاز دارد.
+- صفحه ثبت‌نام به جاوااسکریپت نیاز دارد و مشخصات دقیق به ظرفیت نود بستگی دارد.
+
+
+
+**راه حل ها:**
+- هر روز وارد شوید و Sun بگیرید و از داده‌های مهم بکاپ روزانه بگیرید (طبق شرایط سرویس مسئولیتش با شماست).
+- فقط یک حساب بسازید.
+
+---
+
+### 31. Uppcoder (پلن رایگان Spark) ✅
+
+**لینک:** https://portal.uppcoder.com/pricing
+
+**اسم:** Uppcoder (Spark free plan)
+
+**برچسب‌ها:** کارت بانکی: لازم نیست · نوع رایگان: همیشه رایگان
+
+**افزوده‌شده:** 2026-12-30
+
+**توضیحات و منابع:** محیط توسعه و استقرار ابری با پلن رایگان بدون محدودیت زمانی: یک اپ و یک دیتابیس با ۲ گیگابایت RAM و ۲ گیگابایت دیسک، ویرایشگر و ترمینال در مرورگر، SSH، HTTPS خودکار و بکاپ شبانه. منبع: https://portal.uppcoder.com/pricing و https://portal.uppcoder.com/guides/deploy-express-postgresql
+
+
+**محدودیت ها:**
+- فقط یک اپ و یک دیتابیس و سهمیه حدود ۵۰۰ ثانیه CPU در روز؛ دامنه شخصی فقط در پلن‌های پولی است.
+- برای شروع باید ایمیل را تأیید کنید.
+- دسترسی root/sudo و Docker ندارد و VPS کامل نیست.
+
+
+
+**راه حل ها:**
+- برای API، وب‌اپ و دمو (مثلاً Express با PostgreSQL) از قالب‌های آماده استفاده کنید.
+- سرویس‌های سنگین یا نیازمند Docker را روی سرویس‌های VPS همین بخش اجرا کنید.
+
+---
+
+### 32. NatBox (آزمایش یک‌ماهه VPS) ⚠️
+
+**لینک:** https://natbox.io/free-vps-trial
+
+**اسم:** NatBox (1-month VPS trial)
+
+**برچسب‌ها:** کارت بانکی: لازم نیست · نوع رایگان: اعتبار یا آزمایشی
+
+**افزوده‌شده:** 2026-12-30
+
+**توضیحات و منابع:** VPS لینوکسی با root SSH در اروپا. طبق صفحه رسمی، مشتریان جدید یک ماه سرور کوچک (۲۵۶ مگابایت RAM، ۰٫۵ هسته اشتراکی، ۳ گیگابایت SSD، ۵ پورت IPv4 فورواردشده و ۱۰۰ گیگابایت ترافیک) را بدون وارد کردن اطلاعات پرداخت رایگان آزمایش می‌کنند. منبع: https://natbox.io/free-vps-trial
+
+
+**محدودیت ها:**
+- فقط ۱ ماه و یک آزمایش برای هر حساب؛ اسلات‌ها محدودند و فقط در زمان‌های مشخص (اعلام در کانال تلگرام natboxio) با یک کد باز می‌شوند.
+- IPv4 اختصاصی ندارد و فقط ۵ پورت فوروارد می‌شود.
+
+
+
+**راه حل ها:**
+- کانال تلگرام @natboxio را دنبال کنید تا هنگام باز شدن اسلات‌ها خبردار شوید.
+- پیش از پایان ماه، اگر لازم بود پلن پولی را روی همان سرور فعال کنید یا داده‌ها را منتقل کنید.
+
+---
+
 ## بخش ۲: پلتفرم‌های PaaS و Serverless (۲۰ مورد)
 
-### 28. Wasmer ✅
+### 33. Wasmer ✅
 
 **لینک:** https://wasmer.io/
 
@@ -666,7 +795,7 @@
 
 ---
 
-### 29. Railway ✅
+### 34. Railway ✅
 
 **لینک:** https://railway.com/
 
@@ -691,7 +820,7 @@
 
 ---
 
-### 30. Cloudflare Workers ✅
+### 35. Cloudflare Workers ✅
 
 **لینک:** https://workers.cloudflare.com/
 
@@ -716,7 +845,7 @@
 
 ---
 
-### 31. Render Free Web Services ✅
+### 36. Render Free Web Services ✅
 **لینک:** https://render.com/
 **اسم:** Render Free Web Services
 
@@ -733,7 +862,7 @@
 - داده مهم را در ذخیره‌ساز جداگانه نگه دارید و سهم ساعت، انتقال داده و ساخت را در مستندات قیمت‌گذاری بررسی کنید: https://render.com/pricing
 ---
 
-### 32. Vercel Hobby ✅
+### 37. Vercel Hobby ✅
 **لینک:** https://vercel.com/
 **اسم:** Vercel Hobby
 
@@ -750,7 +879,7 @@
 - فهرست سقف‌ها و شرایط استفاده منصفانه را بخوانید و برای تیم یا کسب‌وکار پلن متناسب را بررسی کنید: https://vercel.com/docs/limits/fair-use-guidelines
 ---
 
-### 33. Netlify Free Plan ✅
+### 38. Netlify Free Plan ✅
 **لینک:** https://www.netlify.com/
 **اسم:** Netlify Free Plan
 
@@ -767,7 +896,7 @@
 - برای پردازش طولانی، backend ماندگار یا بار پایدار به سرویس دیگری نیاز دارید؛ جزئیات محاسبه اعتبار را در مستندات رسمی بخوانید: https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/
 ---
 
-### 34. Back4app Containers (پلن Free) ✅
+### 39. Back4app Containers (پلن Free) ✅
 
 **لینک:** https://www.back4app.com/container-as-a-service
 
@@ -789,7 +918,7 @@
 
 ---
 
-### 35. Leapcell (پلن Hobby) ✅
+### 40. Leapcell (پلن Hobby) ✅
 
 **لینک:** https://leapcell.io/
 
@@ -811,7 +940,7 @@
 
 ---
 
-### 36. Streamlit Community Cloud ✅
+### 41. Streamlit Community Cloud ✅
 
 **لینک:** https://streamlit.io/cloud
 
@@ -836,7 +965,7 @@
 
 ---
 
-### 37. Choreo (پلن Developer) ✅
+### 42. Choreo (پلن Developer) ✅
 
 **لینک:** https://wso2.com/choreo/pricing/
 
@@ -861,7 +990,7 @@
 
 ---
 
-### 38. Encore Cloud (پلن Starter) ✅
+### 43. Encore Cloud (پلن Starter) ✅
 
 **لینک:** https://encore.cloud/pricing
 
@@ -886,7 +1015,7 @@
 
 ---
 
-### 39. Clever Cloud (اعتبار رایگان آغازین) ✅
+### 44. Clever Cloud (اعتبار رایگان آغازین) ✅
 
 **لینک:** https://www.clever.cloud/pricing/
 
@@ -911,7 +1040,7 @@
 
 ---
 
-### 40. Fermyon Cloud (پلن Starter) ✅
+### 45. Fermyon Cloud (پلن Starter) ✅
 
 **لینک:** https://www.fermyon.com/cloud
 
@@ -934,7 +1063,7 @@
 
 ---
 
-### 41. Koyeb Free Instance ⚠️
+### 46. Koyeb Free Instance ⚠️
 **لینک:** https://www.koyeb.com/
 **اسم:** Koyeb Free Instance
 
@@ -951,7 +1080,7 @@
 - برای Worker، چند نمونه، مناطق دیگر یا استفاده تولیدی، پلن‌ها و قیمت جاری را بررسی کنید؛ روی uptime پیوسته حساب نکنید.
 ---
 
-### 42. Northflank Developer Sandbox ⚠️
+### 47. Northflank Developer Sandbox ⚠️
 **لینک:** https://northflank.com/
 **اسم:** Northflank Developer Sandbox
 
@@ -968,7 +1097,7 @@
 - برای production، GPU یا مقیاس بالاتر پلن‌های فعلی و محدودیت‌های رسمی را بخوانید.
 ---
 
-### 43. Deno Deploy Free Plan ⚠️
+### 48. Deno Deploy Free Plan ⚠️
 **لینک:** https://deno.com/deploy
 **اسم:** Deno Deploy Free Plan
 
@@ -985,7 +1114,7 @@
 - برای پروژه تازه، تاریخ تعطیلی اعلام‌شده را در برنامه مهاجرت لحاظ کنید: https://deno.com/blog/cloudflare
 ---
 
-### 44. Hugging Face Spaces ⚠️
+### 49. Hugging Face Spaces ⚠️
 **لینک:** https://huggingface.co/spaces
 **اسم:** Hugging Face Spaces
 
@@ -1002,7 +1131,7 @@
 - پیش از انتخاب GPU، شرایط ZeroGPU، صف، سهمیه و نرخ سخت‌افزار پولی را از مستندات رسمی بررسی کنید: https://huggingface.co/docs/hub/en/spaces-zerogpu
 ---
 
-### 45. Modal Serverless Compute ⚠️
+### 50. Modal Serverless Compute ⚠️
 **لینک:** https://modal.com/
 **اسم:** Modal Serverless Compute
 
@@ -1019,7 +1148,7 @@
 - برای کار طولانی از اجرای پس‌زمینه استفاده کنید؛ پیش از GPU یا production، قیمت و محدودیت‌های جاری را بررسی کنید: https://modal.com/docs/guide/billing
 ---
 
-### 46. Google Cloud Run (سطح رایگان) ⚠️
+### 51. Google Cloud Run (سطح رایگان) ⚠️
 
 **لینک:** https://cloud.google.com/run/pricing
 
@@ -1044,7 +1173,7 @@
 
 ---
 
-### 47. Azure Functions (سهمیه رایگان ماهانه) ⚠️
+### 52. Azure Functions (سهمیه رایگان ماهانه) ⚠️
 
 **لینک:** https://azure.microsoft.com/en-us/pricing/details/functions/
 
@@ -1071,7 +1200,7 @@
 
 ## بخش ۳: هاست وب و سایت استاتیک (۱۵ مورد)
 
-### 48. SmarterASP.NET ✅
+### 53. SmarterASP.NET ✅
 
 **لینک:** https://www.smarterasp.net/
 
@@ -1094,7 +1223,7 @@
 
 ---
 
-### 49. InfinityFree ✅
+### 54. InfinityFree ✅
 
 **لینک:** https://www.infinityfree.com/
 
@@ -1117,7 +1246,7 @@
 
 ---
 
-### 50. PythonAnywhere (پلن رایگان Beginner) ✅
+### 55. PythonAnywhere (پلن رایگان Beginner) ✅
 
 **لینک:** https://www.pythonanywhere.com/
 
@@ -1141,7 +1270,7 @@
 
 ---
 
-### 51. alwaysdata (پلن رایگان) ✅
+### 56. alwaysdata (پلن رایگان) ✅
 
 **لینک:** https://www.alwaysdata.com/en/offers/
 
@@ -1164,7 +1293,7 @@
 
 ---
 
-### 52. Cloudflare Pages ✅
+### 57. Cloudflare Pages ✅
 
 **لینک:** https://pages.cloudflare.com/
 
@@ -1186,7 +1315,7 @@
 
 ---
 
-### 53. GitHub Pages ✅
+### 58. GitHub Pages ✅
 
 **لینک:** https://pages.github.com/
 
@@ -1208,7 +1337,7 @@
 
 ---
 
-### 54. GitLab Pages ✅
+### 59. GitLab Pages ✅
 
 **لینک:** https://docs.gitlab.com/user/project/pages/
 
@@ -1230,7 +1359,7 @@
 
 ---
 
-### 55. Codeberg Pages ✅
+### 60. Codeberg Pages ✅
 
 **لینک:** https://codeberg.page/
 
@@ -1252,7 +1381,7 @@
 
 ---
 
-### 56. Surge ✅
+### 61. Surge ✅
 
 **لینک:** https://surge.sh/
 
@@ -1274,7 +1403,7 @@
 
 ---
 
-### 57. Neocities ✅
+### 62. Neocities ✅
 
 **لینک:** https://neocities.org/
 
@@ -1296,7 +1425,7 @@
 
 ---
 
-### 58. Kinsta Static Site Hosting ✅
+### 63. Kinsta Static Site Hosting ✅
 
 **لینک:** https://kinsta.com/static-site-hosting/
 
@@ -1318,7 +1447,7 @@
 
 ---
 
-### 59. DigitalOcean App Platform (سایت استاتیک رایگان) ✅
+### 64. DigitalOcean App Platform (سایت استاتیک رایگان) ✅
 
 **لینک:** https://www.digitalocean.com/pricing/app-platform
 
@@ -1343,7 +1472,7 @@
 
 ---
 
-### 60. serv00 Free Hosting ⚠️
+### 65. serv00 Free Hosting ⚠️
 
 **لینک:** https://www.serv00.com/
 
@@ -1366,7 +1495,7 @@
 
 ---
 
-### 61. Azure Static Web Apps (پلن Free) ⚠️
+### 66. Azure Static Web Apps (پلن Free) ⚠️
 
 **لینک:** https://azure.microsoft.com/en-us/pricing/details/app-service/static/
 
@@ -1388,7 +1517,7 @@
 
 ---
 
-### 62. Sevalla (سایت استاتیک رایگان) ⚠️
+### 67. Sevalla (سایت استاتیک رایگان) ⚠️
 
 **لینک:** https://sevalla.com/pricing/
 
@@ -1415,7 +1544,7 @@
 
 ## بخش ۴: هاست ربات و سرور بازی (۲۰ مورد)
 
-### 63. InjectCloud ✅
+### 68. InjectCloud ✅
 
 **لینک:** https://injectcloud.space/
 
@@ -1438,7 +1567,7 @@
 
 ---
 
-### 64. Silly Development ✅
+### 69. Silly Development ✅
 
 **لینک:** https://sillydev.co.uk/
 
@@ -1464,7 +1593,7 @@
 
 ---
 
-### 65. FadeHost (App Hosting) ✅
+### 70. FadeHost (App Hosting) ✅
 
 **لینک:** http://fadehost.com/docs/app-free-plan
 
@@ -1489,7 +1618,7 @@
 
 ---
 
-### 66. Aternos (سرور ماینکرفت رایگان) ✅
+### 71. Aternos (سرور ماینکرفت رایگان) ✅
 
 **لینک:** https://aternos.org/
 
@@ -1514,7 +1643,7 @@
 
 ---
 
-### 67. Minehut (سرور ماینکرفت رایگان) ✅
+### 72. Minehut (سرور ماینکرفت رایگان) ✅
 
 **لینک:** https://www.minehut.com/
 
@@ -1539,7 +1668,7 @@
 
 ---
 
-### 68. FalixNodes (پلن Free) ✅
+### 73. FalixNodes (پلن Free) ✅
 
 **لینک:** https://falixnodes.net/
 
@@ -1564,7 +1693,7 @@
 
 ---
 
-### 69. bot-hosting.net (پلن Free) ✅
+### 74. bot-hosting.net (پلن Free) ✅
 
 **لینک:** https://bot-hosting.net/
 
@@ -1589,7 +1718,7 @@
 
 ---
 
-### 70. OptikLink (میزبانی رایگان) ✅
+### 75. OptikLink (میزبانی رایگان) ✅
 
 **لینک:** https://optiklink.net/
 
@@ -1614,7 +1743,7 @@
 
 ---
 
-### 71. Discloud (پلن Free) ✅
+### 76. Discloud (پلن Free) ✅
 
 **لینک:** https://discloud.com/plans
 
@@ -1639,7 +1768,7 @@
 
 ---
 
-### 72. Server.pro (آزمایش رایگان) ✅
+### 77. Server.pro (آزمایش رایگان) ✅
 
 **لینک:** https://server.pro/
 
@@ -1664,7 +1793,7 @@
 
 ---
 
-### 73. Altare ⚠️
+### 78. Altare ⚠️
 
 **لینک:** https://console.altare.gg/
 
@@ -1688,7 +1817,7 @@
 
 ---
 
-### 74. Wispbyte ⚠️
+### 79. Wispbyte ⚠️
 
 **لینک:** https://wispbyte.com/
 
@@ -1711,7 +1840,7 @@
 
 ---
 
-### 75. KataBump (OVH فرانسه) ⚠️
+### 80. KataBump (OVH فرانسه) ⚠️
 
 **لینک:** https://katabump.com/
 
@@ -1737,7 +1866,7 @@
 
 ---
 
-### 76. BotKeep (پلن رایگان) ⚠️
+### 81. BotKeep (پلن رایگان) ⚠️
 
 **لینک:** https://botkeep.cloud/
 
@@ -1759,7 +1888,7 @@
 
 ---
 
-### 77. HOKAS ⚠️
+### 82. HOKAS ⚠️
 
 **لینک:** https://hokas.net/free-bot-hosting
 
@@ -1784,7 +1913,7 @@
 
 ---
 
-### 78. Daki Hosting ⚠️
+### 83. Daki Hosting ⚠️
 
 **لینک:** https://daki.cc/products/free-bot-hosting
 
@@ -1809,7 +1938,7 @@
 
 ---
 
-### 79. Pella (پلن Free) ⚠️
+### 84. Pella (پلن Free) ⚠️
 
 **لینک:** https://www.pella.app/
 
@@ -1834,7 +1963,7 @@
 
 ---
 
-### 80. FPS.ms (پلن‌های Free) ⚠️
+### 85. FPS.ms (پلن‌های Free) ⚠️
 
 **لینک:** https://fps.ms/
 
@@ -1859,7 +1988,7 @@
 
 ---
 
-### 81. ~~Nodaroo~~ ❌
+### 86. ~~Nodaroo~~ ❌
 
 **لینک:** https://panel.nodaroo.com/
 
@@ -1880,7 +2009,7 @@
 
 ---
 
-### 82. ~~BotKeep (طرح هالووین ۳ ماهه)~~ ❌
+### 87. ~~BotKeep (طرح هالووین ۳ ماهه)~~ ❌
 
 **لینک:** https://botkeep.cloud/halloween-free
 
@@ -1903,7 +2032,7 @@
 
 ## بخش ۵: محیط توسعه، نوت‌بوک، سندباکس و CI (۲۱ مورد)
 
-### 83. CreateOS Sandbox ✅
+### 88. CreateOS Sandbox ✅
 
 **لینک:** https://createos.sh/app/sandbox
 
@@ -1926,7 +2055,7 @@
 
 ---
 
-### 84. MoLab (marimo Cloud) ✅
+### 89. MoLab (marimo Cloud) ✅
 
 **لینک:** https://molab.marimo.io/
 
@@ -1950,7 +2079,7 @@
 
 ---
 
-### 85. LabEx ✅
+### 90. LabEx ✅
 
 **لینک:** https://labex.io/learn/linux
 
@@ -1974,7 +2103,7 @@
 
 ---
 
-### 86. JetBrains Datalore ✅
+### 91. JetBrains Datalore ✅
 
 **لینک:** https://datalore.jetbrains.com/
 
@@ -1997,7 +2126,7 @@
 
 ---
 
-### 87. GitHub Codespaces ✅
+### 92. GitHub Codespaces ✅
 
 **لینک:** https://github.com/features/codespaces
 
@@ -2022,7 +2151,7 @@
 
 ---
 
-### 88. Google Colab (VPS و GPU) ✅
+### 93. Google Colab (VPS و GPU) ✅
 
 **لینک:** https://colab.research.google.com/
 
@@ -2047,7 +2176,7 @@
 
 ---
 
-### 89. DeepNote ✅
+### 94. DeepNote ✅
 
 **لینک:** https://deepnote.com/
 
@@ -2070,7 +2199,7 @@
 
 ---
 
-### 90. GitHub Actions Ubuntu VPS ✅
+### 95. GitHub Actions Ubuntu VPS ✅
 
 **لینک:** https://github.com/
 
@@ -2094,7 +2223,7 @@
 
 ---
 
-### 91. Daytona ✅
+### 96. Daytona ✅
 
 **لینک:** https://www.daytona.io/
 
@@ -2116,7 +2245,7 @@
 
 ---
 
-### 92. Windows 11 RDP (GitHub Workflow) ✅
+### 97. Windows 11 RDP (GitHub Workflow) ✅
 
 **لینک:** https://github.com/
 
@@ -2140,7 +2269,7 @@
 
 ---
 
-### 93. Kaggle Notebooks (GPU و TPU رایگان) ✅
+### 98. Kaggle Notebooks (GPU و TPU رایگان) ✅
 
 **لینک:** https://www.kaggle.com/docs/notebooks
 
@@ -2165,7 +2294,7 @@
 
 ---
 
-### 94. Lightning AI Studios (پلن Free) ✅
+### 99. Lightning AI Studios (پلن Free) ✅
 
 **لینک:** https://lightning.ai/pricing
 
@@ -2190,7 +2319,7 @@
 
 ---
 
-### 95. CodeSandbox (پلن Build) ✅
+### 100. CodeSandbox (پلن Build) ✅
 
 **لینک:** https://codesandbox.io/pricing
 
@@ -2215,7 +2344,7 @@
 
 ---
 
-### 96. StackBlitz (پلن Personal) ✅
+### 101. StackBlitz (پلن Personal) ✅
 
 **لینک:** https://stackblitz.com/pricing
 
@@ -2240,7 +2369,7 @@
 
 ---
 
-### 97. GitLab CI/CD (پلن Free) ✅
+### 102. GitLab CI/CD (پلن Free) ✅
 
 **لینک:** https://about.gitlab.com/pricing/
 
@@ -2265,7 +2394,7 @@
 
 ---
 
-### 98. CircleCI (پلن Free) ✅
+### 103. CircleCI (پلن Free) ✅
 
 **لینک:** https://circleci.com/pricing/
 
@@ -2290,7 +2419,7 @@
 
 ---
 
-### 99. Google Cloud Shell ✅
+### 104. Google Cloud Shell ✅
 
 **لینک:** https://cloud.google.com/shell/docs/how-cloud-shell-works
 
@@ -2315,7 +2444,7 @@
 
 ---
 
-### 100. Bitbucket Cloud (پلن Free) ✅
+### 105. Bitbucket Cloud (پلن Free) ✅
 
 **لینک:** https://www.atlassian.com/software/bitbucket/pricing
 
@@ -2340,7 +2469,7 @@
 
 ---
 
-### 101. Sandbox0 ⚠️
+### 106. Sandbox0 ⚠️
 
 **لینک:** https://sandbox0.ai/
 
@@ -2363,7 +2492,7 @@
 
 ---
 
-### 102. E2B Sandbox ⚠️
+### 107. E2B Sandbox ⚠️
 
 **لینک:** https://e2b.dev/pricing
 
@@ -2386,7 +2515,7 @@
 
 ---
 
-### 103. Blaxel Sandbox ⚠️
+### 108. Blaxel Sandbox ⚠️
 
 **لینک:** https://blaxel.ai/pricing
 
@@ -2411,7 +2540,7 @@
 
 ## بخش ۶: دیتابیس‌های آنلاین (۲۵ مورد)
 
-### 104. SurrealDB Cloud (Studio) ✅
+### 109. SurrealDB Cloud (Studio) ✅
 
 **لینک:** https://studio.surrealdb.com/
 
@@ -2432,7 +2561,7 @@
 
 ---
 
-### 105. Upstash (Redis) ✅
+### 110. Upstash (Redis) ✅
 
 **لینک:** https://upstash.com/
 
@@ -2453,7 +2582,7 @@
 
 ---
 
-### 106. Neon (PostgreSQL Serverless) ✅
+### 111. Neon (PostgreSQL Serverless) ✅
 
 **لینک:** https://neon.com/
 
@@ -2475,7 +2604,7 @@
 
 ---
 
-### 107. Supabase (پلن رایگان) ✅
+### 112. Supabase (پلن رایگان) ✅
 
 **لینک:** https://supabase.com/
 
@@ -2497,7 +2626,7 @@
 
 ---
 
-### 108. MongoDB Atlas (کلاستر رایگان M0) ✅
+### 113. MongoDB Atlas (کلاستر رایگان M0) ✅
 
 **لینک:** https://www.mongodb.com/cloud/atlas/register
 
@@ -2519,7 +2648,7 @@
 
 ---
 
-### 109. Turso (پلن Free) ✅
+### 114. Turso (پلن Free) ✅
 
 **لینک:** https://turso.tech/
 
@@ -2541,7 +2670,7 @@
 
 ---
 
-### 110. Aiven for PostgreSQL (پلن Free) ✅
+### 115. Aiven for PostgreSQL (پلن Free) ✅
 
 **لینک:** https://aiven.io/free-postgresql-database
 
@@ -2563,7 +2692,7 @@
 
 ---
 
-### 111. TiDB Cloud Starter ✅
+### 116. TiDB Cloud Starter ✅
 
 **لینک:** https://www.pingcap.com/tidb-cloud-starter/
 
@@ -2585,7 +2714,7 @@
 
 ---
 
-### 112. Firebase (پلن Spark) ✅
+### 117. Firebase (پلن Spark) ✅
 
 **لینک:** https://firebase.google.com/
 
@@ -2607,7 +2736,7 @@
 
 ---
 
-### 113. Redis Cloud (پلن Free) ✅
+### 118. Redis Cloud (پلن Free) ✅
 
 **لینک:** https://redis.io/try-free/
 
@@ -2629,7 +2758,7 @@
 
 ---
 
-### 114. Prisma Postgres (پلن Free) ✅
+### 119. Prisma Postgres (پلن Free) ✅
 
 **لینک:** https://www.prisma.io/postgres
 
@@ -2651,7 +2780,7 @@
 
 ---
 
-### 115. Cloudflare D1 ✅
+### 120. Cloudflare D1 ✅
 
 **لینک:** https://developers.cloudflare.com/d1/
 
@@ -2673,7 +2802,7 @@
 
 ---
 
-### 116. Appwrite Cloud (پلن Free) ✅
+### 121. Appwrite Cloud (پلن Free) ✅
 
 **لینک:** https://appwrite.io/
 
@@ -2695,7 +2824,7 @@
 
 ---
 
-### 117. MotherDuck (پلن Lite) ✅
+### 122. MotherDuck (پلن Lite) ✅
 
 **لینک:** https://motherduck.com/product/pricing/
 
@@ -2720,7 +2849,7 @@
 
 ---
 
-### 118. Convex (پلن Free & Starter) ✅
+### 123. Convex (پلن Free & Starter) ✅
 
 **لینک:** https://www.convex.dev/pricing
 
@@ -2745,7 +2874,7 @@
 
 ---
 
-### 119. CockroachDB Cloud (آزمایش ۴۰۰ دلاری) ✅
+### 124. CockroachDB Cloud (آزمایش ۴۰۰ دلاری) ✅
 
 **لینک:** https://www.cockroachlabs.com/pricing/
 
@@ -2770,7 +2899,7 @@
 
 ---
 
-### 120. Neo4j AuraDB Free ✅
+### 125. Neo4j AuraDB Free ✅
 
 **لینک:** https://neo4j.com/pricing/
 
@@ -2795,7 +2924,7 @@
 
 ---
 
-### 121. Qdrant Cloud (Free Tier) ✅
+### 126. Qdrant Cloud (Free Tier) ✅
 
 **لینک:** https://qdrant.tech/pricing/
 
@@ -2820,7 +2949,7 @@
 
 ---
 
-### 122. Pinecone (پلن Starter) ✅
+### 127. Pinecone (پلن Starter) ✅
 
 **لینک:** https://www.pinecone.io/pricing/
 
@@ -2845,7 +2974,7 @@
 
 ---
 
-### 123. Couchbase Capella (پلن Free) ✅
+### 128. Couchbase Capella (پلن Free) ✅
 
 **لینک:** https://www.couchbase.com/pricing/
 
@@ -2870,7 +2999,7 @@
 
 ---
 
-### 124. InfluxDB Cloud Serverless (پلن Free) ✅
+### 129. InfluxDB Cloud Serverless (پلن Free) ✅
 
 **لینک:** https://www.influxdata.com/influxdb-cloud-pricing/
 
@@ -2895,7 +3024,7 @@
 
 ---
 
-### 125. Tiger Data / Timescale (آزمایش ۳۰ روزه) ✅
+### 130. Tiger Data / Timescale (آزمایش ۳۰ روزه) ✅
 
 **لینک:** https://www.tigerdata.com/pricing
 
@@ -2920,7 +3049,7 @@
 
 ---
 
-### 126. ClickHouse Cloud (۳۰۰ دلار آزمایشی) ✅
+### 131. ClickHouse Cloud (۳۰۰ دلار آزمایشی) ✅
 
 **لینک:** https://clickhouse.com/pricing
 
@@ -2945,7 +3074,7 @@
 
 ---
 
-### 127. Zilliz Cloud (پلن Free) ✅
+### 132. Zilliz Cloud (پلن Free) ✅
 
 **لینک:** https://zilliz.com/pricing
 
@@ -2970,7 +3099,7 @@
 
 ---
 
-### 128. Nhost (پلن Starter) ⚠️
+### 133. Nhost (پلن Starter) ⚠️
 
 **لینک:** https://nhost.io/pricing
 
@@ -2997,7 +3126,7 @@
 
 ## بخش ۷: فضای ذخیره‌سازی ابری و CDN (۱۳ مورد)
 
-### 129. Cloudflare R2 ✅
+### 134. Cloudflare R2 ✅
 
 **لینک:** https://www.cloudflare.com/developer-platform/products/r2/
 
@@ -3019,7 +3148,7 @@
 
 ---
 
-### 130. Backblaze B2 Cloud Storage ✅
+### 135. Backblaze B2 Cloud Storage ✅
 
 **لینک:** https://www.backblaze.com/cloud-storage
 
@@ -3041,7 +3170,7 @@
 
 ---
 
-### 131. Storj (آزمایش ۳۰ روزه) ✅
+### 136. Storj (آزمایش ۳۰ روزه) ✅
 
 **لینک:** https://www.storj.io/pricing
 
@@ -3066,7 +3195,7 @@
 
 ---
 
-### 132. Filebase (پلن Free) ✅
+### 137. Filebase (پلن Free) ✅
 
 **لینک:** https://filebase.com/pricing/
 
@@ -3091,7 +3220,7 @@
 
 ---
 
-### 133. Wasabi (آزمایش رایگان) ✅
+### 138. Wasabi (آزمایش رایگان) ✅
 
 **لینک:** https://wasabi.com/free-trial
 
@@ -3116,7 +3245,7 @@
 
 ---
 
-### 134. bunny.net (آزمایش ۱۴ روزه) ✅
+### 139. bunny.net (آزمایش ۱۴ روزه) ✅
 
 **لینک:** https://bunny.net/pricing/
 
@@ -3141,7 +3270,7 @@
 
 ---
 
-### 135. ImageKit (پلن Forever free) ✅
+### 140. ImageKit (پلن Forever free) ✅
 
 **لینک:** https://imagekit.io/plans/
 
@@ -3166,7 +3295,7 @@
 
 ---
 
-### 136. Cloudinary (پلن Free) ✅
+### 141. Cloudinary (پلن Free) ✅
 
 **لینک:** https://cloudinary.com/pricing
 
@@ -3191,7 +3320,7 @@
 
 ---
 
-### 137. Cloudflare (پلن Free: CDN و DNS) ✅
+### 142. Cloudflare (پلن Free: CDN و DNS) ✅
 
 **لینک:** https://www.cloudflare.com/plans/
 
@@ -3216,7 +3345,7 @@
 
 ---
 
-### 138. jsDelivr ✅
+### 143. jsDelivr ✅
 
 **لینک:** https://www.jsdelivr.com/
 
@@ -3241,7 +3370,7 @@
 
 ---
 
-### 139. Pinata (پلن Free) ✅
+### 144. Pinata (پلن Free) ✅
 
 **لینک:** https://pinata.cloud/pricing
 
@@ -3266,7 +3395,7 @@
 
 ---
 
-### 140. pCloud (آفر 500GB) ⚠️
+### 145. pCloud (آفر 500GB) ⚠️
 
 **لینک:** https://landing.pcloud.com/500GB
 
@@ -3287,7 +3416,7 @@
 
 ---
 
-### 141. ~~Upload.am (آفر 100GB + OpenVPN)~~ ❌
+### 146. ~~Upload.am (آفر 100GB + OpenVPN)~~ ❌
 
 **لینک:** https://upload.am/
 
@@ -3310,7 +3439,7 @@
 
 ## بخش ۸: دامنه، ساب‌دامنه، DNS و تونل (۲۶ مورد)
 
-### 142. Yunamo (loc.cc) ✅
+### 147. Yunamo (loc.cc) ✅
 
 **لینک:** https://yunamo.com/
 
@@ -3331,7 +3460,7 @@
 
 ---
 
-### 143. IPv64 ✅
+### 148. IPv64 ✅
 
 **لینک:** https://ipv64.net/
 
@@ -3352,7 +3481,7 @@
 
 ---
 
-### 144. Stackryze ✅
+### 149. Stackryze ✅
 
 **لینک:** https://domain.stackryze.com/
 
@@ -3373,7 +3502,7 @@
 
 ---
 
-### 145. DNSHE ✅
+### 150. DNSHE ✅
 
 **لینک:** https://my.dnshe.com/
 
@@ -3394,7 +3523,7 @@
 
 ---
 
-### 146. Duck DNS ✅
+### 151. Duck DNS ✅
 
 **لینک:** https://www.duckdns.org/
 
@@ -3416,7 +3545,7 @@
 
 ---
 
-### 147. deSEC ✅
+### 152. deSEC ✅
 
 **لینک:** https://desec.io/
 
@@ -3438,7 +3567,7 @@
 
 ---
 
-### 148. FreeDNS (afraid.org) ✅
+### 153. FreeDNS (afraid.org) ✅
 
 **لینک:** https://freedns.afraid.org/
 
@@ -3460,7 +3589,7 @@
 
 ---
 
-### 149. EU.org ✅
+### 154. EU.org ✅
 
 **لینک:** https://nic.eu.org/
 
@@ -3482,7 +3611,7 @@
 
 ---
 
-### 150. Dynu Dynamic DNS ✅
+### 155. Dynu Dynamic DNS ✅
 
 **لینک:** https://www.dynu.com/
 
@@ -3504,7 +3633,7 @@
 
 ---
 
-### 151. ClouDNS (پلن Free DNS) ✅
+### 156. ClouDNS (پلن Free DNS) ✅
 
 **لینک:** https://www.cloudns.net/
 
@@ -3526,7 +3655,7 @@
 
 ---
 
-### 152. Hurricane Electric Free DNS ✅
+### 157. Hurricane Electric Free DNS ✅
 
 **لینک:** https://dns.he.net/
 
@@ -3548,7 +3677,7 @@
 
 ---
 
-### 153. No-IP Free Dynamic DNS ✅
+### 158. No-IP Free Dynamic DNS ✅
 
 **لینک:** https://www.noip.com/free
 
@@ -3570,7 +3699,7 @@
 
 ---
 
-### 154. Cloudflare Tunnel ✅
+### 159. Cloudflare Tunnel ✅
 
 **لینک:** https://developers.cloudflare.com/tunnel/
 
@@ -3595,7 +3724,7 @@
 
 ---
 
-### 155. ngrok (پلن Free) ✅
+### 160. ngrok (پلن Free) ✅
 
 **لینک:** https://ngrok.com/pricing
 
@@ -3620,7 +3749,7 @@
 
 ---
 
-### 156. Tailscale (پلن Personal) ✅
+### 161. Tailscale (پلن Personal) ✅
 
 **لینک:** https://tailscale.com/pricing
 
@@ -3645,7 +3774,7 @@
 
 ---
 
-### 157. Pinggy (پلن Free) ✅
+### 162. Pinggy (پلن Free) ✅
 
 **لینک:** https://pinggy.io/
 
@@ -3670,7 +3799,7 @@
 
 ---
 
-### 158. localtunnel ✅
+### 163. localtunnel ✅
 
 **لینک:** https://localtunnel.github.io/www/
 
@@ -3695,7 +3824,7 @@
 
 ---
 
-### 159. zrok (پلن Free) ✅
+### 164. zrok (پلن Free) ✅
 
 **لینک:** https://zrok.io/pricing/
 
@@ -3720,7 +3849,7 @@
 
 ---
 
-### 160. localhost.run ✅
+### 165. localhost.run ✅
 
 **لینک:** https://localhost.run/
 
@@ -3745,7 +3874,7 @@
 
 ---
 
-### 161. playit.gg ✅
+### 166. playit.gg ✅
 
 **لینک:** https://playit.gg/
 
@@ -3770,7 +3899,7 @@
 
 ---
 
-### 162. nip.io (DNS وایلدکارت) ✅
+### 167. nip.io (DNS وایلدکارت) ✅
 
 **لینک:** https://nip.io/
 
@@ -3795,7 +3924,7 @@
 
 ---
 
-### 163. is-a.dev ✅
+### 168. is-a.dev ✅
 
 **لینک:** https://www.is-a.dev/
 
@@ -3820,7 +3949,7 @@
 
 ---
 
-### 164. JS.ORG ✅
+### 169. JS.ORG ✅
 
 **لینک:** https://js.org/
 
@@ -3845,7 +3974,7 @@
 
 ---
 
-### 165. دامنه .pp.ua ✅
+### 170. دامنه .pp.ua ✅
 
 **لینک:** https://pp.ua/
 
@@ -3870,7 +3999,7 @@
 
 ---
 
-### 166. DigitalPlat FreeDomain ✅
+### 171. DigitalPlat FreeDomain ✅
 
 **لینک:** https://domain.digitalplat.org/
 
@@ -3895,7 +4024,7 @@
 
 ---
 
-### 167. ~~Indo.domains~~ ❌
+### 172. ~~Indo.domains~~ ❌
 
 **لینک:** https://indo.domains/
 
@@ -3918,7 +4047,7 @@
 
 ## بخش ۹: مرورگرهای ابری با IP تمیز (۵ مورد)
 
-### 168. Browser-Use Cloud ✅
+### 173. Browser-Use Cloud ✅
 
 **لینک:** https://cloud.browser-use.com/
 
@@ -3939,7 +4068,7 @@
 
 ---
 
-### 169. Browsa.io ✅
+### 174. Browsa.io ✅
 
 **لینک:** https://app.browsa.io/
 
@@ -3960,7 +4089,7 @@
 
 ---
 
-### 170. Browser.lol ✅
+### 175. Browser.lol ✅
 
 **لینک:** https://browser.lol/en/create
 
@@ -3981,7 +4110,7 @@
 
 ---
 
-### 171. Notte.cc ✅
+### 176. Notte.cc ✅
 
 **لینک:** https://console.notte.cc/
 
@@ -4002,7 +4131,7 @@
 
 ---
 
-### 172. OnKernel ✅
+### 177. OnKernel ✅
 
 **لینک:** https://dashboard.onkernel.com/
 
@@ -4025,7 +4154,7 @@
 
 ## بخش ۱۰: پروکسی و اشتراک آماده (VPS نیستند) (۲ مورد)
 
-### 173. Fugui (اشتراک آماده V2Ray) ✅
+### 178. Fugui (اشتراک آماده V2Ray) ✅
 
 **لینک:** https://login520.fugui.lol/
 
@@ -4047,7 +4176,7 @@
 
 ---
 
-### 174. TrueProxies (پروکسی آزمایشی) ✅
+### 179. TrueProxies (پروکسی آزمایشی) ✅
 
 **لینک:** https://trueproxies.com/free-trial/
 
