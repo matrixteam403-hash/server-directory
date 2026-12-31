@@ -4,7 +4,7 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-EXPECTED_ENTRIES = 185
+EXPECTED_ENTRIES = 197
 GROUP_COUNT = 10
 CARD_VALUES = {"لازم است": "yes", "لازم نیست": "no", "نامشخص": "unknown"}
 OFFER_VALUES = {"همیشه رایگان": "free", "اعتبار یا آزمایشی": "credit"}

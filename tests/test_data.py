@@ -48,8 +48,8 @@ class Tests(unittest.TestCase):
 
     def test_structure(self):
         data = self.data
-        self.assertEqual(len(data), 185)
-        self.assertEqual(sorted(x["id"] for x in data), list(range(1, 186)))
+        self.assertEqual(len(data), 197)
+        self.assertEqual(sorted(x["id"] for x in data), list(range(1, 198)))
         self.assertEqual({x["group"] for x in data}, set(range(1, 11)))
         self.assertTrue({x["status"] for x in data} <= {"active", "conditional", "inactive"})
         for x in data:
@@ -121,7 +121,7 @@ class Tests(unittest.TestCase):
             self.assertIn(needle, self.index)
 
     def test_english_complete(self):
-        self.assertEqual(set(self.english), {str(i) for i in range(1, 186)})
+        self.assertEqual(set(self.english), {str(i) for i in range(1, 198)})
         for x in self.data:
             source = self.english[str(x["id"])]
             self.assertEqual(set(x["en"]), {"name", "description", "limits", "solutions"})
@@ -180,11 +180,12 @@ class Tests(unittest.TestCase):
         )
 
     def test_sort_options(self):
-        self.assertIn("const SORTS=['default','name','status','group','newest'];", self.index)
+        self.assertIn("const SORTS=['default','name','status','group','newest','nocard'];", self.index)
         self.assertIn("params.set('sort',sortBy)", self.index)
         self.assertIn("if(so&&SORTS.includes(so))sortBy=so;", self.index)
         values = re.findall(r'<option value="([^"]+)" data-i18n="sort', self.index)
-        self.assertEqual(values, ["default", "name", "status", "group", "newest"])
+        self.assertEqual(values, ["default", "name", "status", "group", "newest", "nocard"])
+        self.assertIn("const CARD_RANK={no:0,unknown:1,yes:2};", self.index)
         self.assertIn("active:0,conditional:1,inactive:2", self.index.replace(" ", ""))
 
     def test_page_shell_and_assets(self):
@@ -231,6 +232,38 @@ class Tests(unittest.TestCase):
         self.assertEqual(fa_keys, en_keys, "FA and EN dictionaries must have the same keys")
         missing = parser.i18n_keys - fa_keys
         self.assertFalse(missing, f"Missing I18N keys: {sorted(missing)}")
+
+    def test_heavy_batch_2026_12_31(self):
+        by_name = {x["en"]["name"]: x for x in self.data}
+        added = ("AwardSpace (Free hosting)", "Byet Host (Free hosting)", "dynv6 (Free dynamic DNS)",
+                 "SingleStore Helios (Free Shared cluster)", "Nile (Free Postgres plan)", "Codemagic (free build minutes)",
+                 "Buildkite (Free plan)", "Azure Pipelines (free CI/CD job)", "AppVeyor (Open-source free plan)",
+                 "mybinder.org (free Jupyter sessions)", "Koofr (10 GB free)", "LuaDNS (Free plan)",
+                 "Tunnelmole (Free tunnels)", "LocalXpose (Starter plan)", "Azure App Service (Free F1 plan)")
+        for name in added:
+            self.assertIn(name, by_name)
+            x = by_name[name]
+            self.assertEqual(x.get("addedAt"), "2026-12-31", name)
+            self.assertTrue(x["url"].startswith("https://"), name)
+            self.assertIn("Source: https://", x["en"]["description"], name)
+        # removed: expired campaign, duplicate moved to Sevalla, registrar whose free offer ended
+        urls = {x["url"] for x in self.data}
+        for gone in ("https://botkeep.cloud/halloween-free", "https://kinsta.com/static-site-hosting/", "https://indo.domains/"):
+            self.assertNotIn(gone, urls)
+        # card facts verified on official pages
+        self.assertEqual(by_name["Cloudflare R2"]["card"], "yes")
+        self.assertEqual(by_name["Google Cloud Free Tier (Compute Engine e2-micro)"]["card"], "yes")
+        fly = by_name["Fly.io (Free plan)"]
+        self.assertEqual((fly["card"], fly["offer"]), ("yes", "free"))
+        self.assertEqual(by_name["Upload.am (25 GB free)"]["status"], "active")
+
+    def test_hide_inactive_and_expand_all_ui(self):
+        for needle in ('id="live-chip"', 'data-i18n="hideInactiveChip"', "params.set('live','1')",
+                       "if(params.get('live')==='1')live=true;", "(!l||x.status!=='inactive')",
+                       'id="expand-all"', "function syncExpandAll()", 'data-clear="live"'):
+            self.assertIn(needle, self.index)
+        # every filter reset also clears the hide-inactive toggle
+        self.assertEqual(self.template.count("live=false;searchEl.value=''"), 3)
 
 
 if __name__ == "__main__":

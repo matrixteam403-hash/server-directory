@@ -372,10 +372,10 @@
     "solutions": "- Good for blogs, personal pages, and simple portfolios.\n- Use the official Neocities CLI or API to automate uploads."
   },
   "63": {
-    "name": "Kinsta Static Site Hosting",
-    "description": "Free static site hosting built from a Git repository and served from 260+ edge locations. Per the official page, the $0 plan includes 100 static sites, 600 build minutes per month, 100 GB of bandwidth per month per account, and a 1 GB size limit per site. Source: https://kinsta.com/static-site-hosting/",
-    "limits": "- Static sites only, with no backend; each site gets 1 concurrent build.\n- Per the official page, billing scales when a site exceeds the limits, so watch your usage.",
-    "solutions": "- Good for Next.js static exports, Hugo, Astro, and documentation sites.\n- Compress images and large files to stay within the 100 GB bandwidth limit."
+    "name": "AwardSpace (Free hosting)",
+    "description": "Free-forever shared PHP and MySQL web hosting. Per the official free hosting page it needs no credit card and shows no ads, and includes 1 domain plus 3 subdomains (up to 4 sites sharing one database), a one-click installer for WordPress, Joomla and Grav, email on your domain and up to 5 GB of monthly traffic. Source: https://www.awardspace.com/free-hosting/",
+    "limits": "- Monthly traffic is capped at 5 GB and all sites share a single MySQL database.\n- Shared PHP hosting only: no SSH, Node.js or always-on apps and bots.",
+    "solutions": "- Good for a personal site, a WordPress blog or a low-traffic landing page.\n- Compress images or put a free CDN in front to stay under the 5 GB cap."
   },
   "64": {
     "name": "DigitalOcean App Platform (free static sites)",
@@ -397,7 +397,7 @@
   },
   "67": {
     "name": "Sevalla (free static sites)",
-    "description": "Kinsta's hosting platform for apps, databases and static sites. Per the official pricing page, static site hosting is free: up to 100 sites, 100 GB bandwidth, 600 build minutes and 1 GB per site on 260+ edge locations. New users also get $20 of credit for one month for apps and databases. Source: https://sevalla.com/pricing/",
+    "description": "Kinsta's hosting platform for apps, databases and static sites. Per the official pricing page, static site hosting is free: up to 100 sites, 100 GB bandwidth, 600 build minutes and 1 GB per site on 260+ edge locations. New users also get $20 of credit for one month for apps and databases. The old Kinsta Static Site Hosting page (kinsta.com/static-site-hosting) now redirects to this Sevalla service. Source: https://sevalla.com/pricing/",
     "limits": "- The official FAQ says a card on file is required to verify identity.\n- Apps and databases are paid after the $20 credit; static hosting follows a fair use policy.",
     "solutions": "- Use the $20 credit only to test dynamic apps.\n- Connect static sites straight from Git with auto-deploys."
   },
@@ -516,10 +516,10 @@
     "solutions": "- Use active free alternatives such as Altare, Wasmer, InjectCloud, Wispbyte or Silly Development."
   },
   "87": {
-    "name": "BotKeep (3-Month Halloween Plan)",
-    "description": "A seasonal Halloween campaign that offered 3 months of free service plus 3 free VPS servers for Telegram bots and VPN panels (Node.js).",
-    "limits": "- Crossed out and finished: this campaign has ended completely and its free link is disabled.",
-    "solutions": "- There is no way to activate this offer anymore; check the main page https://botkeep.cloud/ for possible future campaigns, or use active alternatives such as Nodaroo, Altare, Wasmer, or InjectCloud."
+    "name": "Byet Host (Free hosting)",
+    "description": "Free PHP and MySQL web hosting. Per the official page the free plan has 5 GB of NVMe storage, no monthly bandwidth meter (terms of service still apply), PHP 8.4 with a 7.4 to 8.5 version selector, MySQL 8 databases, free SSL, FTP access, 400+ Softaculous one-click apps and your own domain or a free subdomain, with no forced ads and no expiry date. Source: https://byet.host/free-hosting",
+    "limits": "- Shared hosting: the page itself says CPU time, memory, process and file-count limits are usually hit before bandwidth.\n- No SSH, Node.js or always-on bots; it suits PHP sites only.",
+    "solutions": "- Use the Softaculous installer for WordPress, a forum or a small PHP site.\n- Stay on PHP 8.4; per the official page 7.4 and 8.1 no longer get security fixes."
   },
   "88": {
     "name": "CreateOS Sandbox",
@@ -799,8 +799,8 @@
   },
   "134": {
     "name": "Cloudflare R2",
-    "description": "S3-compatible object storage. Per the official pricing page, the monthly free tier includes 10 GB-month of storage, 1 million Class A operations, and 10 million Class B operations, and egress to the Internet is free for every storage class. Source: https://developers.cloudflare.com/r2/pricing/",
-    "limits": "- The free tier applies to Standard storage only, not Infrequent Access.\n- R2 has to be enabled in the Cloudflare dashboard and may require a payment method on file; usage beyond the free tier is billed.",
+    "description": "S3-compatible object storage. Per the official pricing page, the monthly free tier includes 10 GB-month of storage, 1 million Class A operations, and 10 million Class B operations, and egress to the Internet is free for every storage class. Per the same page, Standard storage for new subscriptions rises from $0.015 to $0.0185 per GB-month from January 1, 2027 (the free allowance is unchanged). Source: https://developers.cloudflare.com/r2/pricing/",
+    "limits": "- The free tier applies to Standard storage only, not Infrequent Access.\n- Per the official docs R2 needs an R2 subscription added through the dashboard checkout, and Cloudflare billing docs say a primary payment method (card or PayPal) is required to purchase any product or subscription, so a payment method is needed even for the free allowance. Usage beyond the free tier is billed.",
     "solutions": "- Good for serving large site files (with Cloudflare Pages or Workers) and for backups.\n- Connect with S3 tools such as rclone or the aws CLI."
   },
   "135": {
@@ -870,10 +870,10 @@
     "solutions": "- Start from the official landing page linked here and confirm the offer in your account panel before uploading critical files."
   },
   "146": {
-    "name": "Upload.am (100 GB + OpenVPN Offer)",
-    "description": "Cloud storage service that offered up to 100 GB free storage plus an API Key for bots and an OpenVPN config using voucher code WINNINGPC (in the Billing section).",
-    "limits": "- Crossed out and finished: this promotional offer has expired and is no longer active.",
-    "solutions": "- There is no way to activate the old voucher; use alternative cloud storage or database services."
+    "name": "Upload.am (25 GB free)",
+    "description": "Cloud storage and file sharing from Leads.am (Armenia). Per the official site a free account starts with 25 GB and needs no card, with password-protected links, Windows and Android apps, WebDAV and rclone access and an upload API. The old 100 GB voucher and OpenVPN offer is no longer active, and per the site the VPN is only in paid plans. Source: https://upload.am/",
+    "limits": "- The old voucher offer (100 GB plus OpenVPN) has expired and the VPN is not part of the free plan.\n- File storage, not a server or S3-compatible object storage.",
+    "solutions": "- For automatic server backups, connect it over WebDAV or rclone.\n- Encrypt sensitive files before uploading or use its client-side encryption."
   },
   "147": {
     "name": "Yunamo (loc.cc)",
@@ -1026,10 +1026,10 @@
     "solutions": "- Delegate to Cloudflare and use Cloudflare Tunnel or Pages.\n- Keep a backup domain for important services."
   },
   "172": {
-    "name": "Indo.domains",
-    "description": "Offers three free 1-year subdomains on the my.id, web.id, and biz.id extensions.",
-    "limits": "- Crossed out and finished: this offer has expired and is no longer free.",
-    "solutions": "- Use active services instead, such as Yunamo (loc.cc), IPv64, Stackryze, or DNSHE."
+    "name": "dynv6 (Free dynamic DNS)",
+    "description": "Free dynamic DNS for IPv4 and IPv6 addresses, run by Digineo GmbH. Per the official site it is free for everyone: pick a free hostname or delegate your own domain, then update records through the REST API, Update API, DynDNS API, SSH with public-key auth or TSIG keys; webhooks are supported too. Source: https://dynv6.com/",
+    "limits": "- Per the official site there is no enterprise-grade DDoS protection or SLA, and it is not meant for critical services.\n- DNS only, no hosting or tunnel; you still need an open router port or a public IPv6 to reach a host from outside.",
+    "solutions": "- For a home server with a changing IP, set up your router DynDNS client or a cron script with its API token.\n- Keep a second DNS provider in mind for anything important."
   },
   "173": {
     "name": "Browser-Use Cloud",
@@ -1092,8 +1092,8 @@
     "solutions": "- Good for Telegram bots using webhooks and light APIs; keep persistent data in a separate database or storage.\n- Turn on the HTTP health probe in the Scaling tab so the first request after waking does not error."
   },
   "183": {
-    "name": "Fly.io (Free Plan)",
-    "description": "A platform for running containers and Machines. Per the official docs, new accounts start on the Free plan: a one-time $1 credit with no card (valid 7 days), and $5 of free usage every month after adding a card, covering Machines, volumes, bandwidth and one Developer-plan Managed Postgres cluster. Limits: up to 3 Machines and volumes up to 5 GB each. Source: https://docs.fly.io/about/free-plan",
+    "name": "Fly.io (Free plan)",
+    "description": "A platform for running containers and Machines. Per the official docs, new accounts start on the Free plan: a one-time $1 credit with no card (valid 7 days), and $5 of free usage every month after adding a card, covering Machines, volumes, bandwidth and one Developer-plan Managed Postgres cluster. Limits: up to 3 Machines and volumes up to 5 GB each. The official pricing page also states the Free plan \"includes $5 of usage\" and that a \"card is required for the monthly $5\". Sources: https://docs.fly.io/about/free-plan and https://fly.io/pricing/",
     "limits": "- Without a card you only get $1 for 7 days and each Machine is stopped after 5 minutes of continuous runtime.\n- If usage passes $5 the organization moves to Developer and the whole month is billed at standard rates; dedicated IPv4 and extensions are not on the Free plan.",
     "solutions": "- For light bots use fly deploy --ha=false so a single Machine per app fits up to 3 apps.\n- Track usage on the Billing page and take the email alert at $1 remaining seriously."
   },
@@ -1108,5 +1108,77 @@
     "description": "Sandboxed code execution platform for AI agents with MCP and a REST API. Per the official pricing page, the Free plan is $0 forever with no credit card: 1,000 credits a month (one credit is one execution of up to 60 seconds with 1 CPU and 1 GiB RAM), 5 concurrent runs, 1 custom OCI image and 10 GB of managed storage.",
     "limits": "- Each execution is capped at 60 seconds with 1 CPU and 1 GiB RAM; longer runs consume more credits.\n- When the 1,000 monthly credits run out, executions pause until the rolling 30-day cycle resets; this is not an always-on server or VPS.",
     "solutions": "- Use it for short agent code runs and light scripts, and watch credit usage in the console.\n- Split long jobs into chunks under 60 seconds so each run costs exactly 1 credit."
+  },
+  "186": {
+    "name": "SingleStore Helios (Free Shared cluster)",
+    "description": "Distributed SQL database (MySQL wire-compatible) for transactional and analytical workloads. Per the official pricing page, the Shared edition for evaluation, development and non-production testing includes 1 free cluster with all SQL features and monitoring, and sign-up needs no credit card; Standard clusters start with $500 in free credits. Source: https://www.singlestore.com/pricing/",
+    "limits": "- The free Shared cluster is for development and testing with self-support only; production belongs on Standard.\n- Per the official FAQ, Standard clusters are suspended when the $500 credit runs out until you add a payment method.",
+    "solutions": "- Use the Shared cluster to prototype apps that need both SQL and vector search.\n- Connect with any MySQL driver or the official SingleStore client libraries."
+  },
+  "187": {
+    "name": "Nile (Free Postgres plan)",
+    "description": "Serverless Postgres built for multi-tenant SaaS apps. Per the official pricing page the $0 Free plan has \"no pauses, always available\": unlimited databases and tenants, 50 million query tokens a month, 1 GB of storage, 500 connections, connection pooling and built-in auth; the official FAQ says free databases never pause and have no cold start. Source: https://www.thenile.dev/pricing",
+    "limits": "- The 1 GB storage and 50 million query tokens apply to the whole workspace; extra usage is billed at the listed rates.\n- No SLA, backups or branching on Free, and a single region only.",
+    "solutions": "- For small SaaS apps where each customer needs isolated data, use its built-in tenant databases.\n- Per the FAQ you are warned at 70% of a limit; clean up data before you reach it."
+  },
+  "188": {
+    "name": "Codemagic (free build minutes)",
+    "description": "CI/CD service for mobile apps (Flutter, React Native, native iOS and Android and more). Per the official pricing page the single-user plan for individuals includes unlimited apps and 250 free macOS M2 build minutes every month (refilled monthly), with at most 1 parallel build and community support. Source: https://codemagic.io/pricing/",
+    "limits": "- Only 250 minutes a month and 1 concurrent build; beyond that you pay per minute (about $0.095 a minute for Mac mini M2).\n- The free plan is single-user and not meant for teams.",
+    "solutions": "- Build iOS apps on its M2 machines without owning a Mac, and trigger automatic builds only on your main branch to save minutes.\n- Turn on dependency caching to keep each build short."
+  },
+  "189": {
+    "name": "Buildkite (Free plan)",
+    "description": "CI/CD platform with self-hosted and hosted agents. Per the official pricing page the $0 Free plan is for solo developers and small teams with no credit card required: up to 10 concurrent jobs on self-hosted agents, up to 5 active users, 30-day build and artifact retention, 50 GB of artifact storage a month and up to 2,000 Linux hosted-agent vCPU minutes a month (Small size only). Sign-up starts with a 30-day all-access trial. Source: https://buildkite.com/pricing/",
+    "limits": "- Free hosted agents are Linux AMD64 Small only, up to 2,000 vCPU minutes a month; hosted Mac and Windows agents are not on Free.\n- Builds are deleted after 30 days and only 5 active users are allowed.",
+    "solutions": "- For unlimited build time, run the Buildkite agent on your own server or VPS (up to 10 concurrent jobs).\n- Keep the pipeline in a YAML file in the repository so it is versioned with Git."
+  },
+  "190": {
+    "name": "Azure Pipelines (free CI/CD job)",
+    "description": "Microsoft CI/CD service in Azure DevOps for any language and platform (Linux, Windows and macOS). Per the official pricing page each organization gets 1 Microsoft-hosted job with 1,800 minutes a month and 1 self-hosted job with unlimited minutes for free, plus 2 GiB of Azure Artifacts; the official FAQ says no credit card is needed to start with Azure DevOps. Source: https://azure.microsoft.com/en-us/pricing/details/devops/azure-devops-services/",
+    "limits": "- The hosted allowance is 1 concurrent job and 1,800 minutes a month; each extra hosted job costs $40 a month.\n- A card is only needed when you buy more services or users; watch usage in the organization billing settings.",
+    "solutions": "- For unlimited minutes, install a self-hosted agent on your own VPS or computer.\n- Define the pipeline with an azure-pipelines.yml file in a GitHub or Azure Repos repository."
+  },
+  "191": {
+    "name": "AppVeyor (Open-source free plan)",
+    "description": "Hosted CI/CD service with a Windows focus (plus Linux and macOS). Per the official pricing page the Open-source plan is free: unlimited public projects, 1 concurrent job, 5 self-hosted jobs and community support. Source: https://www.appveyor.com/pricing/",
+    "limits": "- The free plan covers public repositories only; private projects need a paid plan (from $29 a month).\n- Only 1 concurrent job, so back-to-back builds wait in a queue.",
+    "solutions": "- Use it next to GitHub Actions to test and build Windows artifacts for open-source projects (for example .NET or C++ apps).\n- Keep the configuration in an appveyor.yml file in the repository."
+  },
+  "192": {
+    "name": "mybinder.org (free Jupyter sessions)",
+    "description": "Free public service that turns any Git repository (for example on GitHub) into a ready-to-run Jupyter or RStudio environment. Per the official user guidelines it is free and needs no login or account; each session gets at least 1 GB and at most 2 GB of RAM, shuts down after 10 minutes of inactivity and lasts up to about six hours. Source: https://mybinder.readthedocs.io/en/latest/about/user-guidelines.html",
+    "limits": "- No persistent storage: everything is wiped when the session ends, and you must never put passwords, API keys or sensitive data in the repository.\n- Going over 2 GB of RAM restarts the kernel and each repository allows at most 100 concurrent users; it is not a VPS or an always-on server.",
+    "solutions": "- To share a teaching notebook or reproduce a paper, add requirements.txt or environment.yml to the repository and create a Binder link.\n- Download your outputs before the session closes."
+  },
+  "193": {
+    "name": "Koofr (10 GB free)",
+    "description": "European (Slovenian) cloud storage with desktop and mobile apps. Per the official pricing page the Free plan includes 10 GB free forever with unlimited file size, automatic mobile media backup, two-way sync and file versioning, and sign-up needs no credit card. Source: https://koofr.eu/pricing/",
+    "limits": "- Only 10 GB, not enough for large backups.\n- File storage, not S3-compatible object storage or web hosting.",
+    "solutions": "- Connect it to your server or backup script with rclone or WebDAV.\n- Keep a second backup of important files with another provider."
+  },
+  "194": {
+    "name": "LuaDNS (Free plan)",
+    "description": "Anycast DNS hosting where records can be managed through Git or an API. Per the official pricing page the Free plan includes 3 domains, 30 records, a 5-minute minimum TTL, dynamic DNS, DNSSEC and API access. Source: https://www.luadns.com/pricing.html",
+    "limits": "- Only 3 domains and 30 records in total, with a 5-minute minimum TTL.\n- Health checks and vanity name servers are not on the free plan.",
+    "solutions": "- Keep zone files in a Git repository so every push updates the records.\n- Point the domain name servers to LuaDNS at your registrar."
+  },
+  "195": {
+    "name": "Tunnelmole (Free tunnels)",
+    "description": "Open-source tunnel tool that gives a local HTTP server a public HTTPS URL. Per the official pricing page the Free plan works without sign-up (npx tunnelmole 3000) and includes 5 concurrent tunnels, 10 tunnels per hour, a random tunnelmole.net subdomain and a 12-hour timeout per tunnel. Source: https://tunnelmole.com/pricing",
+    "limits": "- Each tunnel expires after 12 hours and there is no reserved subdomain on Free.\n- Per the official FAQ it supports HTTP(S) only: no TCP/UDP, user WebSockets or Minecraft servers.",
+    "solutions": "- Good for testing webhooks or briefly showing a local site to someone.\n- The server side is open source (AGPLv3), so you can self-host it on your own VPS if needed."
+  },
+  "196": {
+    "name": "LocalXpose (Starter plan)",
+    "description": "Reverse tunnel service for publishing a local service on the internet. Per the official pricing page the $0 Starter plan needs no credit card and includes 2 active HTTP/HTTPS tunnels with SSL/TLS encryption and unique subdomains. Source: https://localxpose.io/pricing",
+    "limits": "- Per the official page the free plan has time limits and shows visitors an interstitial warning page.\n- TCP/UDP tunnels and custom domains or subdomains are Pro only.",
+    "solutions": "- Enough for a quick webhook or local app test; for bots or APIs that cannot handle the warning page, choose another tunnel such as Cloudflare Tunnel.\n- Get the client from the official download page."
+  },
+  "197": {
+    "name": "Azure App Service (Free F1 plan)",
+    "description": "Microsoft managed PaaS for web apps and APIs (Node.js, Python, .NET, Java, PHP). Per the official pricing page the Free F1 plan has a shared core with 60 CPU minutes a day, 1 GB of RAM and 1 GB of storage, and is meant for trials and learning. Source: https://azure.microsoft.com/en-us/pricing/details/app-service/linux/",
+    "limits": "- Per the official page the free plan has no SLA and production use is not supported; CPU is capped at 60 minutes a day.\n- It needs an Azure account, and per the Azure account FAQ sign-up asks for a phone number and a non-prepaid credit or debit card.",
+    "solutions": "- When you create the App Service plan, pick exactly the Free F1 tier so nothing is billed.\n- Good for a low-traffic API or a learning demo; move CPU-heavy work elsewhere."
   }
 }

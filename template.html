@@ -1179,6 +1179,10 @@ html[data-theme=light] .sort{background-image:url("data:image/svg+xml,%3Csvg xml
 .toolbar{margin-top:22px}
 .chip-card svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .chip-card{display:inline-flex;align-items:center;gap:6px}
+.expand-all[data-state="open"] svg{transform:rotate(180deg)}
+.expand-all svg{transition:transform .2s ease}
+@media(prefers-reduced-motion:reduce){.expand-all svg{transition:none}}
+@media(max-width:400px){.results-actions{gap:6px}.results-actions .share{padding-inline:9px}}
 .cat-nav{position:sticky;top:var(--head-h);z-index:15;margin:16px calc(var(--gutter) * -1) 0;padding:8px var(--gutter);background:var(--header-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .cat-nav .filters{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 1px}
 .cat-nav .filters::-webkit-scrollbar{display:none}
@@ -1357,6 +1361,7 @@ html[data-theme=light] .tag.tag-offer-credit{color:#2449a8;background:rgba(36,73
       <div class="filter-row">
         <span class="filter-label" data-i18n="filterStatusLabel">وضعیت طبق منبع:</span>
         <div class="filters" id="statuses" role="group" aria-label="فیلتر بر اساس وضعیت" data-i18n-aria="filterStatus"></div>
+        <button class="chip chip-card chip-live" id="live-chip" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/><path d="M4 4l16 16"/></svg><span data-i18n="hideInactiveChip">پنهان کردن غیرفعال‌ها</span><span class="chip-count"></span></button>
         <button class="chip chip-fav" id="fav-chip" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 17.3-6.2 3.6 1.6-7-5.4-4.7 7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg><span data-i18n="favsChip">نشان‌شده‌ها</span><span class="chip-count"></span></button>
       </div>
     </div>
@@ -1374,8 +1379,10 @@ html[data-theme=light] .tag.tag-offer-credit{color:#2449a8;background:rgba(36,73
             <option value="status" data-i18n="sortStatus">وضعیت</option>
             <option value="group" data-i18n="sortGroup">گروه</option>
             <option value="newest" data-i18n="sortNewest">تازه‌ترین</option>
+            <option value="nocard" data-i18n="sortNoCard">بدون کارت اول</option>
           </select>
         </label>
+        <button class="share expand-all" id="expand-all" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 8 5 5 5-5M7 13l5 5 5-5"/></svg><span class="expand-text" data-i18n="expandAll">باز کردن همه</span></button>
         <button class="share" id="share" type="button" data-i18n-aria="shareView" aria-label="اشتراک‌گذاری این نما"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span class="share-text" data-i18n="shareView">اشتراک‌گذاری</span></button>
         <button class="reset" id="reset" type="button" hidden data-i18n="resetFilters">حذف فیلترها</button>
       </div>
@@ -1497,6 +1504,13 @@ const I18N={
     offerFree:'همیشه رایگان',
     offerCredit:'اعتبار یا آزمایشی',
     noCardChip:'بدون نیاز به کارت',
+    hideInactiveChip:'پنهان کردن غیرفعال‌ها',
+    activeLive:'غیرفعال‌ها:',
+    activeLiveValue:'پنهان',
+    clearLive:'نمایش دوباره‌ی سرویس‌های غیرفعال',
+    sortNoCard:'بدون کارت اول',
+    expandAll:'باز کردن همه',
+    collapseAll:'بستن همه',
     tagNoCard:'بدون کارت',
     tagCard:'نیاز به کارت',
     tagFree:'همیشه رایگان',
@@ -1645,6 +1659,13 @@ const I18N={
     offerFree:'Always free',
     offerCredit:'Credits or trial',
     noCardChip:'No card needed',
+    hideInactiveChip:'Hide inactive',
+    activeLive:'Inactive:',
+    activeLiveValue:'hidden',
+    clearLive:'Show inactive services again',
+    sortNoCard:'No card first',
+    expandAll:'Expand all',
+    collapseAll:'Collapse all',
     tagNoCard:'No card',
     tagCard:'Card required',
     tagFree:'Always free',
@@ -1779,12 +1800,12 @@ const localized=x=>{
 const groupLabel=id=>{const g=GROUPS.find(item=>item.id===Number(id));return g?g[lang]:''};
 const statusLabel=s=>(STATUS_LABELS[lang]&&STATUS_LABELS[lang][s])||s;
 const searchEl=$('#search'),gridEl=$('#grid'),groupsEl=$('#groups'),statusesEl=$('#statuses'),countEl=$('#count'),resetEl=$('#reset'),clearEl=$('#search-clear'),activeEl=$('#active-filters');
-let lang='fa',group='all',status='all',query='',sortBy='default',favOnly=false,card='all',offer='all';
-const offersEl=$('#offers'),cardChip=$('#card-chip'),picksEl=$('#picks');
+let lang='fa',group='all',status='all',query='',sortBy='default',favOnly=false,card='all',offer='all',live=false;
+const offersEl=$('#offers'),cardChip=$('#card-chip'),liveChip=$('#live-chip'),expandEl=$('#expand-all'),picksEl=$('#picks');
 function passes(x,p={}){
   const g=p.group!==undefined?p.group:group,s=p.status!==undefined?p.status:status;
-  const c=p.card!==undefined?p.card:card,o=p.offer!==undefined?p.offer:offer;
-  return (!favOnly||favIds.has(x.id))&&(g==='all'||x.group===Number(g))&&(s==='all'||x.status===s)&&(c==='all'||x.card===c)&&(o==='all'||x.offer===o);
+  const c=p.card!==undefined?p.card:card,o=p.offer!==undefined?p.offer:offer,l=p.live!==undefined?p.live:live;
+  return (!favOnly||favIds.has(x.id))&&(!l||x.status!=='inactive')&&(g==='all'||x.group===Number(g))&&(s==='all'||x.status===s)&&(c==='all'||x.card===c)&&(o==='all'||x.offer===o);
 }
 // if anything breaks before the first render, replace the loading skeleton with a readable error and a retry button
 function showLoadError(){
@@ -1804,7 +1825,8 @@ const favIds=new Set();
 try{JSON.parse(localStorage.getItem(FAV_KEY)||'[]').forEach(id=>{if(DATA.some(x=>x.id===Number(id)))favIds.add(Number(id))})}catch(e){}
 function saveFavs(){try{localStorage.setItem(FAV_KEY,JSON.stringify([...favIds]))}catch(e){}}
 const FAV_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 17.3-6.2 3.6 1.6-7-5.4-4.7 7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>';
-const SORTS=['default','name','status','group','newest'];
+const SORTS=['default','name','status','group','newest','nocard'];
+const CARD_RANK={no:0,unknown:1,yes:2};
 const STATUS_RANK={active:0,conditional:1,inactive:2};
 function sorted(items){
   const list=items.slice();
@@ -1812,11 +1834,12 @@ function sorted(items){
   else if(sortBy==='status')list.sort((a,b)=>STATUS_RANK[a.status]-STATUS_RANK[b.status]||a.group-b.group||a.id-b.id);
   else if(sortBy==='group')list.sort((a,b)=>a.group-b.group||STATUS_RANK[a.status]-STATUS_RANK[b.status]||a.id-b.id);
   else if(sortBy==='newest')list.sort((a,b)=>String(b.addedAt||'').localeCompare(String(a.addedAt||''))||a.id-b.id);
+  else if(sortBy==='nocard')list.sort((a,b)=>CARD_RANK[a.card]-CARD_RANK[b.card]||STATUS_RANK[a.status]-STATUS_RANK[b.status]||a.id-b.id);
   return list;
 }
 let lastRenderKey='',vtRunning=false;
 function renderAnimated(fn){
-  const key=JSON.stringify([group,status,query,sortBy,lang,card,offer]);
+  const key=JSON.stringify([group,status,query,sortBy,lang,card,offer,live]);
   if(key===lastRenderKey||vtRunning||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches||!document.startViewTransition){fn();lastRenderKey=key;return}
   lastRenderKey=key;
   vtRunning=true;
@@ -1909,6 +1932,7 @@ function updateChipCounts(){
   statusesEl.querySelectorAll('[data-status] .chip-count').forEach(el=>{el.textContent=fmt(countWith({status:el.parentElement.dataset.status}))});
   if(offersEl)offersEl.querySelectorAll('[data-offer] .chip-count').forEach(el=>{el.textContent=fmt(countWith({offer:el.parentElement.dataset.offer}))});
   if(cardChip){const n=cardChip.querySelector('.chip-count');if(n)n.textContent=fmt(countWith({card:'no'}))}
+  if(liveChip){const n=liveChip.querySelector('.chip-count');if(n)n.textContent=fmt(countWith({live:true}))}
 }
 function syncFavFilter(){
   const chip=$('#fav-chip');if(!chip)return;
@@ -1921,6 +1945,7 @@ function syncFilters(){
   statusesEl.querySelectorAll('[data-status]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.status===status)));
   if(offersEl)offersEl.querySelectorAll('[data-offer]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.offer===offer)));
   if(cardChip)cardChip.setAttribute('aria-pressed',String(card==='no'));
+  if(liveChip)liveChip.setAttribute('aria-pressed',String(live));
 }
 function safeUrl(raw){
   try{
@@ -2020,7 +2045,7 @@ function render(){
   }
   render.lastCount=countEl.textContent;
   updateChipCounts();
-  const hasFilter=group!=='all'||status!=='all'||!!query||favOnly||card!=='all'||offer!=='all';
+  const hasFilter=group!=='all'||status!=='all'||!!query||favOnly||card!=='all'||offer!=='all'||live;
   resetEl.hidden=!hasFilter;
   if(activeEl){
     const parts=[];
@@ -2029,6 +2054,7 @@ function render(){
     if(status!=='all')parts.push(`<span class="active-filter"><span class="active-filter-key">${esc(t.activeStatus)}</span> ${esc(statusLabel(status))}<button type="button" class="active-filter-x" data-clear="status" aria-label="${esc(t.clearStatus)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`);
     if(offer!=='all')parts.push(`<span class="active-filter"><span class="active-filter-key">${esc(t.activeOffer)}</span> ${esc(offer==='free'?t.offerFree:t.offerCredit)}<button type="button" class="active-filter-x" data-clear="offer" aria-label="${esc(t.clearOffer)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`);
     if(card!=='all')parts.push(`<span class="active-filter"><span class="active-filter-key">${esc(t.activeCard)}</span> ${esc(t.noCardChip)}<button type="button" class="active-filter-x" data-clear="card" aria-label="${esc(t.clearCard)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`);
+    if(live)parts.push(`<span class="active-filter"><span class="active-filter-key">${esc(t.activeLive)}</span> ${esc(t.activeLiveValue)}<button type="button" class="active-filter-x" data-clear="live" aria-label="${esc(t.clearLive)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`);
     if(favOnly)parts.push(`<span class="active-filter"><span class="active-filter-key">${esc(t.activeFavs)}</span> ${fmt(favIds.size)}<button type="button" class="active-filter-x" data-clear="favs" aria-label="${esc(t.clearFavs)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span>`);
     activeEl.innerHTML=parts.join('');
     activeEl.hidden=!parts.length;
@@ -2043,6 +2069,7 @@ function render(){
     if(animate)requestAnimationFrame(()=>gridEl.classList.add('settled'));
     gridEl.classList.remove('leaving');
   syncFavFilter();
+  syncExpandAll();
     };
     if(animate&&gridEl.children.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
       gridEl.classList.add('leaving');
@@ -2063,7 +2090,7 @@ function renderSections(list){
 let urlStateKey=null;
 let typingSession=false,typingTimer=0,urlReplaceNext=false;
 function currentUrlKey(){
-  return JSON.stringify([query,(searchEl.value||'').trim(),group,status,sortBy,favOnly,card,offer]);
+  return JSON.stringify([query,(searchEl.value||'').trim(),group,status,sortBy,favOnly,card,offer,live]);
 }
 function syncUrl(){
   try{
@@ -2074,6 +2101,7 @@ function syncUrl(){
     if(sortBy!=='default')params.set('sort',sortBy);
     if(offer!=='all')params.set('offer',offer);
     if(card!=='all')params.set('card',card);
+    if(live)params.set('live','1');
     if(favOnly)params.set('fav','1');
     if(lang!=='fa')params.set('lang',lang);
     const qs=params.toString();
@@ -2102,6 +2130,7 @@ function readUrl(){
     const o=params.get('offer');
     if(o&&OFFERS.includes(o))offer=o;
     if(params.get('card')==='no')card='no';
+    if(params.get('live')==='1')live=true;
   }catch(e){}
 }
 function updateStats(){
@@ -2157,7 +2186,7 @@ function syncClear(){
   if(clearEl)clearEl.hidden=!searchEl.value;
 }
 function resetAll(){
-  group='all';status='all';query='';favOnly=false;card='all';offer='all';searchEl.value='';
+  group='all';status='all';query='';favOnly=false;card='all';offer='all';live=false;searchEl.value='';
   syncFilters();syncClear();render();searchEl.focus();
 }
 
@@ -2174,6 +2203,24 @@ if(offersEl)offersEl.addEventListener('click',e=>{
   offer=offer===btn.dataset.offer&&btn.dataset.offer!=='all'?'all':btn.dataset.offer;syncFilters();updateChipCounts();renderAnimated(render);
 });
 if(cardChip)cardChip.addEventListener('click',()=>{card=card==='no'?'all':'no';syncFilters();updateChipCounts();renderAnimated(render)});
+if(liveChip)liveChip.addEventListener('click',()=>{live=!live;syncFilters();updateChipCounts();renderAnimated(render)});
+// expand/collapse every visible card's details in one go; label reflects what the next press does
+function visibleDetails(){return [...gridEl.querySelectorAll('details[data-id]')]}
+function syncExpandAll(){
+  if(!expandEl)return;
+  const all=visibleDetails();
+  const allOpen=all.length>0&&all.every(d=>d.open);
+  expandEl.hidden=!all.length;
+  expandEl.dataset.state=allOpen?'open':'closed';
+  const label=expandEl.querySelector('.expand-text');
+  if(label)label.textContent=allOpen?I18N[lang].collapseAll:I18N[lang].expandAll;
+}
+if(expandEl)expandEl.addEventListener('click',()=>{
+  const all=visibleDetails();
+  const open=!(all.length&&all.every(d=>d.open));
+  all.forEach(d=>{d.open=open;const id=Number(d.dataset.id);if(open)openIds.add(id);else openIds.delete(id)});
+  syncExpandAll();
+});
 const sortEl=$('#sort');
 if(sortEl)sortEl.addEventListener('change',()=>{sortBy=sortEl.value;renderAnimated(render)});
 const guideEl=$('#guide-strip');
@@ -2212,6 +2259,7 @@ if(activeEl)activeEl.addEventListener('click',e=>{
   else if(btn.dataset.clear==='favs'){favOnly=false;if(favChip)favChip.focus()}
   else if(btn.dataset.clear==='offer'){offer='all';const chip=offersEl&&offersEl.querySelector('[data-offer="all"]');if(chip)chip.focus()}
   else if(btn.dataset.clear==='card'){card='all';if(cardChip)cardChip.focus()}
+  else if(btn.dataset.clear==='live'){live=false;if(liveChip)liveChip.focus()}
   else {status='all';const chip=statusesEl.querySelector('[data-status="all"]');if(chip)chip.focus()}
   syncFilters();updateChipCounts();render();
 });
@@ -2308,7 +2356,7 @@ function focusService(){
   const poolIdx=inPool?DATA.filter(x=>passes(x)).map(x=>searchIndex[DATA.indexOf(x)]||''):[];
   const visible=inPool&&shownMatches(searchIndex[DATA.indexOf(item)]||'',poolIdx);
   if(!visible){
-    group='all';status='all';query='';favOnly=false;card='all';offer='all';searchEl.value='';
+    group='all';status='all';query='';favOnly=false;card='all';offer='all';live=false;searchEl.value='';
     syncFilters();syncClear();updateChipCounts();
   }
   // resetting (or keeping) filters is part of opening the deep link, not a new state: don't push a history entry
@@ -2427,6 +2475,7 @@ gridEl.addEventListener('toggle',e=>{
   const details=e.target.closest&&e.target.closest('details[data-id]');if(!details)return;
   const id=Number(details.dataset.id);
   if(details.open)openIds.add(id);else openIds.delete(id);
+  syncExpandAll();
 },true);
 document.querySelectorAll('[data-lang]').forEach(btn=>btn.addEventListener('click',()=>{
 if(btn.dataset.lang!==lang){
@@ -2445,7 +2494,7 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('popstate',()=>{
   typingSession=false;clearTimeout(typingTimer);
-  group='all';status='all';query='';sortBy='default';favOnly=false;card='all';offer='all';searchEl.value='';
+  group='all';status='all';query='';sortBy='default';favOnly=false;card='all';offer='all';live=false;searchEl.value='';
   readUrl();{const effLang=urlLang||savedLang;if(effLang!==lang)setLanguage(effLang,false)}if(sortEl)sortEl.value=sortBy;syncFilters();syncClear();updateChipCounts();
   urlStateKey=currentUrlKey();
   renderAnimated(render);
@@ -2484,6 +2533,8 @@ try{history.replaceState({sb:1},'',location.href)}catch(e){}
 urlStateKey=currentUrlKey();
 setLanguage(urlLang||savedLang,false);
 if(sortEl)sortEl.value=sortBy;
+// chips outside renderFilters (card, hide-inactive) must reflect ?card=/?live= on first load too
+syncFilters();
 focusService(); // deep link on load: open the card from #svc-N
 {const cm=(location.hash||'').match(/^#compare-(\d+)(?:-(\d+))?$/);if(cm)openCompare(Number(cm[1]),cm[2]&&Number(cm[2]),{fromUrl:true});}
 if(document.fonts&&document.fonts.add&&typeof FontFace!=='undefined'){
