@@ -2196,6 +2196,26 @@
     }
   },
   {
+    "id": 185,
+    "name": "Baponi (سندباکس اجرای کد)",
+    "url": "https://baponi.ai/pricing/",
+    "group": 5,
+    "status": "active",
+    "description": "پلتفرم اجرای کد در سندباکس برای ایجنت‌های هوش مصنوعی با MCP و REST API. طبق صفحه قیمت رسمی، پلن Free برای همیشه ۰ دلار و بدون کارت بانکی است: ماهانه ۱۰۰۰ اعتبار (هر اعتبار یک اجرای تا ۶۰ ثانیه با ۱ CPU و ۱ گیگابایت RAM)، ۵ اجرای هم‌زمان، ۱ ایمیج OCI سفارشی و ۱۰ گیگابایت فضای مدیریت‌شده.",
+    "limits": "- هر اجرا حداکثر ۶۰ ثانیه با ۱ CPU و ۱ گیگابایت RAM است؛ اجرای طولانی‌تر اعتبار بیشتری مصرف می‌کند.\n- با تمام شدن ۱۰۰۰ اعتبار ماهانه، اجراها تا ریست چرخه ۳۰ روزه متوقف می‌شوند؛ سرور همیشه‌روشن یا VPS نیست.",
+    "solutions": "- برای اجرای کوتاه کد ایجنت‌ها و اسکریپت‌های سبک استفاده کنید و مصرف اعتبار را در کنسول دنبال کنید.\n- کارهای طولانی را به قطعه‌های زیر ۶۰ ثانیه تقسیم کنید تا هر اجرا فقط ۱ اعتبار مصرف کند.",
+    "card": "no",
+    "offer": "free",
+    "pick": false,
+    "addedAt": "2026-12-31",
+    "en": {
+      "name": "Baponi (code execution sandbox)",
+      "description": "Sandboxed code execution platform for AI agents with MCP and a REST API. Per the official pricing page, the Free plan is $0 forever with no credit card: 1,000 credits a month (one credit is one execution of up to 60 seconds with 1 CPU and 1 GiB RAM), 5 concurrent runs, 1 custom OCI image and 10 GB of managed storage.",
+      "limits": "- Each execution is capped at 60 seconds with 1 CPU and 1 GiB RAM; longer runs consume more credits.\n- When the 1,000 monthly credits run out, executions pause until the rolling 30-day cycle resets; this is not an always-on server or VPS.",
+      "solutions": "- Use it for short agent code runs and light scripts, and watch credit usage in the console.\n- Split long jobs into chunks under 60 seconds so each run costs exactly 1 credit."
+    }
+  },
+  {
     "id": 109,
     "name": "SurrealDB Cloud (Studio)",
     "url": "https://studio.surrealdb.com/",
