@@ -443,7 +443,7 @@ img,svg{display:block}
 .search:hover{border-color:rgba(255,255,255,.24)}
 .search:focus{border-color:var(--accent-text);outline:none;box-shadow:0 0 0 3px rgba(213,31,52,.38)}
 .search::-webkit-search-cancel-button,.search::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
-.search:not(:placeholder-shown)+.search-hint{display:none}
+.search:not(:placeholder-shown)~.search-hint{display:none}
 .search-clear{
   position:absolute;
   inset-inline-end:44px;
@@ -461,7 +461,6 @@ img,svg{display:block}
 }
 .search-clear:hover{background:#24272d;color:#fff}
 .search-clear svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.search:has(.search-clear:not([hidden])) .search-hint{display:none}
 .search-hint{
   position:absolute;
   inset-inline-end:14px;
@@ -1931,7 +1930,8 @@ function safeUrl(raw){
   }catch(e){return null}
 }
 function highlight(raw){
-  const safe=esc(raw);
+  const text=String(raw);
+  const safe=esc(text);
   // highlight on the same normalization the search uses, so terms that match via norm
   // (ك/ک, ى/ی, آ/ا, ة/ه, diacritics, ZWNJ, Persian digits) are marked in the results too
   const set=new Set((searchEl.value||'').split(' ').map(s=>s.trim()).filter(Boolean));
@@ -1945,7 +1945,16 @@ function highlight(raw){
   // highlight in text that contains the ZWNJ (search itself matches after norm strips it)
   const variant=t=>[...t].map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\u200c?');
   try{
-    return safe.replace(new RegExp(`(${tokens.map(variant).join('|')})`,'gi'),m=>`<mark class="hit">${m}</mark>`);
+    // match on the raw text and escape each segment separately, so a token like
+    // "amp"/"lt"/"39" can never insert <mark> inside an entity such as &amp;
+    const re=new RegExp(`(${tokens.map(variant).join('|')})`,'gi');
+    let out='',last=0,m;
+    while((m=re.exec(text))!==null){
+      if(!m[0]){re.lastIndex++;continue}
+      out+=esc(text.slice(last,m.index))+`<mark class="hit">${esc(m[0])}</mark>`;
+      last=m.index+m[0].length;
+    }
+    return out+esc(text.slice(last));
   }catch(e){return safe}
 }
 const linkify=s=>esc(s).replace(/(https?:\/\/[^\s<]+)/g,url=>{
@@ -2096,8 +2105,7 @@ function readUrl(){
   }catch(e){}
 }
 function updateStats(){
-  const newest=DATA.reduce((m,x)=>x.addedAt&&x.addedAt>m?x.addedAt:m,'');
-  const values={total:DATA.length,active:DATA.filter(x=>x.status==='active').length,conditional:DATA.filter(x=>x.status==='conditional').length,groups:new Set(DATA.map(x=>x.group)).size,free:DATA.filter(x=>x.offer==='free'&&x.status!=='inactive').length,credit:DATA.filter(x=>x.offer==='credit'&&x.status!=='inactive').length,nocard:DATA.filter(x=>x.card==='no'&&x.status!=='inactive').length,new:newest?DATA.filter(x=>x.addedAt===newest).length:0};
+  const values={total:DATA.length,active:DATA.filter(x=>x.status==='active').length,conditional:DATA.filter(x=>x.status==='conditional').length,groups:new Set(DATA.map(x=>x.group)).size,free:DATA.filter(x=>x.offer==='free'&&x.status!=='inactive').length,credit:DATA.filter(x=>x.offer==='credit'&&x.status!=='inactive').length,nocard:DATA.filter(x=>x.card==='no'&&x.status!=='inactive').length,new:DATA.filter(isNewEntry).length};
   document.querySelectorAll('[data-stat]').forEach(el=>{
     const target=values[el.dataset.stat]||0;
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmt(target);return}
