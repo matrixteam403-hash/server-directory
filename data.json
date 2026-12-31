@@ -626,6 +626,26 @@
     }
   },
   {
+    "id": 180,
+    "name": "redu.cloud (سرور و Postgres رایگان)",
+    "url": "https://redu.cloud/free",
+    "group": 1,
+    "status": "active",
+    "description": "سرور مجازی همیشه‌روشن با ۱ vCPU، ۲ گیگابایت RAM و ۱۰ گیگابایت فضا به‌همراه یک PostgreSQL جدا (۱ vCPU، ۱ گیگابایت RAM، ۲ گیگابایت فضا) در پلن رایگان؛ طبق صفحه رسمی، راه‌اندازی فقط از طریق MCP (مثل Claude Code، Codex یا Cursor) انجام می‌شود و سرور و دیتابیس در حالت بی‌کاری نمی‌خوابند.",
+    "limits": "- ثبت‌نام بدون کارت است، اما طبق صفحه رسمی باید ظرف ۷ روز کارت اضافه کنید وگرنه منابع رایگان حذف می‌شوند (با سقف بودجه سخت، مبلغی کسر نمی‌شود).\n- ترافیک خروجی ماهانه ۵ گیگابایت است و هر حساب فقط یک سطح رایگان دارد؛ ظرفیت آن بسته به موجودی است و ماینینگ و ایمیل انبوه ممنوع است.",
+    "solutions": "- برای شروع، MCP سرویس را به ابزاری مثل Claude Code وصل کنید و از آن بخواهید سرور و دیتابیس را بسازد.\n- پیش از ۷ روز کارت را اضافه کنید و بودجه را روی حالت سخت (Hard Budget) بگذارید.",
+    "card": "yes",
+    "offer": "free",
+    "pick": false,
+    "addedAt": "2026-12-31",
+    "en": {
+      "name": "redu.cloud (Free Server and Postgres)",
+      "description": "An always-on VM with 1 vCPU, 2 GB RAM and 10 GB storage plus a separate PostgreSQL VM (1 vCPU, 1 GB RAM, 2 GB storage) on the free tier. Per the official page, setup is done only through MCP (Claude Code, Codex, Cursor and similar) and neither machine sleeps when idle.",
+      "limits": "- Sign-up needs no card, but per the official page you must add a card within 7 days or the free resources are deleted (a hard budget guarantees no charge).\n- Outbound traffic is 5 GB a month, there is one free tier per account, capacity is limited, and crypto mining and bulk email are banned.",
+      "solutions": "- Connect the service's MCP server to a tool such as Claude Code and ask it to create the server and database.\n- Add a card within 7 days and set the budget to Hard Budget."
+    }
+  },
+  {
     "id": 33,
     "name": "Wasmer",
     "url": "https://wasmer.io/",
@@ -1012,6 +1032,66 @@
       "description": "Microsoft's serverless functions for APIs, webhooks and scheduled jobs. Per the official pricing page, the Consumption plan includes 1 million requests and 400,000 GB-seconds free every month, and Flex Consumption includes 250,000 executions and 100,000 GB-seconds per subscription. Source: https://azure.microsoft.com/en-us/pricing/details/functions/",
       "limits": "- The free grant applies to paid (pay-as-you-go) subscriptions, and creating an Azure account needs a card.\n- Related services such as Storage are billed separately.",
       "solutions": "- Set a budget and alerts in Cost Management.\n- Use the Consumption plan for light bots and webhooks."
+    }
+  },
+  {
+    "id": 181,
+    "name": "Zinn Deploy (میزبانی رایگان اپ)",
+    "url": "https://zinndeploy.com/",
+    "group": 2,
+    "status": "active",
+    "description": "میزبانی کانتینری رایگان برای یک اپ با هر پشته (Node، Python، PHP، استاتیک یا Dockerfile) با ۵۱۲ مگابایت RAM، ۰٫۲۵ vCPU، ۱۰ گیگابایت پهنای باند، ۱٫۵ میلیون درخواست و ۱۵۰ دیپلوی در ماه و ۱ گیگابایت Volume؛ به‌علاوه یک PostgreSQL رایگان تا ۱ گیگابایت برای هر حساب. استفاده تجاری در پلن رایگان مجاز است و سرور در آلمان است.",
+    "limits": "- هر حساب فقط یک اپ رایگان دارد و اپ پس از ۳۰ دقیقه بی‌ترافیکی می‌خوابد و در چند ثانیه بیدار می‌شود.\n- از ۹۰٪ ترافیک ماهانه سرعت کم می‌شود و در ۱۰۰٪ اپ تا ماه بعد متوقف می‌شود (بدون هزینه)؛ دامنه شخصی فقط در پلن پولی است.",
+    "solutions": "- برای ربات‌های همیشه‌روشن یا وب‌هوک با زمان‌سنج کوتاه، پلن پولی (از ۴٫۹۹ دلار در ماه) بگیرید یا سرویس دیگری انتخاب کنید.\n- برای سبک‌تر ماندن مصرف، تصاویر و فایل‌ها را کش کنید تا از سقف ۱۰ گیگ پهنای باند رد نشوید.",
+    "card": "unknown",
+    "offer": "free",
+    "pick": false,
+    "addedAt": "2026-12-31",
+    "en": {
+      "name": "Zinn Deploy (Free App Hosting)",
+      "description": "Free container hosting for one app on any stack (Node, Python, PHP, static or Dockerfile) with 512 MB RAM, 0.25 vCPU, 10 GB bandwidth, 1.5M requests and 150 deploys a month, plus a 1 GB volume and one free PostgreSQL database of up to 1 GB per account. Commercial use is allowed on the free plan and servers are in Germany.",
+      "limits": "- Each account gets one free app, which sleeps after 30 minutes without visitors and wakes in seconds.\n- From 90% of the monthly traffic the app is slowed, at 100% it is paused until next month at no charge, and custom domains need a paid plan.",
+      "solutions": "- For always-on bots or webhooks with short timeouts, use a paid plan (from $4.99 a month) or another service.\n- Cache images and files to stay under the 10 GB bandwidth cap."
+    }
+  },
+  {
+    "id": 182,
+    "name": "velixir (میزبانی رایگان وب‌اپ)",
+    "url": "https://velixir.net/free",
+    "group": 2,
+    "status": "active",
+    "description": "میزبانی رایگان یک وب‌اپ با هر زبان (Node.js، Python، Go، Ruby، PHP، Java، Rust، .NET و غیره) بدون کارت و بدون محدودیت زمانی؛ ۰٫۲۵ vCPU، ۲۵۶ مگابایت RAM و ۱ گیگابایت دیسک موقت، آدرس HTTPS روی velixir.run یا دامنه شخصی با گواهی رایگان، روی سرورهای اروپا. طبق وبلاگ رسمی، اپ پس از ۱۵ دقیقه بی‌درخواستی به صفر مقیاس می‌شود.",
+    "limits": "- اولین درخواست پس از خواب (Cold Start) کند است؛ ربات دیسکورد، کارهای پس‌زمینه و کرون برای پلن رایگان مناسب نیستند.\n- فقط یک اپ رایگان برای هر حساب، بدون Replica و Autoscaling؛ دیسک موقت است و پهنای باند خروجی ۱۰ مگابیت بر ثانیه محدود است.",
+    "solutions": "- برای ربات تلگرام با وب‌هوک و API های سبک مناسب است؛ داده ماندگار را در دیتابیس یا ذخیره‌ساز جدا نگه دارید.\n- پروب سلامت HTTP را در تب Scaling فعال کنید تا درخواست اول پس از بیدار شدن خطا نگیرد.",
+    "card": "no",
+    "offer": "free",
+    "pick": false,
+    "addedAt": "2026-12-31",
+    "en": {
+      "name": "velixir (Free Web App Hosting)",
+      "description": "Free hosting for one web app in any language (Node.js, Python, Go, Ruby, PHP, Java, Rust, .NET and more) with no card and no time limit: 0.25 vCPU, 256 MB RAM and 1 GB scratch disk, HTTPS on a velixir.run address or your own domain with a free certificate, on EU servers. Per the official blog, the app scales to zero after 15 minutes without a request.",
+      "limits": "- The first request after a nap is slow (cold start); Discord bots, background jobs and cron do not fit the free plan.\n- One free app per account, no replicas or autoscaling; the disk is scratch space and outbound bandwidth is capped at 10 Mbit/s.",
+      "solutions": "- Good for Telegram bots using webhooks and light APIs; keep persistent data in a separate database or storage.\n- Turn on the HTTP health probe in the Scaling tab so the first request after waking does not error."
+    }
+  },
+  {
+    "id": 183,
+    "name": "Fly.io (پلن Free)",
+    "url": "https://fly.io/",
+    "group": 2,
+    "status": "conditional",
+    "description": "پلتفرم اجرای کانتینر و Machine؛ طبق مستندات رسمی هر حساب جدید در پلن Free شروع می‌کند: ۱ دلار اعتبار یک‌باره بدون کارت (۷ روز اعتبار) و بعد از افزودن کارت ۵ دلار مصرف رایگان در هر ماه برای Machine، Volume، ترافیک و یک خوشه Managed Postgres پلن Developer. سقف: تا ۳ Machine و حجم هر Volume تا ۵ گیگابایت. منبع: https://docs.fly.io/about/free-plan",
+    "limits": "- بدون کارت فقط ۱ دلار اعتبار برای ۷ روز دارید و هر Machine پس از ۵ دقیقه اجرای پیوسته متوقف می‌شود.\n- اگر مصرف از ۵ دلار بگذرد، سازمان به Developer می‌رود و کل ماه با نرخ عادی حساب می‌شود؛ IPv4 اختصاصی و افزونه‌ها در پلن رایگان نیست.",
+    "solutions": "- برای ربات‌های سبک با fly deploy --ha=false فقط یک Machine بسازید تا تا ۳ اپ جا شود.\n- مصرف را از صفحه Billing دنبال کنید و هشدار ایمیلی ۱ دلار باقی‌مانده را جدی بگیرید.",
+    "card": "unknown",
+    "offer": "credit",
+    "pick": false,
+    "addedAt": "2026-12-31",
+    "en": {
+      "name": "Fly.io (Free Plan)",
+      "description": "A platform for running containers and Machines. Per the official docs, new accounts start on the Free plan: a one-time $1 credit with no card (valid 7 days), and $5 of free usage every month after adding a card, covering Machines, volumes, bandwidth and one Developer-plan Managed Postgres cluster. Limits: up to 3 Machines and volumes up to 5 GB each. Source: https://docs.fly.io/about/free-plan",
+      "limits": "- Without a card you only get $1 for 7 days and each Machine is stopped after 5 minutes of continuous runtime.\n- If usage passes $5 the organization moves to Developer and the whole month is billed at standard rates; dedicated IPv4 and extensions are not on the Free plan.",
+      "solutions": "- For light bots use fly deploy --ha=false so a single Machine per app fits up to 3 apps.\n- Track usage on the Billing page and take the email alert at $1 remaining seriously."
     }
   },
   {
@@ -2611,6 +2691,26 @@
       "description": "Open-source back end on Postgres and GraphQL (Hasura) with auth, storage and functions. Per the official pricing page, the Starter plan is free forever: 1 project, 1 GB database, 1 GB storage, 5 GB egress and 10 functions. Source: https://nhost.io/pricing",
       "limits": "- Projects are paused after 1 week of inactivity.\n- Functions run at most 10 seconds each and 1 GB-hour a month in total.",
       "solutions": "- Send a request at least weekly or wake the project from the dashboard to avoid pauses.\n- Move to Pro ($25) for serious projects."
+    }
+  },
+  {
+    "id": 184,
+    "name": "Weaviate Cloud (پلن Free)",
+    "url": "https://weaviate.io/pricing",
+    "group": 6,
+    "status": "active",
+    "description": "دیتابیس برداری (Vector Database) مدیریت‌شده؛ طبق صفحه رسمی قیمت‌ها پلن Free همیشگی و بدون کارت دارد: ۱ دیتابیس برای هر کاربر، ۱۰۰ هزار آبجکت، ۱ گیگابایت حافظه، ۱۰ گیگابایت دیسک و ۱ کالکشن (تا ۳ Tenant)، به‌علاوه ۲٬۰۰۰ درخواست Embeddings در روز و ۱٬۰۰۰ درخواست Query Agent در ماه. (در ژوئن ۲۰۲۶ جایگزین سندباکس زمان‌دار شد.)",
+    "limits": "- فقط ۱ کالکشن، بدون پشتیبان‌گیری (Backup) و بدون Replication؛ SLA فقط «تلاش حداکثری» است و فقط روی AWS در ۲ منطقه ارائه می‌شود.\n- برای دیتابیس بزرگ‌تر باید به Flex (از ۴۵ دلار در ماه) ارتقا دهید.",
+    "solutions": "- برای نمونه‌سازی و جست‌وجوی برداری ربات‌ها از آن استفاده کنید و داده اصلی را جای دیگری هم نگه دارید.\n- در صورت نیاز به بیش از یک کالکشن، از Tenant‌ها یا نسخه Open Source روی سرور خودتان استفاده کنید.",
+    "card": "no",
+    "offer": "free",
+    "pick": false,
+    "addedAt": "2026-12-31",
+    "en": {
+      "name": "Weaviate Cloud (Free Plan)",
+      "description": "A managed vector database. Per the official pricing page, the Free plan is permanent and needs no card: 1 database per user, 100,000 objects, 1 GB memory, 10 GB disk and 1 collection (up to 3 tenants), plus 2,000 Embeddings requests a day and 1,000 Query Agent requests a month. (It replaced the time-limited sandbox in June 2026.)",
+      "limits": "- Only 1 collection, no backups and no replication; availability is best effort and it runs only on AWS in 2 regions.\n- For a bigger database you must upgrade to Flex (from $45 a month).",
+      "solutions": "- Use it for prototypes and vector search for bots, and keep your source data somewhere else too.\n- If you need more than one collection, use tenants or self-host the open-source version."
     }
   },
   {

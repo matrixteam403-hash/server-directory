@@ -46,8 +46,8 @@ class Tests(unittest.TestCase):
 
     def test_structure(self):
         data = self.data
-        self.assertEqual(len(data), 179)
-        self.assertEqual(sorted(x["id"] for x in data), list(range(1, 180)))
+        self.assertEqual(len(data), 184)
+        self.assertEqual(sorted(x["id"] for x in data), list(range(1, 185)))
         self.assertEqual({x["group"] for x in data}, set(range(1, 11)))
         self.assertTrue({x["status"] for x in data} <= {"active", "conditional", "inactive"})
         for x in data:
@@ -108,7 +108,7 @@ class Tests(unittest.TestCase):
             self.assertIn(needle, self.index)
 
     def test_english_complete(self):
-        self.assertEqual(set(self.english), {str(i) for i in range(1, 180)})
+        self.assertEqual(set(self.english), {str(i) for i in range(1, 185)})
         for x in self.data:
             source = self.english[str(x["id"])]
             self.assertEqual(set(x["en"]), {"name", "description", "limits", "solutions"})

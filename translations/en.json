@@ -1072,5 +1072,35 @@
     "description": "Offers clean Socks5 and HTTPS proxies (including Japan IPs) as a free 1-hour trial (Free Trial section), suitable for signing up on IP-sensitive sites. (Not a VPS.)",
     "limits": "- Free trial lasts only 1 hour at 10 Mbps with unlimited traffic and no card, per the official free-trial page; email must be verified, the hour starts on the first request, and you must start within 7 days of sign-up.",
     "solutions": "- Use it only for short sign-ups and checks that need a clean IP, and prepare all steps before starting the 1-hour timer."
+  },
+  "180": {
+    "name": "redu.cloud (Free Server and Postgres)",
+    "description": "An always-on VM with 1 vCPU, 2 GB RAM and 10 GB storage plus a separate PostgreSQL VM (1 vCPU, 1 GB RAM, 2 GB storage) on the free tier. Per the official page, setup is done only through MCP (Claude Code, Codex, Cursor and similar) and neither machine sleeps when idle.",
+    "limits": "- Sign-up needs no card, but per the official page you must add a card within 7 days or the free resources are deleted (a hard budget guarantees no charge).\n- Outbound traffic is 5 GB a month, there is one free tier per account, capacity is limited, and crypto mining and bulk email are banned.",
+    "solutions": "- Connect the service's MCP server to a tool such as Claude Code and ask it to create the server and database.\n- Add a card within 7 days and set the budget to Hard Budget."
+  },
+  "181": {
+    "name": "Zinn Deploy (Free App Hosting)",
+    "description": "Free container hosting for one app on any stack (Node, Python, PHP, static or Dockerfile) with 512 MB RAM, 0.25 vCPU, 10 GB bandwidth, 1.5M requests and 150 deploys a month, plus a 1 GB volume and one free PostgreSQL database of up to 1 GB per account. Commercial use is allowed on the free plan and servers are in Germany.",
+    "limits": "- Each account gets one free app, which sleeps after 30 minutes without visitors and wakes in seconds.\n- From 90% of the monthly traffic the app is slowed, at 100% it is paused until next month at no charge, and custom domains need a paid plan.",
+    "solutions": "- For always-on bots or webhooks with short timeouts, use a paid plan (from $4.99 a month) or another service.\n- Cache images and files to stay under the 10 GB bandwidth cap."
+  },
+  "182": {
+    "name": "velixir (Free Web App Hosting)",
+    "description": "Free hosting for one web app in any language (Node.js, Python, Go, Ruby, PHP, Java, Rust, .NET and more) with no card and no time limit: 0.25 vCPU, 256 MB RAM and 1 GB scratch disk, HTTPS on a velixir.run address or your own domain with a free certificate, on EU servers. Per the official blog, the app scales to zero after 15 minutes without a request.",
+    "limits": "- The first request after a nap is slow (cold start); Discord bots, background jobs and cron do not fit the free plan.\n- One free app per account, no replicas or autoscaling; the disk is scratch space and outbound bandwidth is capped at 10 Mbit/s.",
+    "solutions": "- Good for Telegram bots using webhooks and light APIs; keep persistent data in a separate database or storage.\n- Turn on the HTTP health probe in the Scaling tab so the first request after waking does not error."
+  },
+  "183": {
+    "name": "Fly.io (Free Plan)",
+    "description": "A platform for running containers and Machines. Per the official docs, new accounts start on the Free plan: a one-time $1 credit with no card (valid 7 days), and $5 of free usage every month after adding a card, covering Machines, volumes, bandwidth and one Developer-plan Managed Postgres cluster. Limits: up to 3 Machines and volumes up to 5 GB each. Source: https://docs.fly.io/about/free-plan",
+    "limits": "- Without a card you only get $1 for 7 days and each Machine is stopped after 5 minutes of continuous runtime.\n- If usage passes $5 the organization moves to Developer and the whole month is billed at standard rates; dedicated IPv4 and extensions are not on the Free plan.",
+    "solutions": "- For light bots use fly deploy --ha=false so a single Machine per app fits up to 3 apps.\n- Track usage on the Billing page and take the email alert at $1 remaining seriously."
+  },
+  "184": {
+    "name": "Weaviate Cloud (Free Plan)",
+    "description": "A managed vector database. Per the official pricing page, the Free plan is permanent and needs no card: 1 database per user, 100,000 objects, 1 GB memory, 10 GB disk and 1 collection (up to 3 tenants), plus 2,000 Embeddings requests a day and 1,000 Query Agent requests a month. (It replaced the time-limited sandbox in June 2026.)",
+    "limits": "- Only 1 collection, no backups and no replication; availability is best effort and it runs only on AWS in 2 regions.\n- For a bigger database you must upgrade to Flex (from $45 a month).",
+    "solutions": "- Use it for prototypes and vector search for bots, and keep your source data somewhere else too.\n- If you need more than one collection, use tenants or self-host the open-source version."
   }
 }
