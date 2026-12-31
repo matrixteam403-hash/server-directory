@@ -1,5 +1,7 @@
 import json
 import re
+from collections import Counter
+from datetime import date
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -63,10 +65,21 @@ class Tests(unittest.TestCase):
 
     def test_no_duplicate_names_or_urls(self):
         names = [x["name"].strip().lower() for x in self.data]
-        # GitHub-hosted workflow entries legitimately share github.com
-        urls = [x["url"].strip().lower().rstrip("/") for x in self.data if "github.com" not in x["url"]]
+        en_names = [x["en"]["name"].strip().lower() for x in self.data]
         self.assertEqual(len(names), len(set(names)), "Duplicate service names")
-        self.assertEqual(len(urls), len(set(urls)), "Duplicate service URLs")
+        self.assertEqual(len(en_names), len(set(en_names)), "Duplicate English service names")
+
+        def normalised(url):
+            parsed = urlparse(url.strip().lower())
+            host = parsed.netloc.removeprefix("www.")
+            path = parsed.path.rstrip("/")
+            return host + path + (f"?{parsed.query}" if parsed.query else "")
+
+        # Only the exact github.com root may repeat (the GitHub Actions / Windows
+        # RDP workflow entries both point there); every other URL, including
+        # other github.com paths, must be unique after normalisation.
+        duplicates = {u for u, n in Counter(normalised(x["url"]) for x in self.data).items() if n > 1}
+        self.assertLessEqual(duplicates, {"github.com"}, f"Duplicate service URLs: {sorted(duplicates)}")
 
     def test_card_offer_pick_fields(self):
         for x in self.data:
@@ -127,6 +140,18 @@ class Tests(unittest.TestCase):
         self.assertTrue(added)
         for x in added:
             self.assertRegex(x["addedAt"], r"^\d{4}-\d{2}-\d{2}$")
+            # must be a real calendar date, not e.g. 2026-99-99
+            date.fromisoformat(x["addedAt"])
+        # the "recently added" stat must expire with the badge, not count the
+        # newest batch forever
+        self.assertIn("new:DATA.filter(isNewEntry).length", self.template)
+        # search-hint hide rule must use the general sibling combinator (the
+        # clear button sits between the input and the hint)
+        self.assertIn(".search:not(:placeholder-shown)~.search-hint", self.template)
+        self.assertNotIn(".search:not(:placeholder-shown)+.search-hint", self.template)
+        self.assertNotIn(".search:has(.search-clear", self.template)
+        # highlight matches raw text and escapes segments, never entities
+        self.assertIn("esc(text.slice(last,m.index))", self.template)
 
     def test_embedded(self):
         s = (R / "index.html").read_text(encoding="utf-8")

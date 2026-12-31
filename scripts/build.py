@@ -1,3 +1,4 @@
+from datetime import date, timedelta
 from pathlib import Path
 import json
 import re
@@ -84,6 +85,14 @@ def validate(data, english):
         for key in ("name", "url", "description", "limits", "solutions"):
             assert item[key], f"Missing {key} for entry {item['id']}"
         assert item["url"].startswith(("http://", "https://")), item["id"]
+        if item.get("addedAt"):
+            try:
+                added = date.fromisoformat(item["addedAt"])
+            except ValueError:
+                raise AssertionError(f"Invalid addedAt date for entry {item['id']}: {item['addedAt']}")
+            assert added <= date.today() + timedelta(days=1), (
+                f"Future addedAt for entry {item['id']}: {item['addedAt']}"
+            )
         en = english[str(item["id"])]
         for key in ("name", "description", "limits", "solutions"):
             assert en.get(key), f"Missing English {key} for entry {item['id']}"
