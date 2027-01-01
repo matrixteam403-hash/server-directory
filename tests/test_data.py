@@ -81,6 +81,10 @@ class Tests(unittest.TestCase):
         duplicates = {u for u, n in Counter(normalised(x["url"]) for x in self.data).items() if n > 1}
         self.assertLessEqual(duplicates, {"github.com"}, f"Duplicate service URLs: {sorted(duplicates)}")
 
+    def test_all_service_links_use_https(self):
+        insecure = [f"{x['id']} {x['url']}" for x in self.data if not x["url"].startswith("https://")]
+        self.assertEqual(insecure, [], "Service links must use https://")
+
     def test_card_offer_pick_fields(self):
         for x in self.data:
             self.assertIn(x["card"], ("yes", "no", "unknown"), x["id"])
