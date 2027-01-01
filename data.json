@@ -1475,7 +1475,7 @@
   {
     "id": 70,
     "name": "FadeHost (App Hosting)",
-    "url": "http://fadehost.com/docs/app-free-plan",
+    "url": "https://fadehost.com/docs/app-free-plan/",
     "group": 4,
     "status": "active",
     "description": "پلن رایگان اجرای یک ربات یا اپ با استقرار مستقیم از GitHub: ۲۵۶ مگابایت RAM، ۰٫۲۵ vCPU و ۳ گیگابایت دیسک (/data)، بدون کارت بانکی و بدون تمدید. ورود با Google، Discord یا GitHub و تأیید ایمیل لازم است.",

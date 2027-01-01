@@ -1739,7 +1739,7 @@
 
 ### 70. FadeHost (App Hosting) ✅
 
-**لینک:** http://fadehost.com/docs/app-free-plan
+**لینک:** https://fadehost.com/docs/app-free-plan/
 
 **اسم:** FadeHost App Hosting Free Plan
 
