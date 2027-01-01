@@ -85,6 +85,16 @@ class Tests(unittest.TestCase):
         insecure = [f"{x['id']} {x['url']}" for x in self.data if not x["url"].startswith("https://")]
         self.assertEqual(insecure, [], "Service links must use https://")
 
+    def test_text_fields_are_trimmed_and_english_is_filled(self):
+        for x in self.data:
+            for key in ("name", "url", "description"):
+                self.assertTrue(x[key] and x[key] == x[key].strip(), f"{key} of entry {x['id']} is empty or has stray spaces")
+            self.assertTrue(x["en"]["name"] and x["en"]["description"], f"English text missing for entry {x['id']}")
+
+    def test_ids_are_unique_and_consecutive(self):
+        ids = [x["id"] for x in self.data]
+        self.assertEqual(ids, list(range(1, len(ids) + 1)))
+
     def test_card_offer_pick_fields(self):
         for x in self.data:
             self.assertIn(x["card"], ("yes", "no", "unknown"), x["id"])
