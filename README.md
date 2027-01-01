@@ -1,5 +1,7 @@
 # سروربوک | ServerBook
 
+[![Live site](https://img.shields.io/badge/Live-site-0f766e?style=flat-square&logo=githubpages&logoColor=white)](https://matrixteam.cv/server-directory/) [![Telegram](https://img.shields.io/badge/Telegram-matrixteam403-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/matrixteam403) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+
 [مشاهده سایت](https://matrixteam.cv/server-directory/)
 
 ![نمایی از سایت سروربوک](screenshot.png)
