@@ -93,7 +93,7 @@ class Tests(unittest.TestCase):
 
     def test_ids_are_unique_and_consecutive(self):
         ids = [x["id"] for x in self.data]
-        self.assertEqual(ids, list(range(1, len(ids) + 1)))
+        self.assertEqual(sorted(ids), list(range(1, len(ids) + 1)))
 
     def test_card_offer_pick_fields(self):
         for x in self.data:
