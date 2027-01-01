@@ -2337,6 +2337,26 @@
     }
   },
   {
+    "id": 198,
+    "name": "membl (CI رایگان GitHub)",
+    "url": "https://membl.io/pricing",
+    "group": 5,
+    "status": "active",
+    "description": "رانر CI جایگزین GitHub Actions؛ با نصب GitHub App، workflowها روی membl-x64 یا membl-arm اجرا می‌شوند و سندباکس‌ها ۸ گیگابایت RAM با کش Turborepo و sccache دارند. طبق صفحه قیمت رسمی، پلن Developer برای همیشه ۰ دلار و بدون کارت است: ماهانه ۲٬۷۶۵ دقیقه vCPU از نوع x64 (معادل ۱٬۳۸۲٫۵ دقیقه بیلد با ۲ vCPU)، تا ۴ vCPU هم‌زمان، ۱ عضو و ۷ روز رسید مصرف؛ حساب‌های واجد شرایط تازه هم ۱۰ دلار اعتبار شروع CI بدون کارت می‌گیرند.",
+    "limits": "- فقط برای GitHub است و اکانت GitHub تأییدشده با دست‌کم ۳۰ روز سن می‌خواهد؛ هر هویت تأییدشده فقط یک سازمان رایگان دارد.\n- با رسیدن به سقف ماهانه، jobهای تازه تا اول ماه بعد (UTC) متوقف می‌شوند؛ سرور همیشه‌روشن یا VPS نیست و دقیقه‌های رایگان فقط Linux x64 هستند.",
+    "solutions": "- برای repoهای شخصی و ایجنت کدنویسی، runs-on را به membl-x64 تغییر دهید تا دقیقه‌های GitHub Actions ذخیره شود.\n- مصرف vCPU-دقیقه را در Billing دنبال کنید تا وسط ماه به سقف نرسید.",
+    "card": "no",
+    "offer": "free",
+    "pick": false,
+    "addedAt": "2027-01-01",
+    "en": {
+      "name": "membl (free GitHub CI runners)",
+      "description": "CI runners that replace GitHub Actions: install the GitHub App and point workflows at membl-x64 or membl-arm; sandboxes have 8 GB RAM with Turborepo and sccache remote cache. Per the official pricing page, the Developer tier is free forever at $0 with no card: 2,765 Linux x64 vCPU-minutes a month (equal to 1,382.5 build minutes at 2 vCPU), up to 4 concurrent vCPUs, 1 member and 7 days of usage receipts; eligible new accounts also get a one-time $10 starter credit for CI without a card.",
+      "limits": "- GitHub only, and it needs a verified GitHub account at least 30 days old; one free organization per verified identity.\n- When the monthly pool is reached, new jobs pause until the 1st of the next UTC month; this is not an always-on server or VPS, and the free minutes are Linux x64 only.",
+      "solutions": "- For personal repos and coding agents, switch runs-on to membl-x64 to save GitHub Actions minutes.\n- Watch vCPU-minute usage in Billing so you do not hit the cap mid-month."
+    }
+  },
+  {
     "id": 109,
     "name": "SurrealDB Cloud (Studio)",
     "url": "https://studio.surrealdb.com/",
