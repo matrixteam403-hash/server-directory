@@ -266,5 +266,16 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.template.count("live=false;searchEl.value=''"), 3)
 
 
+class HtmlSafetyTests(unittest.TestCase):
+    def test_images_have_alt_and_blank_links_are_noopener(self):
+        import re
+        from pathlib import Path
+        html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
+        for tag in re.findall(r"<img\b[^>]*>", html):
+            self.assertIn("alt=", tag, tag[:80])
+        for tag in re.findall(r'<a\b[^>]*target="_blank"[^>]*>', html):
+            self.assertIn("noopener", tag, tag[:80])
+
+
 if __name__ == "__main__":
     unittest.main()
