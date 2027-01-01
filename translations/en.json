@@ -1180,5 +1180,11 @@
     "description": "Microsoft managed PaaS for web apps and APIs (Node.js, Python, .NET, Java, PHP). Per the official pricing page the Free F1 plan has a shared core with 60 CPU minutes a day, 1 GB of RAM and 1 GB of storage, and is meant for trials and learning. Source: https://azure.microsoft.com/en-us/pricing/details/app-service/linux/",
     "limits": "- Per the official page the free plan has no SLA and production use is not supported; CPU is capped at 60 minutes a day.\n- It needs an Azure account, and per the Azure account FAQ sign-up asks for a phone number and a non-prepaid credit or debit card.",
     "solutions": "- When you create the App Service plan, pick exactly the Free F1 tier so nothing is billed.\n- Good for a low-traffic API or a learning demo; move CPU-heavy work elsewhere."
+  },
+  "198": {
+    "name": "membl (free GitHub CI runners)",
+    "description": "CI runners that replace GitHub Actions: install the GitHub App and point workflows at membl-x64 or membl-arm; sandboxes have 8 GB RAM with Turborepo and sccache remote cache. Per the official pricing page, the Developer tier is free forever at $0 with no card: 2,765 Linux x64 vCPU-minutes a month (equal to 1,382.5 build minutes at 2 vCPU), up to 4 concurrent vCPUs, 1 member and 7 days of usage receipts; eligible new accounts also get a one-time $10 starter credit for CI without a card.",
+    "limits": "- GitHub only, and it needs a verified GitHub account at least 30 days old; one free organization per verified identity.\n- When the monthly pool is reached, new jobs pause until the 1st of the next UTC month; this is not an always-on server or VPS, and the free minutes are Linux x64 only.",
+    "solutions": "- For personal repos and coding agents, switch runs-on to membl-x64 to save GitHub Actions minutes.\n- Watch vCPU-minute usage in Billing so you do not hit the cap mid-month."
   }
 }
